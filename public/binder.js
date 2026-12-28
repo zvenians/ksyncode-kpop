@@ -24,16 +24,35 @@ function editCard(id) {
   const x = cards.find((c) => c.id === id) || {}
   modal(`<h2>${x.id ? 'Edit koleksi' : 'Tambah koleksi'}</h2><form id="cardEdit">
  <input type="hidden" name="recordId" value="${esc(x.id)}">
- <div class="formgrid">${selectBox('Jenis', 'kind', kinds, x.kind)}${field('Grup', 'group', x.group || likes[0], 'maxlength="45" required list="bands"')}
+ <div class="collectionIntro">${uploadField('Foto koleksi di perangkat', 'photo')}
+ <div>${selectBox('Jenis', 'kind', kinds, x.kind)}${field('Grup', 'group', x.group || likes[0], 'maxlength="45" required list="bands"')}</div></div>
+ <div class="formgrid">
  ${field('Member', 'member', x.member, 'maxlength="60"')}${field('Album', 'album', x.album, 'maxlength="80"')}
  ${field('Era', 'era', x.era, 'maxlength="50"')}${field('Versi / nama barang', 'variant', x.variant, 'required maxlength="70"')}
  ${field('Jumlah (0 untuk wishlist)', 'qty', x.qty ?? 1, 'type="number" min="0" max="999" required')}
  ${field('Harga beli tambahan (Rp)', 'price', '', 'type="number" min="0" max="9999999999"')}
- <label class="full">Foto koleksi di perangkat<input type="file" name="photo" accept="image/png,image/jpeg,image/webp"></label>
  <div class="full">${field('Tautan produk untuk pantauan stok', 'url', x.url, 'type="url" pattern="https://.+" maxlength="400"')}<small>Produk Music Plaza dan Choice Music LA dapat diperiksa jika toko membuka data stok.</small></div></div>
  <datalist id="bands">${opts(groups.map((g) => g.name))}</datalist>
  <div class="inline"><button class="submit">Simpan koleksi</button>${x.id ? btn('Hapus barang', 'deleteCard', id) : ''}</div></form>
  ${x.history?.map((h) => `<p>${dateText(h.date)} · ${money(h.price)}</p>`).join('') || ''}`)
+  const fieldPhoto = $('#cardEdit [name=photo]')
+  const preview = (file) => {
+    if (!file || !fieldPhoto.isConnected) return
+    const image = new Image(110, 144)
+    const url = URL.createObjectURL(file)
+    image.alt = ''
+    image.onload = image.onerror = () => URL.revokeObjectURL(url)
+    image.src = url
+    fieldPhoto.parentElement.querySelector('img')?.remove()
+    fieldPhoto.before(image)
+  }
+  if (x.id)
+    mediaDB('photo/' + x.id)
+      .then((file) => {
+        if (!fieldPhoto.files.length) preview(file)
+      })
+      .catch(() => {})
+  fieldPhoto.onchange = () => preview(fieldPhoto.files[0])
 }
 handlers.cardEdit = async (f) => {
   const duplicate = cards.find((c) => c.id !== f.recordId && sameItem(c, f))

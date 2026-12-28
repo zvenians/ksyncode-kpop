@@ -643,6 +643,28 @@ Jadwal sudah sesuai dengan sumber.|Schedule matches the source.|최신 일정과
 Jadwal belum bisa dicek. Coba lagi nanti.|Schedule check failed. Try again later.|일정을 확인할 수 없어요. 잠시 후 다시 시도하세요.
 Jadwal tidak ditemukan. Periksa pengumuman sebelum memesan.|Event missing from the schedule. Check the announcement before booking.|일정에 없는 행사예요. 예매 전에 공지를 확인하세요.
 `)
+vocabulary(`
+Perjalanan dan penginapan|Travel and stay|여행 및 숙소
+Peta dan transportasi|Maps and transport|지도와 교통
+Pilih foto|Choose photo|사진 선택
+Pilih kutipan|Choose a quote|문구 선택
+Tulis sendiri|Write your own|직접 쓰기
+Sumber kutipan|Quote source|문구 출처
+Kutipan wawancara|Interview excerpt|인터뷰 발췌
+Pilihan foto|Photo settings|사진 설정
+Lihat kartu|View card|카드 보기
+Kembali mengedit|Back to editing|편집으로 돌아가기
+Atur foto|Adjust photo|사진 조정
+Slogan fanbase|Fan slogan|팬 슬로건
+`)
+vocabulary(`
+Perbesar latar|Zoom background|배경 확대
+Geser latar|Pan background|배경 좌우 위치
+`)
+vocabulary(`
+Foto utuh|Fit full photo|사진 전체 보기
+Latar utuh|Fit full background|배경 전체 보기
+`)
 const originals = new WeakMap()
 function translate(input) {
   if (!input || language === 'id') return input
@@ -685,6 +707,7 @@ function setLanguage() {
   locale = { id: 'id-ID', en: 'en-US', ko: 'ko-KR' }[language]
   document.documentElement.lang = language
   localize(document.body)
+  if (typeof syncPicker === 'function') document.querySelectorAll('.picker select').forEach(syncPicker)
 }
 function startLocalization() {
   setLanguage()

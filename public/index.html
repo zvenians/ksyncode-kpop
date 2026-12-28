@@ -15,8 +15,12 @@
     <title>ksyncode · Fan Zone Indonesia</title>
     <link rel="icon" href="/star.svg" />
     <link rel="preload" href="/BebasNeue_400Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="/vendor/lenis/lenis.css" />
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/cinema.css" />
+    <link rel="stylesheet" href="/forms.css" />
+    <script defer src="/vendor/lenis/lenis.min.js"></script>
+    <script defer src="/scroll.js"></script>
     <script defer src="/locale.js"></script>
     <script defer src="/app.js"></script>
     <script defer src="/artists.js"></script>
@@ -24,6 +28,7 @@
     <script defer src="/binder.js"></script>
     <script defer src="/club.js"></script>
     <script defer src="/journal.js"></script>
+    <script defer src="/quotes.js"></script>
     <script defer src="/pass.js"></script>
   </head>
   <body>
@@ -83,7 +88,7 @@
       </div>
       <small>Fanbase independen Indonesia. Model pada sampul kampanye bersifat fiktif.</small>
     </footer>
-    <dialog>
+    <dialog data-lenis-prevent>
       <button class="icon close" aria-label="Tutup" data-do="close">×</button>
       <article></article>
     </dialog>

@@ -184,7 +184,10 @@ let plan = {},
 function showItinerary() {
   const e = currentEvent
   $('.itinerary').innerHTML =
-    `<small>${esc(eventText(e, 'title') || plan.name)}</small><strong>${dateText(plan.show, 'full')} ${e?.end_date ? ' / ' + dateText(e.end_date) : ''} ${esc(e?.clock)}</strong><p>${esc(eventText(e, 'location') || plan.venue || 'Venue menyusul')}</p>`
+    `<strong>${dateText(plan.show, 'full')} ${e?.end_date ? ' / ' + dateText(e.end_date) : ''} ${esc(e?.clock)}</strong><p>${esc(eventText(e, 'location') || plan.venue || 'Venue menyusul')}</p>`
+  const picker = $('[name=showPicker]')
+  picker.selectedOptions[0].dataset.caption = eventText(e, 'title') || plan.name
+  syncPicker(picker)
 }
 function zonesDiagram(seats) {
   const n = seats.length
@@ -356,7 +359,10 @@ actions.usePrice = (v) => {
     f = $('#budget').elements
   f[x.kind].value = x.amount
   f[x.kind].dataset.auto = 'no'
-  if (['car', 'transit', 'ride'].includes(x.kind)) f.mode.value = x.kind
+  if (['car', 'transit', 'ride'].includes(x.kind)) {
+    f.mode.value = x.kind
+    syncPicker(f.mode)
+  }
   budget()
   toast('Harga diterapkan')
 }
@@ -514,7 +520,7 @@ pages.trip = (draft) => {
  <div class="inline">${external(e?.source, 'Pengumuman acara')} ${btn('Pengingat presale', 'remind', rows.push({ ...e, type: 'ticketing', utc: null }) - 1)}${e ? btn('Periksa perubahan jadwal', 'checkTrip') : ''}</div>
  <form id="budget">
  ${['name', 'venue', 'show'].map((k) => `<input type="hidden" name="${k}" value="${esc(plan[k])}">`).join('')}
- <div class="inline" id="travelLinks"></div>
+ <fieldset><legend>Perjalanan dan penginapan</legend>
  <div class="formgrid">
  ${selectBox('Asal', 'from', options, plan.from)}${to === 'other' ? selectBox('Bandara tujuan', 'to', options, old?.to || to) : `<input type="hidden" name="to" value="${to}">`}${amountField('fund', 'Tabungan pribadi (Rp)', 0)}
  ${field('Kota keberangkatan', 'otherFrom', plan.otherFrom, 'maxlength="100"')}
@@ -531,13 +537,15 @@ pages.trip = (draft) => {
    ],
    plan.place,
  )}
- </div><h3>Tiket dan tempat duduk</h3>
+ </div>
+ ${detail('Peta dan transportasi', '<div class="inline" id="travelLinks"></div>')}
+ </fieldset><fieldset><legend>Tiket dan tempat duduk</legend>
  <small>${guide ? 'Cek denah dan ketersediaan tiket di sumber.' : 'Skema kategori untuk simulasi. Cocokkan letak kursi dengan denah resmi penyelenggara.'}</small>
  ${guide ? `<div class="inline">${external(guide.url, 'Harga tiket · ' + guide.credit)}${external(promoter, guide.credit === 'tiket.com' ? 'Weverse' : 'PK Entertainment')}</div>` : ''}
  ${zonesDiagram(guide?.seats || seatTypes)}
  <div class="seats">${(guide?.seats || seatTypes).map((t, i) => `<button type="button" data-do="seat" data-v="${i}" aria-pressed="${t === plan.category}" class="between ${t === plan.category ? 'selected' : ''}"><span>${esc(t)}</span>${guide ? '<span>' + money(guide.values[i] * 1000) + '</span>' : ''}</button>`).join('')}</div>
  <p id="seatInfo"></p><div class="formgrid">${field('Kategori', 'category', plan.category)}${field('Benefit', 'benefit', plan.benefit)}</div>
- <h3>Anggaran rupiah</h3>
+ </fieldset><fieldset><legend>Anggaran rupiah</legend>
  <p>Harga per orang, kecuali kamar dan sewa mobil yang dibagi rombongan. Pilih satu moda untuk perjalanan lokal.</p>
  <div class="formgrid">
  ${selectBox(
@@ -553,13 +561,14 @@ pages.trip = (draft) => {
  )}
  ${field('Jumlah perjalanan lokal', 'rides', plan.rides || 2, 'type="number" min="1" required')}
  ${field('Jarak motor sekali jalan (km)', 'distance', plan.distance, 'type="number" min="0" max="500" step="any"')}
- <div id="ojek" class="full"></div>
+ <div id="ojek" class="full"></div></div>
+ <div class="ledger">
  ${Object.keys(labels)
    .map((k) => amountField(k, labels[k], ['food', 'merch'].includes(k) ? 0 : ''))
    .join('')}
  </div>
  ${detail('Konversi harga ke rupiah', `<div class="formgrid">${selectBox('Mata uang', 'currency', ['IDR', 'KRW', 'SGD', 'MYR', 'THB', 'JPY', 'HKD', 'PHP', 'AUD', 'USD', 'EUR', 'GBP', 'TWD'], plan.currency)}${amountField('localPrice', 'Harga lokal')}</div><span id="fx"></span><strong id="conversion"></strong>`)}
- <button class="submit">Simpan rencana</button></form>
+ </fieldset><button class="submit">Simpan rencana</button></form>
  <h3>Menjelang konser</h3>
  ${boxes.map((t, i) => `<label><input type="checkbox" data-check="${i}" ${read('prep' + plan.id).includes(String(i)) ? 'checked' : ''}>${t}</label>`).join('')}
  <div class="inline">${external('https://www.youtube.com/results?search_query=' + enc((e?.artist_slug?.name || plan.name) + ' official fanchant guide'), 'Panduan fanchant')}<a class="under" href="#fans/${enc(id)}">Cari teman nonton</a></div>
@@ -608,6 +617,8 @@ pages.trip = (draft) => {
     if (k === 'to') {
       f.elements.currency.value = currencies[e.target.value] || 'IDR'
       f.elements.place.value = ''
+      syncPicker(f.elements.currency)
+      syncPicker(f.elements.place)
     }
     if (['from', 'to', 'place', 'currency', 'depart', 'back'].includes(k)) {
       if (['from', 'to', 'place'].includes(k))

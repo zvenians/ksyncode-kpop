@@ -82,7 +82,44 @@ const opts = (items, v) =>
 const field = (label, name, v = '', extra = '') =>
   `<label>${label}<input name="${name}" value="${esc(v)}" ${extra}></label>`
 const selectBox = (label, name, items, v) =>
-  `<label>${label}<select name="${name}">${opts(items, v)}</select></label>`
+  `<label class="picker">${label}<select name="${name}">${opts(items, v)}</select><span class="picked" aria-hidden="true"></span></label>`
+function uploadField(label, name, accept = 'image/jpeg,image/png,image/webp') {
+  return `<label class="filePick full">${label}<input type="file" name="${name}" id="${name}" accept="${accept}">
+    <span class="filePrompt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 14v6h16v-6M12 16V3M6 9l6-6 6 6"/></svg><span>${accept.startsWith('audio') ? 'Pilih file audio' : 'Pilih foto'}</span></span></label>`
+}
+// Keep the native system picker and mirror its selection in a wrapping line on small screens.
+function syncPicker(select) {
+  const view = select.nextElementSibling
+  if (!view?.matches('.picked')) return
+  const label = select.selectedOptions[0]?.dataset.caption || select.selectedOptions[0]?.textContent || ''
+  if (view.textContent !== label) view.textContent = label
+}
+function syncUpload(input) {
+  const name = input.nextElementSibling.querySelector('span')
+  name.translate = !input.files.length
+  name.textContent =
+    input.files[0]?.name || (input.accept.startsWith('audio') ? 'Pilih file audio' : 'Pilih foto')
+}
+document.addEventListener(
+  'change',
+  ({ target }) => {
+    if (target.matches('select')) syncPicker(target)
+    if (target.matches('.filePick input')) syncUpload(target)
+  },
+  true,
+)
+new MutationObserver((records) => {
+  const selects = new Set()
+  for (const record of records) {
+    if (record.target.nodeName === 'OPTION') selects.add(record.target.parentElement)
+    for (const element of record.addedNodes) {
+      if (element.nodeType !== 1 || !element.isConnected) continue
+      if (element.matches('.picker')) selects.add(element.querySelector('select'))
+      for (const select of element.querySelectorAll('.picker select')) selects.add(select)
+    }
+  }
+  for (const select of selects) if (select) syncPicker(select)
+}).observe(document.body, { childList: true, subtree: true })
 const heading = (t, href = '', cta = 'Lihat semua') =>
   `<div class="bar"><h2>${esc(t)}</h2>${href ? `<a class="under" href="${href}">${cta}</a>` : ''}</div>`
 const inner = (t, extra = '') =>
@@ -349,7 +386,6 @@ function renderIndex() {
   )
   $('#content').innerHTML =
     `<div class="filterline">${tabs(filters, region)}${searchField(label)}</div>${page === 'concert' ? '<div id="plans"></div>' : ''}<div id="results"></div>`
-  $('.tabs .selected')?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
   if (page === 'concert') $('#plans').innerHTML = planLinks()
   drawList()
 }
@@ -434,11 +470,25 @@ function home() {
   if (!$('#cover')) main.innerHTML = cover
   slideNo = 0
   let start
-  $('.hero').ontouchstart = (e) => (start = e.touches[0].clientX)
-  $('.hero').ontouchend = (e) => {
-    const dx = e.changedTouches[0].clientX - start
-    if (Math.abs(dx) > 65) slide(dx < 0 ? 1 : -1)
-  }
+  const hero = $('.hero')
+  hero.addEventListener(
+    'touchstart',
+    (e) => {
+      start = e.touches.length === 1 ? e.touches[0] : null
+    },
+    { passive: true },
+  )
+  hero.addEventListener(
+    'touchend',
+    (e) => {
+      if (!start) return
+      const dx = e.changedTouches[0].clientX - start.clientX,
+        dy = e.changedTouches[0].clientY - start.clientY
+      if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.6) slide(dx < 0 ? 1 : -1)
+      start = null
+    },
+    { passive: true },
+  )
   main.insertAdjacentHTML(
     'beforeend',
     `<div class="strip">${groups
@@ -563,7 +613,7 @@ async function route(reset = true) {
     )
     document.body.dataset.page = page
     document.title = translate(titleMap[page]) + ' · ksyncode'
-    window.scrollTo(0, 0)
+    resetPageScroll()
   }
   const feedsByPage = {
     home: ['agenda', 'news', 'kr'],

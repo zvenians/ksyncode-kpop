@@ -58,7 +58,7 @@ function musicControls(g) {
   return `<div class="ticket"><h3>Musik ${esc(g.name)}</h3><div id="sound"></div>
  <small id="audioNote">Pilih audio milikmu sekali. Lagu tersimpan hanya di browser ini dan diputar saat profil dibuka jika diizinkan.</small>
  <label><input type="checkbox" id="autoplay" ${read('autoMusic', true) ? 'checked' : ''}>Putar otomatis</label>
- <label>File audio untuk grup ini<input type="file" accept="audio/*" id="track"></label>
+ ${uploadField('File audio untuk grup ini', 'track', 'audio/*')}
  <div id="removeTrack" hidden>${btn('Hapus lagu lokal', 'removeTrack')}</div></div>`
 }
 document.addEventListener('change', async (e) => {
@@ -83,6 +83,7 @@ actions.removeTrack = async () => {
   stopMusic()
   $('#sound').replaceChildren()
   $('#track').value = ''
+  $('#track').dispatchEvent(new Event('change', { bubbles: true }))
   $('#audioNote').textContent = 'Lagu lokal dihapus.'
   $('#removeTrack').hidden = true
   await mediaDB('music/' + activeGroup.name, null)

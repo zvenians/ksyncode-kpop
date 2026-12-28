@@ -83,7 +83,7 @@ option {
     linear-gradient(90deg, #1400053b, transparent 29% 71%, #1400053b);
 }
 .hero img {
-  animation: opening 8s var(--cut) both;
+  animation: opening 3.8s var(--cut) both;
 }
 @keyframes opening {
   from {
@@ -159,7 +159,7 @@ footer {
 .wrap > .headline + #content,
 .profile,
 dialog[open] {
-  animation: enter 0.38s var(--cut) both;
+  animation: enter 0.32s var(--cut);
 }
 @keyframes reveal {
   from {
@@ -198,7 +198,7 @@ dialog[open] {
 .list > .row:before {
   content: '';
   position: absolute;
-  inset: 0 -1.4vw;
+  inset: 0;
   z-index: -1;
   background: #ffffff07;
   opacity: 0;

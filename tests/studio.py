@@ -19,20 +19,41 @@ with sync_playwright() as pw:
     assert page.locator('[name=quote]').input_value()=='Bang! Tan!'
     assert page.locator('[name=band] option').count()>=46
     page.locator('[name=display]').fill('서울에서 만나요')
+    page.locator('[name=portrait]').set_input_files(dict(name='bad.png',mimeType='image/png',buffer=b'invalid'))
+    page.locator('#artState').get_by_text('Pilih JPG, PNG',exact=False).wait_for()
+    assert page.locator('#portrait').input_value()==''
+    assert page.locator('#portrait + .filePrompt').inner_text()=='Pilih foto'
     page.locator('[name=portrait]').set_input_files(str(Path(__file__).parents[1]/'public/cover.webp'))
     page.locator('#passEditor summary').click()
     page.locator('input[name=zoom]').fill('155')
     page.locator('input[name=panX]').fill('10')
+    page.locator('[name=fitPhoto]').check()
+    page.locator('[name=fitGroup]').check()
+    assert page.locator('[name=zoom]').is_disabled()
+    assert page.locator('[name=wallZoom]').is_disabled()
+    page.locator('[name=fitPhoto]').uncheck()
+    page.locator('[name=fitGroup]').uncheck()
+    page.locator('[name=wallpaper]').set_input_files(str(Path(__file__).parents[1]/'public/binder.webp'))
+    page.locator('#photoCredit').get_by_text('Latar pribadi').wait_for()
+    page.locator('[name=tint]').select_option('#99f3e0')
+    for slider in ['wallZoom','wallX','panY','horizon']:
+        page.locator('[name='+slider+']').fill('124' if slider=='wallZoom' else '64')
+    page.locator('[name=quote]').fill('A personal message that wraps over two lines and stays on the card.')
+    assert page.locator('#quoteChoices [aria-pressed=true]').count()==0
     for lang,name in [('en','Download PDF'),('ko','PDF 다운로드'),('id','Unduh PDF')]:
         page.locator('#language').select_option(lang)
         assert page.locator('[data-format=pdf]').inner_text()==name
         assert page.locator('[name=display]').input_value()=='서울에서 만나요'
     page.locator('[name=band]').select_option('TWICE')
     assert page.locator('[name=quote]').input_value()=='One in a million!'
+    assert page.locator('#wallpaper + .filePrompt').inner_text()=='Pilih foto'
     page.locator('#exports button:enabled').first.wait_for()
+    page.evaluate("window.print=()=>document.body.dataset.printRequested='yes'")
+    page.locator('[data-format=print]').click()
+    assert page.locator('body').get_attribute('data-print-requested')=='yes'
     for fmt in ['png','pdf']:
         with page.expect_download() as download:
-            page.locator('[data-format='+fmt+']').click()
+            page.locator('[data-format=pdf] svg' if fmt=='pdf' else '[data-format=png]').click()
         path=download.value.path()
         assert path.stat().st_size>10000
         if fmt=='png':
@@ -50,6 +71,28 @@ with sync_playwright() as pw:
     page.emulate_media(media='screen')
     assert not errors,errors
     print('OK local photo, crop controls, group and language switch, 2022x1275 PNG, 85.60x53.98 mm PDF and print styles')
+    # Exercise all choices in one session without refetching the artist photos.
+    page.route('https://cdn-images.dzcdn.net/**',lambda route:route.fulfill(path=str(Path(__file__).parents[1]/'public/stage.webp'),content_type='image/webp',headers={'Access-Control-Allow-Origin':'*'}))
+    result=page.evaluate("""() => {
+      let n=0
+      const select=document.querySelector('select[name=band]')
+      for(const option of select.options) {
+        select.value=option.value
+        select.dispatchEvent(new Event('change',{bubbles:true}))
+        const buttons=[...document.querySelectorAll('#quoteChoices button')]
+        if(buttons.length!==3||new Set(buttons.map(b=>b.textContent)).size!==3)throw Error(option.value)
+        for (const b of buttons){
+          b.click()
+          if(b.textContent.trim()!==document.querySelector('[name=quote]').value ||
+             document.querySelectorAll('#quoteChoices [aria-pressed=true]').length!==1 ||
+             !document.querySelector('#quoteType a[href^="https://"]'))throw Error(option.value)
+          n++
+        }
+      }
+      return n
+    }""")
+    assert result==138,result
+    print('OK 138 card choices, attribution links and selection state')
     page.goto(url+'#trip',wait_until='domcontentloaded')
     page.locator('#budget').wait_for()
     selected=page.locator('[name=showPicker]').select_option(index=1)[0]
