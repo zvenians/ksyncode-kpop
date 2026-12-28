@@ -634,6 +634,15 @@ vocabulary(`
 Pilih notifikasi|Choose alerts|알림 선택
 Barang ini sudah ada. Ubah jumlah di catatan sebelumnya.|Already in your collection. Update the quantity on the existing item.|이미 있는 상품이에요. 기존 항목의 수량을 수정하세요.
 `)
+vocabulary(`
+Sapaan grup|Group greeting|그룹 인사말
+Slogan fans|Fan slogan|팬 슬로건
+Kalimat sendiri|Your own words|나만의 문구
+Periksa perubahan jadwal|Check schedule changes|일정 변경 확인
+Jadwal sudah sesuai dengan sumber.|Schedule matches the source.|최신 일정과 일치해요.
+Jadwal belum bisa dicek. Coba lagi nanti.|Schedule check failed. Try again later.|일정을 확인할 수 없어요. 잠시 후 다시 시도하세요.
+Jadwal tidak ditemukan. Periksa pengumuman sebelum memesan.|Event missing from the schedule. Check the announcement before booking.|일정에 없는 행사예요. 예매 전에 공지를 확인하세요.
+`)
 const originals = new WeakMap()
 function translate(input) {
   if (!input || language === 'id') return input

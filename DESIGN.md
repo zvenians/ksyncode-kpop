@@ -5,6 +5,8 @@ Urutan baca berbeda di tiap halaman. Agenda menempatkan tanggal di tepi kiri. Di
 
 Fan Card memakai format lanskap [85,60 × 53,98 mm](https://mpn.komdigi.go.id/index.php/e-ktp-untuk-indonesia-akurat-tertib-dan-sejahtera/). Foto pengguna dan grup punya area terpisah. Warna aksen dapat diganti. Kalimat kartu berbahasa Inggris dengan sapaan pendek atau slogan buatan fans yang diberi label di editor. Rujukan sapaan termasuk [Koreaboo](https://www.koreaboo.com/lists/10-fun-kpop-idol-group-greetings-unforgettable-catchy/), [Soompi](https://www.soompi.com/article/529213wpp/exclusive-exo-interview-at-mtv-asia-world-stage-in-malaysia), [K Village](https://kvillage.jp/kvillage-tennoji/324410/), [K Village untuk girl group](https://kvillage.jp/school/tennoji/blog/325111/) dan [diskusi fans](https://www.reddit.com/r/kpopthoughts/comments/1mhk2vp/).
 
+Pilihan kutipan menyertakan sumber di editor, termasuk [V di Soompi](https://www.soompi.com/article/1269035wpp/kim-joon-ho-shares-sweet-text-messages-exchanged-btss-v-2-days-1-night) dan [Jisoo di K-magazine](https://kmagazine.mx/k-pop/frases-que-blackpink-si-dijo-divertidas-iconic-lines/).
+
 Referensi arah visual dan interaksi
 - https://elements.envato.com/echowave-music-festival-website-FFVTQTG
 - https://elements.envato.com/nuansa-music-music-band-figma-template-SUBPNE6

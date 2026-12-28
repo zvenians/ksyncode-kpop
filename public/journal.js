@@ -45,7 +45,7 @@ pages.journal = () => {
  ${selectBox('Tahun rekap', 'year', [...new Set([year, ...entries.map((x) => x.date.slice(0, 4)), ...cards.flatMap((c) => c.history.map((x) => x.date.slice(0, 4))), ...read('activity').map((x) => x.date.slice(0, 4)), ...read('scores').map((x) => x.when.slice(0, 4))])], year)}
  <div id="wrapped">${wrapped(year)}</div>
  <h3>Jurnal pribadi</h3>
- ${entries.map((x) => `<div class="ticket"><small>${dateText(x.date)} · ${esc(x.kind)}</small><h4>${esc(x.title)}</h4><p>${esc(x.note)}</p>${btn('Hapus catatan', 'dropEntry', x.id)}</div>`).join('') || empty('Belum ada catatan. Ceritakan pengalaman konser pertamamu.')}
+ ${entries.map((x) => `<div class="ticket"><small>${dateText(x.date)} · ${esc(x.kind)}</small><h4 translate="no">${esc(x.title)}</h4><p translate="no">${esc(x.note)}</p>${btn('Hapus catatan', 'dropEntry', x.id)}</div>`).join('') || empty('Belum ada catatan. Ceritakan pengalaman konser pertamamu.')}
  </aside></div>`
   $('[name=year]').onchange = (e) => ($('#wrapped').innerHTML = wrapped(e.target.value))
 }

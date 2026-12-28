@@ -18,6 +18,19 @@ const greetings = {
   'NCT WISH': 'To the world, here is NCT!',
   ZEROBASEONE: 'D-1, be the one!',
   BOYNEXTDOOR: 'Who’s there?',
+  MAMAMOO: 'I say Mama, Mamamoo!',
+}
+const memberQuotes = {
+  BTS: [
+    'We purple you.',
+    'V',
+    'https://www.soompi.com/article/1269035wpp/kim-joon-ho-shares-sweet-text-messages-exchanged-btss-v-2-days-1-night',
+  ],
+  BLACKPINK: [
+    'I’m Jisoo, I’m okay.',
+    'Jisoo',
+    'https://kmagazine.mx/k-pop/frases-que-blackpink-si-dijo-divertidas-iconic-lines/',
+  ],
 }
 const fanLines = {
   BLACKPINK: 'Four girls. A whole sky of pink lights.',
@@ -193,6 +206,7 @@ pages.card = () => {
        ['#ffffff', 'White'],
      ]),
  )}
+ <div id="quoteChoices" class="inline"></div>
  ${field('Kalimat di kartu', 'quote', '', 'maxlength="52"')}<small id="quoteType"></small>
  <div id="photoCredit"></div>
  </form></div>`
@@ -213,13 +227,40 @@ pages.card = () => {
   async function loadBand() {
     const token = ++loadId,
       band = group(el.band.value)
-    el.quote.value = greetings[band.name] || fanLines[band.name] || 'Meet me at the encore.'
+    const member = memberQuotes[band.name]
+    const lines = [
+      member && [member[0], member[1], external(member[2], member[1] + ' · ' + band.name)],
+      greetings[band.name] && [greetings[band.name], 'Sapaan grup', 'Sapaan grup. Boleh diganti.'],
+      [
+        fanLines[band.name] || 'Save me a seat, ' + (band.fandom || band.name) + '!',
+        'Slogan fans',
+        'Slogan buatan fans. Boleh diganti.',
+      ],
+    ].filter(Boolean)
+    const choices = $('#quoteChoices')
+    choices.innerHTML =
+      lines.length > 1
+        ? lines
+            .map((line, i) => `<button type="button" class="under" data-line="${i}">${esc(line[1])}</button>`)
+            .join('')
+        : ''
+    function chooseLine(index) {
+      el.quote.value = lines[index][0]
+      $('#quoteType').innerHTML = lines[index][2]
+      for (const b of $$('button', choices)) b.setAttribute('aria-pressed', Number(b.dataset.line) === index)
+      paint()
+    }
+    choices.onclick = (event) => {
+      if (event.target.dataset.line) chooseLine(Number(event.target.dataset.line))
+    }
+    el.quote.oninput = () => {
+      $('#quoteType').textContent = 'Kalimat sendiri'
+      for (const b of $$('button', choices)) b.setAttribute('aria-pressed', 'false')
+    }
+    chooseLine(0)
     el.bias.value = read('bias' + band.name, '')
     el.wallpaper.value = ''
-    el.horizon.value = 40
-    $('#quoteType').textContent = greetings[band.name]
-      ? 'Sapaan grup. Boleh diganti.'
-      : 'Slogan buatan fans. Boleh diganti.'
+    el.horizon.value = 50
     $('#biasChoices').innerHTML = opts(members(band).map((m) => m.name))
     $('#photoCredit').innerHTML = external(
       'https://www.deezer.com/artist/' + band.deezer,

@@ -14,6 +14,9 @@ with sync_playwright() as pw:
     page.on('request',lambda req:errors.append(req.method) if req.method not in ('GET','HEAD') else None)
     page.goto(url+'#card/BTS',wait_until='domcontentloaded')
     page.locator('#exports button:enabled').first.wait_for()
+    assert page.locator('[name=quote]').input_value()=='We purple you.'
+    page.locator('[data-line="1"]').click()
+    assert page.locator('[name=quote]').input_value()=='Bang! Tan!'
     assert page.locator('[name=band] option').count()>=46
     page.locator('[name=display]').fill('서울에서 만나요')
     page.locator('[name=portrait]').set_input_files(str(Path(__file__).parents[1]/'public/cover.webp'))
@@ -50,9 +53,24 @@ with sync_playwright() as pw:
     page.goto(url+'#trip',wait_until='domcontentloaded')
     page.locator('#budget').wait_for()
     selected=page.locator('[name=showPicker]').select_option(index=1)[0]
-    page.wait_for_function("id=>currentEvent.id===id",arg=selected)
+    page.locator('[name=showPicker] option:first-child[value="'+selected+'"]').wait_for(state='attached')
     assert page.locator('#budget [name=show]').input_value()==page.evaluate('currentEvent.date')
     assert page.locator('#budget [name=venue]').input_value()==page.evaluate("currentEvent.location||''")
     assert not page.locator('#budget [name=show]').is_visible()
     print('OK dates and venue from concert selection')
+    page.locator('[name=fund]').fill('172000')
+    def revised_schedule(route):
+        response=route.fetch()
+        feed=response.json()
+        item=next(item for item in feed['data'] if item['id']==selected)
+        item.update(date='2031-12-01',end_date=None,time_kst='',location='Tokyo Dome, Tokyo, Japan')
+        route.fulfill(response=response,json=feed)
+    page.route('**/api/feed?kind=agenda',revised_schedule)
+    page.locator('[data-do="checkTrip"]').click()
+    page.locator('input[name=show][value="2031-12-01"]').wait_for(state='attached')
+    assert page.locator('[name=fund]').input_value()=='172000'
+    assert page.locator('[name=to]').input_value()=='NRT'
+    assert page.locator('[name=depart]').input_value()=='2031-12-01'
+    assert not errors,errors
+    print('OK simulated schedule change, airport mapping and draft retained')
     browser.close()

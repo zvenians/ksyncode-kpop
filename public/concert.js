@@ -247,7 +247,8 @@ function budget() {
       `<p>Acuan motor Jabodetabek · ${money(low)} sampai ${money(high)} per perjalanan. Biaya aplikasi dapat berbeda.</p>${external('https://jdih.kemenhub.go.id/api/media?data=Fho1967SU50KeVb6NRIJpK8Qie73hn1RX48Y95k6CcAp4p8JxYbTboQ48ZQxOhCLbC8W8rf5AHrkr4DsAcFFrTvw4uQoJe6rlGT8LTX0WiFEI9KwVh1owc3TJ95BkyO3sfI2BDS1bJu3pqd4lueqZfY74pKXlawH36Zsj73SV3tYveB83xCR3FYS4PFHPCgIwWnEs7BRh8iY4MWBnK5Mr9nlOB8S#page=7', 'Kemenhub · Zona II')} ${btn('Pakai batas atas', 'ojek', high)}`
   } else $('#ojek').replaceChildren()
   form.elements.distance.parentElement.hidden = v.to !== 'CGK' || v.mode !== 'ride'
-  form.elements.place.parentElement.hidden = v.to !== 'CGK'
+  form.elements.place.parentElement.hidden = v.to !== 'CGK' || v.stay !== 'Hotel'
+  form.elements.rooms.parentElement.hidden = v.stay !== 'Hotel'
   form.elements.rides.parentElement.hidden = !['ride', 'transit'].includes(v.mode)
 }
 function prices() {
@@ -328,6 +329,7 @@ async function updateQuotes() {
   const sorted = quotes
     .filter((x) => x.amount)
     .sort((a, b) => Number(!!b.live) - Number(!!a.live) || a.amount - b.amount)
+  let stale = false
   for (const k of ['flight', 'hotel', 'car', 'transit', 'airport']) {
     const input = form.elements[k],
       x = sorted.find((q) => q.kind === k)
@@ -339,8 +341,13 @@ async function updateQuotes() {
       input.value = x.amount
       input.dataset.auto = 'yes'
       input.title = x.provider
+    } else if (!x && input.value && input.dataset.auto === 'yes') {
+      input.value = ''
+      input.removeAttribute('title')
+      stale = true
     }
   }
+  if (stale) toast('Tarif terbaru belum tersedia. Angka otomatis sebelumnya dihapus.')
   prices()
   budget()
 }
@@ -391,12 +398,44 @@ handlers.budget = (f, form) => {
     location.hash = 'concert'
   }
 }
-pages.trip = () => {
+// Keep the user's current budget draft across an upstream change. Never overwrite the saved trip on refresh.
+async function checkTrip(manual = false) {
+  const form = $('#budget'),
+    event = currentEvent
+  if (!form || !event) return
+  const feed = await fetchFeed('agenda', manual)
+  if (!form.isConnected) return
+  if (feed.failed) {
+    if (manual) toast('Jadwal belum bisa dicek. Coba lagi nanti.')
+    return
+  }
+  const revised = events().find((e) => key(e) === key(event) && isConcert(e))
+  if (!revised) {
+    $('#tripUpdate').textContent = 'Jadwal tidak ditemukan. Periksa pengumuman sebelum memesan.'
+    return
+  }
+  if (eventSig(revised) === eventSig(event)) {
+    if (manual) toast('Jadwal sudah sesuai dengan sumber.')
+    return
+  }
+  const draft = {
+    ...Object.fromEntries(new FormData(form)),
+    id: plan.id,
+    source: event.source,
+    auto: Object.keys(labels).filter((k) => form.elements[k].dataset.auto === 'yes'),
+  }
+  pages.trip(draft)
+}
+actions.checkTrip = () => checkTrip(true)
+setInterval(() => {
+  if (page === 'trip' && !document.hidden) checkTrip()
+}, 1800000)
+pages.trip = (draft) => {
   const shows = events().filter(isConcert)
-  const savedPlan = read('trips').find((t) => t.id === arg)
+  const savedPlan = draft || read('trips').find((t) => t.id === arg)
   const next = shows.filter(upcoming)
   const e =
-    shows.find((e) => key(e) === arg) ||
+    shows.find((e) => key(e) === (draft?.id || arg)) ||
     shows.find((e) => savedPlan?.source && e.source === savedPlan.source && e.title === savedPlan.name) ||
     (!arg && (next.find((e) => /indonesia|jakarta|bsd/i.test(e.location)) || next[0]))
   if (!e && !savedPlan) {
@@ -471,8 +510,8 @@ pages.trip = () => {
   $('#content').innerHTML = `<div class="split"><section>
  ${selectBox('Pilih konser', 'showPicker', choices, e ? key(e) : id)}
  <div class="itinerary"></div>
- ${moved ? '<p role="alert">Jadwal berubah. Cek ulang perjalanan sebelum menyimpan.</p>' : !e ? '<p role="alert">Acara tidak ada di jadwal terbaru. Ini salinan tersimpan.</p>' : ''}
- <div class="inline">${external(e?.source, 'Pengumuman acara')} ${btn('Pengingat presale', 'remind', rows.push({ ...e, type: 'ticketing', utc: null }) - 1)}</div>
+ <p role="alert" id="tripUpdate">${moved || draft ? 'Jadwal berubah. Cek ulang perjalanan sebelum menyimpan.' : !e ? 'Acara tidak ada di jadwal terbaru. Ini salinan tersimpan.' : ''}</p>
+ <div class="inline">${external(e?.source, 'Pengumuman acara')} ${btn('Pengingat presale', 'remind', rows.push({ ...e, type: 'ticketing', utc: null }) - 1)}${e ? btn('Periksa perubahan jadwal', 'checkTrip') : ''}</div>
  <form id="budget">
  ${['name', 'venue', 'show'].map((k) => `<input type="hidden" name="${k}" value="${esc(plan[k])}">`).join('')}
  <div class="inline" id="travelLinks"></div>
