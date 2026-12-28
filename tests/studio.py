@@ -15,38 +15,47 @@ with sync_playwright() as pw:
     page.goto(url+'#card/BTS',wait_until='domcontentloaded')
     page.locator('#exports button:enabled').first.wait_for()
     assert page.locator('[name=quote]').input_value()=='We purple you.'
+    page.locator('#tab-sayings').click()
     page.locator('[data-line="1"]').click()
     assert page.locator('[name=quote]').input_value()=='Bang! Tan!'
     assert page.locator('[name=band] option').count()>=46
+    page.locator('#tab-identity').click()
     page.locator('[name=display]').fill('서울에서 만나요')
     page.locator('[name=portrait]').set_input_files(dict(name='bad.png',mimeType='image/png',buffer=b'invalid'))
     page.locator('#artState').get_by_text('Pilih JPG, PNG',exact=False).wait_for()
     assert page.locator('#portrait').input_value()==''
     assert page.locator('#portrait + .filePrompt').inner_text()=='Pilih foto'
     page.locator('[name=portrait]').set_input_files(str(Path(__file__).parents[1]/'public/cover.webp'))
-    page.locator('#passEditor summary').click()
+    page.locator('#tab-artwork').click()
     page.locator('input[name=zoom]').fill('155')
     page.locator('input[name=panX]').fill('10')
     page.locator('[name=fitPhoto]').check()
+    page.locator('#tab-stageTools').click()
     page.locator('[name=fitGroup]').check()
     assert page.locator('[name=zoom]').is_disabled()
     assert page.locator('[name=wallZoom]').is_disabled()
-    page.locator('[name=fitPhoto]').uncheck()
     page.locator('[name=fitGroup]').uncheck()
+    page.locator('#tab-portraitTools').click()
+    page.locator('[name=fitPhoto]').uncheck()
+    page.locator('[name=panY]').fill('64')
+    page.locator('#tab-stageTools').click()
     page.locator('[name=wallpaper]').set_input_files(str(Path(__file__).parents[1]/'public/binder.webp'))
     page.locator('#photoCredit').get_by_text('Latar pribadi').wait_for()
-    page.locator('[name=tint]').select_option('#99f3e0')
-    for slider in ['wallZoom','wallX','panY','horizon']:
+    page.locator('[name=tint][value="#99f3e0"]').check()
+    assert page.locator('#tintLabel').inner_text()=='Mint'
+    for slider in ['wallZoom','wallX','horizon']:
         page.locator('[name='+slider+']').fill('124' if slider=='wallZoom' else '64')
+    page.locator('#tab-sayings').click()
     page.locator('[name=quote]').fill('A personal message that wraps over two lines and stays on the card.')
     assert page.locator('#quoteChoices [aria-pressed=true]').count()==0
     for lang,name in [('en','Download PDF'),('ko','PDF 다운로드'),('id','Unduh PDF')]:
         page.locator('#language').select_option(lang)
         assert page.locator('[data-format=pdf]').inner_text()==name
         assert page.locator('[name=display]').input_value()=='서울에서 만나요'
+    page.locator('#tab-identity').click()
     page.locator('[name=band]').select_option('TWICE')
     assert page.locator('[name=quote]').input_value()=='One in a million!'
-    assert page.locator('#wallpaper + .filePrompt').inner_text()=='Pilih foto'
+    assert page.locator('#wallpaper + .filePrompt').text_content().strip()=='Pilih foto'
     page.locator('#exports button:enabled').first.wait_for()
     page.evaluate("window.print=()=>document.body.dataset.printRequested='yes'")
     page.locator('[data-format=print]').click()

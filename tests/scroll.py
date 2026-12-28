@@ -60,10 +60,10 @@ with sync_playwright() as pw:
                 phone.locator('[data-do=editCard]').first.tap()
                 phone.locator('dialog[open]').wait_for()
             if path=='card':
-                phone.locator('#passEditor summary').tap()
+                phone.locator('#tab-sayings').tap()
                 phone.locator('[data-line="2"]').tap()
-                phone.locator('#viewProof').tap()
-                assert phone.locator('#proof').bounding_box()['y']>=0
+                proof=phone.locator('#proof').bounding_box()
+                assert 0<=proof['y'] and proof['y']+proof['height']<=phone.locator('[data-line="2"]').bounding_box()['y']
             for width,height in [(320,568),(375,667),(430,932),(844,390),(1024,768)]:
                 phone.set_viewport_size({'width':width,'height':height})
                 assert phone.evaluate("""() => [document.documentElement,...document.querySelectorAll(

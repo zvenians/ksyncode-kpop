@@ -652,7 +652,13 @@ Tulis sendiri|Write your own|직접 쓰기
 Sumber kutipan|Quote source|문구 출처
 Kutipan wawancara|Interview excerpt|인터뷰 발췌
 Pilihan foto|Photo settings|사진 설정
-Lihat kartu|View card|카드 보기
+Geser foto atau latar. Cubit untuk zoom.|Drag either photo. Pinch to zoom.|사진을 움직이거나 두 손가락으로 확대해 보세요.
+Atur ulang|Reset position|위치 초기화
+Edit Fan Card|Edit Fan Card|팬 카드 편집
+Kutipan|Quotes|문구
+Nama panggilanmu|Your nickname|닉네임
+Semua member|All members|멤버 전원
+Ganti foto|Change photo|사진 바꾸기
 Kembali mengedit|Back to editing|편집으로 돌아가기
 Atur foto|Adjust photo|사진 조정
 Slogan fanbase|Fan slogan|팬 슬로건

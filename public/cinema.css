@@ -503,13 +503,6 @@ html[lang='ko'] :is(.caption h1, .profile h1, .artistline .story) {
   }
 }
 @media (max-width: 840px) {
-  .studio {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-  .proof {
-    position: static;
-  }
   .headline {
     min-height: 156px;
     padding-block: 34px 12px;
@@ -657,8 +650,23 @@ html[lang='ko'] :is(.caption h1, .profile h1, .artistline .story) {
     animation: none;
     position: static;
   }
-  body[data-page='card'] :is(header, footer, .headline, #passEditor, dialog, #toast, .proof > *:not(canvas)) {
+  body[data-page='card']
+    :is(
+      header,
+      footer,
+      .headline,
+      #passEditor,
+      dialog,
+      #toast,
+      .proof > *:not(.liveCard),
+      .photoZone,
+      #artState
+    ) {
     display: none !important;
+  }
+  body[data-page='card'] .passSurface {
+    width: 85.6mm;
+    margin: 0;
   }
   #proof {
     width: 85.6mm;
