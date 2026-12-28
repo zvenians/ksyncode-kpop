@@ -10,7 +10,11 @@ Fan Card memakai format lanskap [85,60 × 53,98 mm](https://mpn.komdigi.go.id/in
 
 Setiap grup punya tiga pilihan dari wawancara, ucapan anggota atau sapaan grup. Sumber bisa dibuka di bawah pilihan aktif, termasuk [V di Soompi](https://www.soompi.com/article/1269035wpp/kim-joon-ho-shares-sweet-text-messages-exchanged-btss-v-2-days-1-night) dan [Jisoo di K-magazine](https://kmagazine.mx/k-pop/frases-que-blackpink-si-dijo-divertidas-iconic-lines/). Kapitalisasi dan tanda baca akhir diseragamkan untuk cetak.
 
-Potret berbingkai lengkung berada di atas nama fandom. Foto grup melebur ke warna kertas agar nama penggemar terbaca dengan jelas. Nama memakai [Cormorant Garamond](https://github.com/google/fonts/tree/main/ofl/cormorantgaramond) yang dimuat dari situs sendiri. Garis lengkung tipis di tepi kartu mengambil pola ukiran pada kertas koleksi. Motif bintang mengulang lambang ksyncode. Noir memakai latar tinta dengan bidang kutipan metalik. Pearl memakai latar gading dengan bidang kutipan gelap. Kedua gaya menempatkan kutipan pada pita bawah supaya teks tidak menutupi wajah di foto grup.
+Encore mengacu pada [tiket film koleksi Megabox](https://www.beautimode.com/article/content/87091/). Foto instan miring lima derajat dengan nama memakai [Mr Dafoe](https://github.com/google/fonts/tree/main/ofl/mrdafoe). Nama grup memakai [Anton](https://github.com/google/fonts/tree/main/ofl/anton) di bawah foto grup. Sisi tiket menyimpan nama fandom, sketsa dan tanggal debut sesuai ketelitian katalog. Efek kilau dihasilkan dari warna cetak biasa.
+
+Cinema memakai dua foto yang bertemu di tengah poster. Warna foto grup menyambung latar di sela kedua gambar. Nama penggemar memakai [Cormorant Garamond](https://github.com/google/fonts/tree/main/ofl/cormorantgaramond) dan nama grup memakai Bebas Neue. Semua huruf dimuat dari situs. Noir mempertahankan warna foto dengan latar gelap. Silver memakai foto hitam putih. Pearl memakai latar gading.
+
+Pratinjau layar penuh menempatkan kanvas asli di depan warna yang diambil dari kartu. Saat pratinjau diputar, koordinat sentuhan ikut berputar. Arah cetak tetap lanskap.
 
 Di ponsel, pratinjau menempel di atas editor dan menyesuaikan tinggi area yang terlihat. Saat layar mendatar dan cukup lebar, kartu pindah ke samping. Profil, Foto dan Kutipan memakai tab agar pengunjung bisa langsung berpindah bagian. Tombol warna memakai warna sebenarnya. Penggeser dan gestur dua jari mengatur posisi yang sama pada pratinjau dan berkas cetak.
 

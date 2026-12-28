@@ -92,8 +92,16 @@ function wireStudioTabs(list) {
   return open
 }
 // Coordinate system shared by the interactive preview and the ID-1 print master.
-const portraitFrame = { x: 100, y: 172, w: 506, h: 696 }
-const stageFrame = { x: 666, y: 0, w: 1356, h: 816, clearHeight: 590 }
+const editions = {
+  cinema: [
+    { x: 0, y: 0, w: 702, h: 966, clearHeight: 766 },
+    { x: 702, y: 0, w: 1320, h: 907, clearHeight: 678 },
+  ],
+  encore: [
+    { x: 109, y: 170, w: 516, h: 695, tilt: -5 },
+    { x: 664, y: 0, w: 1150, h: 765, clearHeight: 567 },
+  ],
+}
 
 function coverScale(box, image) {
   return Math.max(box.w / image.width, box.h / image.height)
@@ -118,35 +126,30 @@ function photoPlacement(box, image, px, py, zoom) {
     dy: availableHeight - h,
   }
 }
-// Keep the fine engraved curves out of the per-frame crop calculations.
-function engravedLines() {
-  const lines = new Path2D()
-  for (let i = 0; i < 27; i++) {
-    lines.moveTo(-80, 8 * i)
-    lines.bezierCurveTo(320, 660 - i * 23, 530 + i * 6, -150 + i * 24, 788, 312 - i * 19)
-    lines.moveTo(-70, 608 + i * 12)
-    lines.bezierCurveTo(225, 812 + i * 22, 520, 1180 - i * 23, 761, 819 + i * 13)
-  }
-  return lines
-}
-const passEngraving = engravedLines()
+// The two photos overlap at the shoulder. Feather the moving edges of the
+// actual image, including the letterboxing of a portrait or a very wide shot.
+const photoLayer = document.createElement('canvas')
+photoLayer.width = 2022
+photoLayer.height = 1275
 function drawPass(canvas, f, portrait, background) {
+  const [portraitFrame, stageFrame] = editions[f.edition]
   const c = canvas.getContext('2d')
-  const g = group(f.band),
-    accent = f.tint || inks[g.name] || '#a6deff'
+  const g = group(f.band)
+  const accent = f.tint || inks[g.name] || '#a6deff'
   const pearl = f.finish === 'pearl'
-  const base = pearl ? '#faf7f0' : '#101017'
-  const mainInk = pearl ? '#1b1921' : '#fffdf8'
-  const accentInk = pearl ? '#493445' : accent
+  const base = pearl ? '#f6f1e9' : '#0b0d13'
+  const mainInk = pearl ? '#161519' : '#fffaf2'
+  const accentInk = pearl ? '#413b44' : accent
   const sans = '600 @px Arial, "Malgun Gothic", sans-serif'
   const roman = '600 @px "Card Serif", Georgia, "Malgun Gothic", serif'
-  const center = portraitFrame.x + portraitFrame.w / 2
+  const poster = '400 @px Poster, sans-serif'
+  const club = (g.fandom || 'Fan club').toUpperCase()
   function gradient(x1, y1, x2, y2, stops) {
     const paint = c.createLinearGradient(x1, y1, x2, y2)
     for (const [t, color] of stops) paint.addColorStop(t, color)
     return paint
   }
-  function rect(color, x, y, w, h) {
+  function rect(color, x = 0, y = 0, w = 2022, h = 1275) {
     c.fillStyle = color
     c.fillRect(x, y, w, h)
   }
@@ -165,194 +168,351 @@ function drawPass(canvas, f, portrait, background) {
     c.letterSpacing = '0px'
     return width
   }
-  function crop(pic, box, px, py, zoom, fit) {
-    const target = photoPlacement(box, pic, px, py, fit ? fitZoom(box, pic) : zoom)
-    c.drawImage(pic, target.x, target.y, target.w, target.h)
-  }
-  // The eight rays repeat the mark on the site. The longer rays catch the foil at the edge.
-  function mark(x, y, r, ink) {
-    c.beginPath()
-    for (let i = 0; i < 16; i++) {
-      const radius = i % 2 ? r * 0.28 : i % 4 ? r * 0.72 : r
-      const a = (i * Math.PI) / 8
-      c.lineTo(x + radius * Math.cos(a), y + radius * Math.sin(a))
+  function expose(pic, box, px, py, zoom, fit) {
+    const { x, y, w, h } = photoPlacement(box, pic, px, py, fit ? fitZoom(box, pic) : zoom)
+    const layer = photoLayer.getContext('2d')
+    layer.clearRect(0, 0, 2022, 1275)
+    layer.drawImage(pic, x, y, w, h)
+    layer.save()
+    layer.globalCompositeOperation = 'destination-in'
+    function mask(x1, y1, x2, y2) {
+      layer.fillStyle = gradient(x1, y1, x2, y2, [
+        [0, '#0000'],
+        [1, '#000'],
+      ])
+      layer.fillRect(0, 0, 2022, 1275)
     }
-    c.closePath()
-    c.fillStyle = ink
-    c.fill()
+    const left = Math.max(box.x, x)
+    const right = Math.min(box.x + box.w, x + w)
+    if (left > 1) mask(left, 0, left + Math.min(w / 5, f.edition === 'encore' ? 50 : 96), 0)
+    if (right < 2021 && right !== 1814) mask(right, 0, right - Math.min(w / 3, 232), 0)
+    if (y > 1) mask(0, y, 0, y + Math.min(h / 4, 118))
+    const bottom = Math.min(y + h, box.h)
+    mask(0, bottom, 0, bottom - Math.min(h / 3, 210))
+    layer.restore()
+    c.drawImage(photoLayer, 0, 0)
   }
-  const foil = gradient(0, 1000, 2000, 1280, [
-    [0, accent],
-    [0.13, '#fff9e6'],
-    [0.31, accent],
-    [0.57, '#f5f1ff'],
-    [0.77, '#d3ecf2'],
-    [0.9, accent],
-    [1, '#ffeed6'],
-  ])
-  const trim = pearl ? '#715760' : foil
-  rect(base, 0, 0, 2022, 1275)
+  rect(base)
   if (background) {
-    const { x, y, w, h } = stageFrame
+    // A low-resolution exposure extends the colours between frames without
+    // filtering the portrait, including on browsers without Canvas filters.
+    const glow = photoLayer.getContext('2d')
+    glow.drawImage(background, 0, 0, 12, 8)
     c.save()
-    c.beginPath()
-    c.rect(x, y, w, h)
-    c.clip()
-    crop(background, stageFrame, +f.wallX, +f.horizon, +f.wallZoom, f.fitGroup)
-    rect(
-      gradient(x, 0, x + 110, 0, [
-        [0, base],
-        [1, base + '00'],
-      ]),
-      x,
-      y,
-      w,
-      h,
-    )
-    rect(
-      gradient(0, 385, 0, h, [
-        [0, base + '00'],
-        [0.31, base + '45'],
-        [0.7, base + 'ef'],
-        [1, base],
-      ]),
-      x,
-      y,
-      w,
-      h,
-    )
+    c.globalAlpha = pearl ? 0.68 : 0.54
+    c.drawImage(photoLayer, 1, 1, 10, 6, 0, 0, 2022, 1275)
     c.restore()
+    expose(background, stageFrame, +f.wallX, +f.horizon, +f.wallZoom, f.fitGroup)
   }
-  const wash = c.createRadialGradient(0, 490, 80, 0, 490, 844)
-  wash.addColorStop(0, accent + (pearl ? 'b9' : '55'))
-  wash.addColorStop(1, accent + '00')
-  rect(wash, 0, 0, 844, 1064)
-  const engraving = pearl ? '#573451' : accent
-  c.strokeStyle = gradient(0, 0, 710, 0, [
-    [0, engraving + '38'],
-    [0.75, engraving + '2b'],
-    [1, engraving + '00'],
-  ])
-  c.lineWidth = 1.8
-  c.stroke(passEngraving)
-  const { x, y, w, h } = portraitFrame
-  function aperture(pad) {
-    c.beginPath()
-    // When fitting a full photo, retain all four corners.
-    const radius = f.fitPhoto ? 0 : w * 0.46
-    c.roundRect(x - pad, y - pad, w + 2 * pad, h + 2 * pad, [radius + pad, radius + pad, 19 + pad, 19 + pad])
-  }
-  aperture(19)
-  c.strokeStyle = trim
-  c.lineWidth = 3
-  c.stroke()
-  c.save()
-  aperture(0)
-  c.clip()
-  rect(pearl ? '#eee7e1' : '#191822', x, y, w, h)
-  if (portrait) crop(portrait, portraitFrame, +f.panX, +f.panY, +f.zoom, f.fitPhoto)
-  else {
+  if (f.edition === 'encore') {
+    const bill = '400 @px Tour, "Malgun Gothic", sans-serif'
+    const signature = '400 @px "Fan Ink", "Malgun Gothic", cursive'
+    const black = '#13131a'
+    // Matte film under the instant print. The gradient stays behind the type.
     rect(
-      gradient(x, 0, x + w, 800, [
-        [0, accent + '5a'],
+      gradient(0, 321, 0, 884, [
+        [0, base + '00'],
+        [0.41, base + '83'],
+        [0.8, base + 'fc'],
         [1, base],
       ]),
-      x,
-      y,
-      w,
-      h,
     )
-    c.strokeStyle = accentInk
-    c.lineWidth = 7
-    c.beginPath()
-    c.moveTo(center - 55, 506)
-    c.lineTo(center + 55, 506)
-    c.moveTo(center, 451)
-    c.lineTo(center, 561)
-    c.stroke()
-    text('Add photo', center, 674, w - 36, 67, roman, mainInk, 'center')
-  }
-  c.restore()
-  aperture(0)
-  c.lineWidth = 5
-  c.strokeStyle = trim
-  c.stroke()
-  mark(center, y - 19, 45, trim)
-  mark(center - 143, 84, 31, accentInk)
-  text('ksyncode', center - 97, 99, 241, 45, sans, mainInk)
-  // One line of type identifies the club. Keep the member name visually dominant.
-  text((g.fandom || 'Fan club').toUpperCase(), center, 1000, 554, 65, sans, mainInk, 'center', 9)
-  const start = 712,
-    end = 1934
-  const titleWidth = text(g.name.toUpperCase(), start, 703, 900, 65, sans, accentInk, 'left', 10)
-  const ruleStart = start + titleWidth + 34
-  rect(trim, ruleStart, 679, end - ruleStart - 64, 2.5)
-  mark(end - 22, 680, 31, trim)
-  text(f.display.trim() || 'Your name', start - 5, 882, end - start, 194, roman)
-  const labelWidth = text('BIAS', start, 993, 170, 41, sans, accentInk, 'left', 4)
-  text(f.bias.trim() || 'All members', start + labelWidth + 28, 994, 526, 63, sans, mainInk)
-  rect(mainInk + '4f', 1440, 941, 2, 62)
-  text('FAN SINCE', 1487, 993, 250, 39, sans, accentInk, 'left', 3)
-  text(f.year || '∞', end, 995, 169, 64, sans, mainInk, 'right')
-
-  // A satin reverse on the light edition, a prismatic foil band on the dark edition.
-  const strip = pearl ? '#26232e' : foil,
-    quoteInk = pearl ? '#fff9ec' : '#181620'
-  rect(strip, 0, 1064, 2022, 211)
-  rect(foil, 0, 1064, 2022, 5)
-  c.save()
-  c.beginPath()
-  c.rect(0, 1069, 2022, 206)
-  c.clip()
-  c.strokeStyle = pearl ? accent + '58' : '#432e593b'
-  c.lineWidth = 2
-  for (const side of [0, 2022]) {
+    rect(
+      gradient(0, 0, 770, 220, [
+        [0, accent + 'a8'],
+        [0.5, accent + '53'],
+        [1, accent + '00'],
+      ]),
+    )
+    if (f.finish === 'silver') {
+      c.save()
+      c.globalCompositeOperation = 'color'
+      rect('#888')
+      c.restore()
+    }
+    const seam = 1814
+    // Iridescent ticket stock and perforation. The date printed here is the group's debut.
     c.save()
-    c.translate(side, 1168)
-    if (side) c.scale(-1, 1)
-    for (let i = 0; i < 15; i++) {
+    c.beginPath()
+    c.rect(seam, 0, 208, 1275)
+    c.clip()
+    c.translate(1918, 0)
+    c.rotate(Math.PI / 2)
+    rect(
+      gradient(0, 0, 1275, 205, [
+        [0, '#edfafa'],
+        [0.08, accent],
+        [0.32, accent],
+        [0.43, '#ffeee1'],
+        [0.5, '#d9fcff'],
+        [0.61, accent],
+        [0.92, accent],
+        [1, '#fff4de'],
+      ]),
+      0,
+      -104,
+      1275,
+      208,
+    )
+    c.strokeStyle = '#fff6'
+    c.lineWidth = 1.4
+    for (let i = -43; i < 115; i++) {
       c.beginPath()
-      c.ellipse(-50, 0, 226, 81 + i * 6, i * 0.039, 0, 2 * Math.PI)
+      c.moveTo(0, i * 7)
+      c.bezierCurveTo(460, -380 + i * 3, 870, 400 - i * 4, 1275, -200 + i * 6)
       c.stroke()
     }
-    mark(110, 0, 46, quoteInk)
+    const clubWidth = text(club, 67, 56, 524, 133, bill, black, 'left', 3)
+    text('DEBUT', 794, -20, 350, 39, sans, black, 'left', 7)
+    text(g.debut.replaceAll('-', '.'), 790, 57, 410, 73, poster, black, 'left', 6)
     c.restore()
-  }
-  c.restore()
-  const quote = f.quote.trim().replace(/\s+/g, ' ')
-  const line = quote ? '“' + quote + '”' : g.name + '   /   ' + (g.fandom || 'Fan club')
-  const font = quote ? 'italic @px Georgia, "Malgun Gothic", serif' : roman
-  const safeWidth = 1550
-  c.font = font.replace('@', 76)
-  if (c.measureText(line).width <= safeWidth) {
-    text(line, 1011, 1191, safeWidth, 76, font, quoteInk, 'center')
+    drawSouvenir(c, g.name, 1918, (861 + clubWidth) / 2, black)
+    for (let i = 0; i < 33; i++) rect(black, seam, 34 + i * 37, 7, 21)
+    for (const y of [0, 1275]) {
+      c.fillStyle = base
+      c.beginPath()
+      c.arc(seam, y, 36, 0, 2 * Math.PI)
+      c.fill()
+    }
+    // The photograph and its handwritten caption are one tilted piece of paper.
+    const { x, y, w, h, tilt } = portraitFrame
+    c.save()
+    c.translate(x + w / 2, y + h / 2)
+    c.rotate((tilt * Math.PI) / 180)
+    c.translate(-x - w / 2, -y - h / 2)
+    c.shadowBlur = 26
+    c.shadowColor = '#03040b66'
+    c.shadowOffsetX = 8
+    c.shadowOffsetY = 14
+    rect('#fcf8ec', x - 27, y - 27, w + 54, h + 198)
+    c.shadowColor = 'transparent'
+    rect(black, x, y, w, h)
+    if (portrait) {
+      const placed = photoPlacement(
+        portraitFrame,
+        portrait,
+        +f.panX,
+        +f.panY,
+        f.fitPhoto ? fitZoom(portraitFrame, portrait) : +f.zoom,
+      )
+      c.save()
+      c.beginPath()
+      c.rect(x, y, w, h)
+      c.clip()
+      c.drawImage(portrait, placed.x, placed.y, placed.w, placed.h)
+      if (f.finish === 'silver') {
+        c.globalCompositeOperation = 'color'
+        rect('#777', x, y, w, h)
+      }
+      c.restore()
+    } else {
+      rect(
+        gradient(0, y, 200, y + h, [
+          [0, accent + '5a'],
+          [1, accent + '14'],
+        ]),
+        x,
+        y,
+        w,
+        h,
+      )
+      rect('#fff', x + w / 2 - 48, y + 283, 96, 5)
+      rect('#fff', x + w / 2 - 2.5, y + 237, 5, 96)
+      text('Add photo', x + w / 2, y + 425, w - 42, 58, sans, '#fff', 'center')
+    }
+    const fan = f.display.trim() || 'Your name'
+    c.font = signature.replace('@', 61)
+    if (c.measureText(fan).width > w - 25) {
+      const chars = Array.from(fan)
+      let split = Math.ceil(chars.length / 2)
+      for (let i = 0; i < chars.length / 4; i++) {
+        if (chars[split + i] === ' ') {
+          split += i
+          break
+        }
+        if (chars[split - i] === ' ') {
+          split -= i
+          break
+        }
+      }
+      const parts = [chars.slice(0, split).join('').trim(), chars.slice(split).join('').trim()]
+      const size = Math.min(61, (61 * (w - 28)) / Math.max(...parts.map((s) => c.measureText(s).width)))
+      parts.forEach((part, i) =>
+        text(part, x + w / 2 - 5, y + h + 68 + i * 62, w - 26, size, signature, black, 'center'),
+      )
+    } else text(fan, x + w / 2 - 5, y + h + 112, w - 35, 112, signature, black, 'center')
+    // Tear both ends of the strip of tape and allow the photo to show through.
+    c.translate(339, 146)
+    c.rotate(0.165)
+    c.globalAlpha = 0.81
+    c.fillStyle = gradient(-138, 0, 140, 30, [
+      [0, accent],
+      [0.44, '#fffeed'],
+      [1, accent],
+    ])
+    c.beginPath()
+    c.moveTo(-146, -44)
+    for (let i = 0; i <= 12; i++) c.lineTo(141 + (i % 2) * 8, -44 + i * 7)
+    for (let i = 0; i <= 12; i++) c.lineTo(-141 - (i % 2) * 7, 40 - i * 7)
+    c.fill()
+    c.restore()
+    const name = g.name.toUpperCase()
+    const width = text(name, 725, 797, 1010, 232, bill, mainInk, 'left', -2)
+    if (width < 510 && g.ko) text(g.ko, 765 + width, 789, 948 - width, 67, sans, accentInk, 'left', 5)
+    caption(728, 950, 1008, 'left')
+    rect(mainInk + '77', 79, 1079, 1655, 2)
+    text('ksyncode', 87, 1192, 211, 43, sans, mainInk, 'left', -1)
+    text('BIAS', 715, 1195, 126, 41, sans, accentInk, 'left', 3)
+    text(f.bias.trim() || 'All members', 866, 1198, 417, 69, sans)
+    text('SINCE', 1364, 1195, 174, 41, sans, accentInk, 'left', 3)
+    text(f.year || '∞', 1739, 1198, 193, 70, sans, mainInk, 'right')
     return
   }
-  const words = line.split(' ')
-  const units = words.length > 1 ? words : Array.from(line)
-  const joiner = words.length > 1 ? ' ' : ''
-  let widest = Infinity,
-    lines
-  for (let i = 1; i < units.length; i++) {
-    const a = units.slice(0, i).join(joiner),
-      b = units.slice(i).join(joiner)
-    const width = Math.max(c.measureText(a).width, c.measureText(b).width)
-    if (width < widest) {
-      widest = width
-      lines = [a, b]
+  if (portrait) expose(portrait, portraitFrame, +f.panX, +f.panY, +f.zoom, f.fitPhoto)
+  else {
+    const start = 94,
+      width = 481
+    c.strokeStyle = mainInk + '9e'
+    c.lineWidth = 4
+    for (const [x, y, i, j] of [
+      [start, 110, 1, 1],
+      [start + width, 110, -1, 1],
+      [start, 682, 1, -1],
+      [start + width, 682, -1, -1],
+    ]) {
+      c.beginPath()
+      c.moveTo(x + i * 60, y)
+      c.lineTo(x, y)
+      c.lineTo(x, y + j * 60)
+      c.stroke()
     }
+    rect(mainInk, start + width / 2 - 46, 340, 92, 5)
+    rect(mainInk, start + width / 2 - 2.5, 297, 5, 92)
+    text('Add photo', start + width / 2, 484, width, 58, sans, mainInk, 'center')
   }
-  const size = Math.min(62, Math.floor((76 * safeWidth) / widest))
-  lines.forEach((s, i) => text(s, 1011, 1150 + i * 72, safeWidth, size, font, quoteInk, 'center'))
+  rect(
+    gradient(0, 440, 0, 1010, [
+      [0, base + '00'],
+      [0.35, base + '65'],
+      [0.69, base + 'ea'],
+      [1, base],
+    ]),
+  )
+  // A single tint crosses the seam and the end credits.
+  const light = c.createRadialGradient(561, 570, 0, 561, 570, 800)
+  light.addColorStop(0, accent + '44')
+  light.addColorStop(1, accent + '00')
+  rect(light)
+  if (f.finish === 'silver') {
+    c.save()
+    c.globalCompositeOperation = 'color'
+    rect('#a8a8a8')
+    c.globalCompositeOperation = 'soft-light'
+    rect(
+      gradient(0, 40, 0, 920, [
+        [0, '#fbfaf2'],
+        [0.55, '#596279'],
+        [1, '#252531'],
+      ]),
+    )
+    c.restore()
+  }
+  text(club, 85, 851, 700, 50, sans, accentInk, 'left', 6)
+  text(f.display.trim() || 'Your name', 76, 1015, 1150, 177, roman)
+  text(g.name.toUpperCase(), 1936, 864, 1002, 232, poster, mainInk, 'right', 2)
+  text('BIAS', 85, 1177, 139, 40, sans, accentInk, 'left', 4)
+  text(f.bias.trim() || 'All members', 244, 1179, 748, 64, sans)
+  text('FAN SINCE', 1046, 1177, 300, 40, sans, accentInk, 'left', 4)
+  text(f.year || '∞', 1360, 1179, 211, 64, sans)
+  text('ksyncode', 1936, 1176, 254, 48, sans, mainInk, 'right', -1)
+  caption(1936, 998, 680, 'right')
+  function caption(x, y, safeWidth, align) {
+    const quote = f.quote.trim().replace(/\s+/g, ' ')
+    const line = quote ? '“' + quote + '”' : g.ko || g.name
+    const font = 'italic @px Georgia, "Malgun Gothic", serif'
+    c.font = font.replace('@', 65)
+    if (c.measureText(line).width <= safeWidth) {
+      text(line, x, y, safeWidth, 65, font, mainInk, align)
+      return
+    }
+    const words = line.split(' ')
+    const units = words.length > 1 ? words : Array.from(line)
+    const joiner = words.length > 1 ? ' ' : ''
+    let widest = Infinity,
+      lines
+    for (let i = 1; i < units.length; i++) {
+      const a = units.slice(0, i).join(joiner),
+        b = units.slice(i).join(joiner)
+      const width = Math.max(c.measureText(a).width, c.measureText(b).width)
+      if (width < widest) {
+        widest = width
+        lines = [a, b]
+      }
+    }
+    const size = Math.min(58, Math.floor((65 * safeWidth) / widest))
+    lines.forEach((s, i) => text(s, x, y - 38 + i * 66, safeWidth, size, font, mainInk, align))
+  }
+}
+// Small hand-drawn motifs for the detachable end of a souvenir ticket.
+function drawSouvenir(c, band, x, y, ink) {
+  const heart = 'M-4 44C-94 -19 -28 -85 1 -21C43 -89 88 -21 -6 51L-18 62'
+  const gem =
+    'M-59 -16L-32 -44L31 -44L58 -16L0 50Z M-59 -16H58M-34 -40L-20 -15L1 -41L21 -15L33 -40M-20 -15L0 50L21 -15'
+  const butterfly =
+    'M0 -2C-60 -93 -83 -42 -37 2C-69 20 -29 80 0 11C29 80 69 20 37 2C83 -42 60 -93 0 -2ZM0 15V-13L-11 -30M0 -13L11 -30'
+  const orbit = 'M39 -17A43 43 0 1 1 17 -39M-41 2C-110 87 97 -1 44 -40L30 -32'
+  const compass =
+    'M2 -57L14 -12L52 -2L13 11L-4 57L-15 13L-52 3L-14 -11ZM-39 -14Q-31 -31 -13 -36M14 38Q34 29 38 13'
+  const motifs = {
+    SEVENTEEN: gem,
+    TREASURE: gem,
+    SHINee: gem,
+    aespa: butterfly,
+    ILLIT: butterfly,
+    'LE SSERAFIM': butterfly,
+    'Stray Kids': compass,
+    ATEEZ: compass,
+    NMIXX: compass,
+    TXT: compass,
+    EXO: orbit,
+    IVE: orbit,
+    '&TEAM': orbit,
+    RIIZE: orbit,
+  }
+  c.save()
+  c.translate(x, y)
+  c.rotate(-0.24)
+  c.lineWidth = 6
+  c.lineCap = c.lineJoin = 'round'
+  c.strokeStyle = ink
+  c.stroke(new Path2D(motifs[band] || heart))
+  c.restore()
 }
 // Track contacts in print coordinates. The first finger selects a frame, even when
 // the second finger lands on the other photo. Rebase whenever a finger lifts.
 function bindPhotoGestures(surface, layers, paint) {
   const points = new Map()
   let active, start
-  function point(event) {
+  function rawPoint(event) {
     const r = surface.getBoundingClientRect()
+    if (surface.classList.contains('turned') && matchMedia('(orientation: portrait)').matches)
+      return {
+        x: ((event.clientY - r.top) * 2022) / r.height,
+        y: ((r.right - event.clientX) * 1275) / r.width,
+      }
     return { x: ((event.clientX - r.left) * 2022) / r.width, y: ((event.clientY - r.top) * 1275) / r.height }
+  }
+  function point(event) {
+    const p = rawPoint(event)
+    if (!active.box.tilt) return p
+    const { x, y, w, h, tilt } = active.box
+    const angle = (-tilt * Math.PI) / 180,
+      dx = p.x - x - w / 2,
+      dy = p.y - y - h / 2
+    return {
+      x: x + w / 2 + dx * Math.cos(angle) - dy * Math.sin(angle),
+      y: y + h / 2 + dx * Math.sin(angle) + dy * Math.cos(angle),
+    }
   }
   function contacts() {
     const [a, b] = points.values()
@@ -403,13 +563,19 @@ function bindPhotoGestures(surface, layers, paint) {
   }
   surface.onpointerup = surface.onpointercancel = surface.onlostpointercapture = release
   for (const layer of layers) {
-    const { box, zone } = layer
-    Object.assign(zone.style, {
-      left: (box.x / 2022) * 100 + '%',
-      top: (box.y / 1275) * 100 + '%',
-      width: (box.w / 2022) * 100 + '%',
-      height: (box.h / 1275) * 100 + '%',
-    })
+    const { zone } = layer
+    layer.reframe = (box) => {
+      layer.box = box
+      Object.assign(zone.style, {
+        transform: 'rotate(' + (box.tilt || 0) + 'deg)',
+        left: (box.x / 2022) * 100 + '%',
+        top: (box.y / 1275) * 100 + '%',
+        width: (box.w / 2022) * 100 + '%',
+        height: (box.h / 1275) * 100 + '%',
+      })
+      layer.zoom.min = layer.image ? Math.ceil(fitZoom(box, layer.image)) : 100
+    }
+    layer.reframe(layer.box)
     layer.reset = (image) => {
       if (active === layer) {
         points.clear()
@@ -418,7 +584,7 @@ function bindPhotoGestures(surface, layers, paint) {
       }
       layer.image = image
       layer.zone.classList.toggle('movable', !!image)
-      layer.zoom.min = image ? Math.ceil(fitZoom(box, image)) : 100
+      layer.zoom.min = image ? Math.ceil(fitZoom(layer.box, image)) : 100
       layer.zoom.value = 100
       layer.x.value = layer.y.value = 50
       layer.fit.checked = false
@@ -528,6 +694,9 @@ pages.card = () => {
       <div class="photoGuide">
         <span id="gestureTip">Geser foto atau latar. Cubit untuk zoom.</span>
         <button class="under" id="resetPhotos" type="button">Atur ulang</button>
+        <button class="icon" id="enlargePass" type="button" aria-haspopup="dialog" aria-label="Lihat layar penuh">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+        </button>
       </div>
       <div class="printTools">
         <div class="inline" id="exports">
@@ -559,9 +728,19 @@ pages.card = () => {
           ${selectBox('Grup di latar', 'band', groups.map((x) => x.name).sort(), g.name)}
         </div>
         <fieldset class="finishes">
+          <legend>Desain kartu</legend>
+          <div class="editions">
+            <label><input type="radio" name="edition" value="encore" checked><span lang="en" translate="no">
+              <svg viewBox="0 0 32 22" aria-hidden="true"><rect x="1" y="1" width="30" height="20" rx="2"/><path d="M24 2v18M5 6l8-1 1 11-8 1zM17 14h4m-4 3h4"/></svg>Encore</span></label>
+            <label><input type="radio" name="edition" value="cinema"><span lang="en" translate="no">
+              <svg viewBox="0 0 32 22" aria-hidden="true"><rect x="1" y="1" width="30" height="20" rx="2"/><path d="M1 5h30M1 17h30M1 13l8-5 7 6 6-4 9 6"/></svg>Cinema</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="finishes">
           <legend>Gaya kartu</legend>
           <div>
             <label><input type="radio" name="finish" value="noir" checked><span lang="fr" translate="no">Noir</span></label>
+            <label><input type="radio" name="finish" value="silver"><span lang="en" translate="no">Silver</span></label>
             <label><input type="radio" name="finish" value="pearl"><span lang="en" translate="no">Pearl</span></label>
           </div>
         </fieldset>
@@ -623,7 +802,7 @@ pages.card = () => {
   const openPhoto = wireStudioTabs($('.photoTabs'))
   const face = {
     zone: $('#faceZone'),
-    box: portraitFrame,
+    box: editions.encore[0],
     x: el.panX,
     y: el.panY,
     zoom: el.zoom,
@@ -631,7 +810,7 @@ pages.card = () => {
   }
   const stage = {
     zone: $('#stageZone'),
-    box: stageFrame,
+    box: editions.encore[1],
     x: el.wallX,
     y: el.horizon,
     zoom: el.wallZoom,
@@ -665,6 +844,39 @@ pages.card = () => {
   }
   bindPhotoGestures($('.passSurface'), [face, stage], paint)
   keepProofVisible(form)
+  $('#enlargePass').onclick = () => {
+    const surface = canvas.parentElement
+    const home = surface.parentElement
+    dialog.classList.add('screening')
+    dialog.setAttribute('aria-label', translate('Pratinjau Fan Card'))
+    modal(`<canvas width="32" height="20" aria-hidden="true"></canvas>
+       <button id="turnPass" type="button" aria-pressed="false">
+         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.7-6L21 9m0-5v5h-5M21 12a9 9 0 0 1-15.7 6L3 15m0 5v-5h5"/></svg>
+         Putar tampilan
+       </button>`)
+    const turn = $('#turnPass')
+    turn.onclick = () => turn.setAttribute('aria-pressed', surface.classList.toggle('turned'))
+    const glow = $('article canvas', dialog)
+    glow.getContext('2d').drawImage(canvas, 0, 0, glow.width, glow.height)
+    $('article', dialog).append(surface)
+    // Keep the exact same canvas, crop controls and pointer capture targets.
+    function restore() {
+      surface.classList.remove('turned')
+      home.prepend(surface)
+      dialog.classList.remove('screening')
+      dialog.removeAttribute('aria-label')
+      glow.remove()
+      turn.remove()
+      window.removeEventListener('beforeprint', restoreForPrint)
+    }
+    function restoreForPrint() {
+      dialog.close()
+      dialog.removeEventListener('close', restore)
+      restore()
+    }
+    window.addEventListener('beforeprint', restoreForPrint)
+    dialog.addEventListener('close', restore, { once: true })
+  }
   $('#pickPortrait').onclick = $('#changePortrait').onclick = () => el.portrait.click()
   form.addEventListener(
     'invalid',
@@ -695,7 +907,8 @@ pages.card = () => {
     const token = ++loadId,
       band = group(el.band.value)
     const lines = cardQuotes[band.name]
-    const shouldPlay = read('autoMusic', true) && (!player || !player.paused || needsGesture)
+    const shouldPlay =
+      read('autoMusic', true) && (!player || !player.paused || !!player.error || needsGesture)
     startMusic(band, shouldPlay)
     form.style.setProperty('--group-ink', inks[band.name] || '#a6deff')
     const choices = $('#quoteChoices')
@@ -755,6 +968,11 @@ pages.card = () => {
     ready('Foto grup gagal dimuat. Gunakan foto latarmu sendiri.')
   }
   form.oninput = (ev) => {
+    if (ev.target.name === 'edition') {
+      const [faceBox, stageBox] = editions[el.edition.value]
+      face.reframe(faceBox)
+      stage.reframe(stageBox)
+    }
     if (ev.target.name === 'tint')
       $('#tintLabel').textContent = tintChoices.find(([value]) => value === el.tint.value)[1]
     el.zoom.disabled = !face.image || el.fitPhoto.checked
@@ -806,7 +1024,12 @@ pages.card = () => {
       type === 'pdf' ? await passPdf(canvas) : await new Promise((resolve) => canvas.toBlob(resolve))
     if (data) download(data, 'ksyncode-' + el.band.value + '.' + type)
   }
-  document.fonts.load('600 194px "Card Serif"').then(paint, paint)
+  Promise.all([
+    document.fonts.load('600 177px "Card Serif"'),
+    document.fonts.load('232px Poster'),
+    document.fonts.load('190px Tour'),
+    document.fonts.load('122px "Fan Ink"'),
+  ]).then(paint, paint)
   face.reset(null)
   loadBand()
 }

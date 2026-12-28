@@ -16,7 +16,7 @@ python tests/music.py
 ## Cakupan
 
 - `smoke.py` menjalankan alur ponsel dari pencarian, profil, musik latar dan simpanan hingga pengingat, perencanaan biaya bersama, binder, duplikat, pratinjau forum, jurnal, unduhan dan lima permainan. Tidak menerbitkan tulisan, membeli tiket atau melakukan voting.
-- `music.py` mensimulasikan penolakan putar otomatis pada pemuatan pertama. Ketukan berikutnya harus memulai pemutaran sungguhan. Tes juga memeriksa tombol jeda, posisi awal, volume, penggantian grup, penghentian audio lama dan preferensi putar otomatis.
+- `music.py` memakai file WAV berisi hening dan metadata ID3 tanpa rekaman. Tes memeriksa urutan peringkat, keutamaan tag artis, penolakan awal, ketukan pertama, pergantian profil, penyimpanan sesudah muat ulang, kontrol volume, penghapusan, dan ketiadaan permintaan media eksternal maupun POST.
 - `studio.py` memeriksa 138 pilihan kutipan, tautan HTTPS dan penanda pilihan. Saat memeriksa seluruh katalog, pengujian memakai pengganti foto lokal. Unduhan dan cetak memakai foto grup yang dimuat dari sumbernya. Pengujian juga mencakup foto rusak, kontrol potong, nama Korea, perubahan bahasa tanpa kehilangan isian, ukuran PNG, halaman PDF dan ukuran cetak CSS. Simulasi revisi jadwal di browser memeriksa tanggal, pemetaan bandara dan retensi isian anggaran.
 - `layout.py` memeriksa 15 tampilan dalam tiga bahasa di 11 lebar dari 320 sampai 1920 piksel. Pemeriksaan meliputi lebar halaman, batas teks yang terlihat, pilihan formulir, tombol, dan kanvas.
 - `scroll.py` mengukur posisi di tengah dan akhir guliran mouse, penghentian momentum saat pindah halaman, gulir dalam dialog, navigasi keyboard dan perubahan preferensi gerak. Emulasi sentuh Chromium dan WebKit mencakup empat halaman di lima ukuran, termasuk lanskap 844 × 390.
@@ -39,7 +39,7 @@ Catatan ini berlaku untuk tampilan dan interaksi yang diuji pada rilis ini. Bata
 - R-03 PASS. `layout.py` lulus 495 kombinasi. `scroll.py` lulus 40 tampilan sentuh. `gestures.py` memeriksa 96 tampilan panel dan 28 kombinasi fokus serta posisi kartu.
 - R-17 PASS. Jumlah pilihan dihitung dari katalog. Angka anggaran bersumber dari isian dan rujukan harga.
 - R-18 PASS. Editor menampilkan teks pilihan bersumber, tanpa testimoni rekaan.
-- R-23 PASS. Bingkai menggunakan warna dan motif logo yang ada. Area foto menunggu unggahan pengguna.
+- R-23 PASS. Bingkai foto instan menampilkan nama yang dimasukkan pengguna. Nama fandom dan tanggal debut diambil dari katalog.
 - R-24 PASS. Tautan navigasi utama memiliki rute yang diperiksa di `layout.py`.
 - R-25 PASS. Rasio kontras warna isian terhadap latar halaman 17,59 banding 1. Label dan fokus merah pada dialog masing-masing 10,69 dan 6,33 banding 1.
 - R-26 PASS. `studio.py` mengaktifkan seluruh pilihan kutipan, kontrol foto, permintaan cetak dan unduhan. `smoke.py` menjalankan penyimpanan formulir.
@@ -57,13 +57,13 @@ Catatan ini berlaku untuk tampilan dan interaksi yang diuji pada rilis ini. Bata
 
 ### Pilihan visual
 
-- R-01 PASS. Gradasi memisahkan nama dari foto grup. Pita kutipan pada edisi Noir memakai efek foil.
-- R-04 PASS. Motif bintang mengulang logo situs. Ikon unggah, unduh dan centang menandai tugas atau pilihan.
+- R-01 PASS. Gradasi menjaga kontras teks di atas foto. Sisi tiket memakai warna fandom pilihan pengguna.
+- R-04 PASS. Ikon unggah, unduh dan centang menandai tugas atau pilihan. Sketsa di tepi tiket hanya tercetak pada Encore.
 - R-06 PASS. Bebas Neue mengacu pada poster konser. Teks isian memakai huruf biasa untuk nama dan angka.
-- R-07 PASS. Garis ukiran hanya muncul pada tepi kartu koleksi. Formulir tetap polos.
+- R-07 PASS. Garis perforasi membatasi potongan tiket. Formulir memakai garis fokus tersendiri.
 - R-08 PASS. Panah hanya menunjukkan arah perpindahan atau pemilih.
 - R-09 PASS. Status pilihan menggunakan tanda centang dan garis.
-- R-10 PASS. Dialog memakai permukaan solid.
+- R-10 PASS. Dialog formulir memakai latar solid. Pratinjau imersif mengambil warna dari kanvas.
 - R-12 PASS. Bayangan pada pratinjau memisahkan benda cetak dari meja kerja.
 - R-13 PASS. Garis fokus tidak memakai efek cahaya menyebar.
 - R-14 PASS. Foto koleksi, ringkasan biaya dan pemilih kutipan punya struktur berbeda sesuai konten.

@@ -33,8 +33,24 @@ with sync_playwright() as pw:
         page.wait_for_timeout(120)
         return page.locator('#proof').evaluate("c=>c.getContext('2d').getImageData(1600,920,1,1).data[0]")
     assert base_color()<60
+    def photo_pixels():
+        page.wait_for_timeout(150)
+        return page.locator('#proof').evaluate("""c=>Array.from(
+          c.getContext('2d').getImageData(244,141,80,80).data)""")
+    original=photo_pixels()
+    page.locator('[value=silver]').check()
+    silver=photo_pixels()
+    assert original!=silver
+    assert max(abs(silver[i]-silver[i+2]) for i in range(0,len(silver),4))<32
     page.locator('[value=pearl]').check()
     assert base_color()>200
+    for edition in ['cinema','encore']:
+        page.locator('[value='+edition+']').check()
+        assert base_color()>200
+        assert page.locator('[name=display]').input_value()=='서울에서 만나요'
+        assert page.locator('#faceZone.movable').count()==1
+        assert page.locator('#faceZone').evaluate('e=>e.style.transform')==('rotate(-5deg)' if edition=='encore' else 'rotate(0deg)')
+    assert page.evaluate("""document.fonts.check('112px "Fan Ink"') && document.fonts.check('232px Tour')""")
     page.locator('#tab-artwork').click()
     page.locator('input[name=zoom]').fill('155')
     page.locator('input[name=panX]').fill('10')

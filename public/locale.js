@@ -119,6 +119,9 @@ Periksa isian atau penyimpanan browser, lalu coba lagi.|Check the form and your 
 Direktori tidak dapat dimuat. Muat ulang halaman.|Couldn’t load the directory. Reload this page.|목록을 불러오지 못했어요. 새로고침해 주세요.
 Buat Fan Card|Make a Fan Card|팬 카드 만들기
 Pratinjau Fan Card|Fan Card preview|팬 카드 미리보기
+Lihat layar penuh|View full screen|전체 화면으로 보기
+Putar tampilan|Rotate preview|미리보기 회전
+Desain kartu|Card design|카드 디자인
 Unduh PDF|Download PDF|PDF 다운로드
 Unduh PNG|Download PNG|PNG 다운로드
 Cetak|Print|인쇄
@@ -287,6 +290,17 @@ Musik|Music|음악
 Putar musik|Play music|음악 재생
 Jeda musik|Pause music|음악 일시 정지
 Pengaturan musik|Music settings|음악 설정
+Koleksi musik|Music library|음악 보관함
+Populer di Deezer|Popular on Deezer|Deezer 인기곡
+Belum ada lagu yang cocok untuk grup ini.|No matching track for this group yet.|이 그룹과 일치하는 곡이 아직 없어요.
+Pilih folder sekali. Satu lagu per grup disimpan di browser ini. File tidak diunggah.|Choose a folder once. One song per group stays in this browser. Nothing is uploaded.|폴더를 한 번 선택하세요. 그룹별로 한 곡씩 이 브라우저에만 저장해요. 파일은 업로드되지 않아요.
+Hubungkan koleksi|Connect library|보관함 연결
+Hapus koleksi lokal|Clear local library|로컬 보관함 비우기
+Mencocokkan lagu…|Matching tracks…|곡을 찾고 있어요…
+Grup dengan lagu|Groups with music|곡이 있는 그룹
+Tidak ada yang cocok. Cek nama artis di file atau folder.|No matches. Check the artist names in your files or folders.|일치하는 곡이 없어요. 파일이나 폴더의 아티스트 이름을 확인하세요.
+Sebagian lagu gagal disimpan. Cek ruang penyimpanan browser.|Some songs could not be saved. Check your browser storage.|일부 곡을 저장하지 못했어요. 브라우저 저장 공간을 확인하세요.
+Koleksi lokal dihapus.|Local library cleared.|로컬 보관함을 비웠어요.
 Musik belum bisa diputar.|Music is unavailable.|지금은 음악을 재생할 수 없어요.
 Format audio tidak didukung. Pilih file lain.|Unsupported audio format. Choose another file.|지원하지 않는 오디오 형식이에요. 다른 파일을 선택하세요.
 Tekan putar untuk memulai.|Tap play to start.|재생 버튼을 누르세요.
@@ -727,7 +741,10 @@ function startLocalization() {
       localStorage.setItem('language', languagePicker.value)
     } catch {}
     setLanguage()
-    if (document.querySelector('#soundToggle')) updateSound()
+    if (document.querySelector('#soundToggle')) {
+      updateSound()
+      showCollection()
+    }
     document.title = translate(titleMap[page]) + ' · ksyncode'
     if (
       ['agenda', 'news', 'concert', 'artists', 'charts'].includes(page) &&

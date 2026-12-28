@@ -86,6 +86,26 @@ with sync_playwright() as pw:
     assert page.locator('#portrait').input_value().endswith('cover.webp')
     assert page.locator('#faceZone.movable').count()==1
     print('OK fit mode, reset, name and portrait retained')
+    page.locator('#enlargePass').tap()
+    page.locator('.screening[open] #proof').wait_for()
+    page.locator('#turnPass').tap()
+    rect=page.locator('#proof').bounding_box()
+    assert rect['height']>560 and 0<=rect['x']<=16 and abs(rect['y']+rect['height']/2-422)<12,rect
+    assert page.locator('dialog').evaluate("d=>d.clientHeight===d.scrollHeight")
+    pinch('#stageZone',18,31)
+    assert 163<=value('wallZoom')<=181
+    drag('#stageZone')
+    assert value('wallX')<50 and value('horizon')>50
+    old=value('wallZoom')
+    page.keyboard.press('Escape')
+    page.locator('.liveCard #proof').wait_for()
+    assert value('wallZoom')==old and page.locator('[name=display]').input_value()=='Jasmine Park'
+    assert page.locator('#enlargePass').evaluate('e=>e===document.activeElement')
+    page.locator('#enlargePass').tap()
+    page.locator('.screening .close').tap()
+    page.locator('.liveCard #proof').wait_for()
+    page.locator('#resetPhotos').tap()
+    print('OK full-screen rotated gestures, Escape, close control, focus and unchanged crop')
 
     for w,h in [(320,568),(375,667),(390,844),(390,395),(430,932),(768,1024),(844,390)]:
         page.set_viewport_size({'width':w,'height':h})
