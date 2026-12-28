@@ -613,6 +613,7 @@ async function route(reset = true) {
     )
     document.body.dataset.page = page
     document.title = translate(titleMap[page]) + ' · ksyncode'
+    if (page === 'artist') startMusic(group(arg) || groups[arg])
     resetPageScroll()
   }
   const feedsByPage = {

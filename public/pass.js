@@ -93,6 +93,14 @@ function wireStudioTabs(list) {
 }
 // Coordinate system shared by the interactive preview and the ID-1 print master.
 const editions = {
+  vinyl: [
+    { x: 100, y: 158, w: 614, h: 614, round: true },
+    { x: 903, y: 0, w: 1119, h: 758, clearHeight: 554 },
+  ],
+  film: [
+    { x: 1392, y: 99, w: 586, h: 637 },
+    { x: 44, y: 99, w: 1310, h: 637, horizon: 36 },
+  ],
   cinema: [
     { x: 0, y: 0, w: 702, h: 966, clearHeight: 766 },
     { x: 702, y: 0, w: 1320, h: 907, clearHeight: 678 },
@@ -108,10 +116,16 @@ function coverScale(box, image) {
 }
 function fitZoom(box, image) {
   return (
-    (100 * Math.min(box.w / image.width, (box.clearHeight || box.h) / image.height)) / coverScale(box, image)
+    (100 *
+      (box.round
+        ? box.w / Math.hypot(image.width, image.height)
+        : Math.min(box.w / image.width, (box.clearHeight || box.h) / image.height))) /
+    coverScale(box, image)
   )
 }
 function photoPlacement(box, image, px, py, zoom) {
+  // A rectangle fits an inscribed circle only when its diagonal is centered.
+  if (box.round && zoom <= fitZoom(box, image) + 0.0001) px = py = 50
   const scale = (coverScale(box, image) * zoom) / 100
   const w = image.width * scale,
     h = image.height * scale
@@ -144,6 +158,8 @@ function drawPass(canvas, f, portrait, background) {
   const roman = '600 @px "Card Serif", Georgia, "Malgun Gothic", serif'
   const poster = '400 @px Poster, sans-serif'
   const club = (g.fandom || 'Fan club').toUpperCase()
+  const bill = '400 @px Tour, "Malgun Gothic", sans-serif'
+  const signature = '400 @px "Fan Ink", "Malgun Gothic", cursive'
   function gradient(x1, y1, x2, y2, stops) {
     const paint = c.createLinearGradient(x1, y1, x2, y2)
     for (const [t, color] of stops) paint.addColorStop(t, color)
@@ -192,7 +208,72 @@ function drawPass(canvas, f, portrait, background) {
     layer.restore()
     c.drawImage(photoLayer, 0, 0)
   }
+  function cropPhoto(image, box, px, py, scale, fit) {
+    const { x, y, w, h } = box
+    c.save()
+    c.beginPath()
+    if (box.round) c.arc(x + w / 2, y + h / 2, w / 2, 0, Math.PI * 2)
+    else c.rect(x, y, w, h)
+    c.clip()
+    rect('#18171c', x, y, w, h)
+    if (image) {
+      const p = photoPlacement(box, image, +px, +py, fit ? fitZoom(box, image) : +scale)
+      c.drawImage(image, p.x, p.y, p.w, p.h)
+      if (f.finish === 'silver') {
+        c.globalCompositeOperation = 'color'
+        rect('#777', x, y, w, h)
+      }
+    } else if (box === portraitFrame) {
+      rect(
+        gradient(x, y, x + w, y + h, [
+          [0, accent + '4f'],
+          [1, accent + '0c'],
+        ]),
+        x,
+        y,
+        w,
+        h,
+      )
+      rect('#fff', x + w / 2 - 48, y + h / 2 - 42, 96, 5)
+      rect('#fff', x + w / 2 - 2.5, y + h / 2 - 88, 5, 96)
+      text('Add photo', x + w / 2, y + h / 2 + 93, w - 42, 58, sans, '#fff', 'center')
+    }
+    c.restore()
+  }
+  function printPortrait() {
+    cropPhoto(portrait, portraitFrame, f.panX, f.panY, f.zoom, f.fitPhoto)
+  }
   rect(base)
+  if (f.edition === 'film') {
+    // Two frames from the same roll. Each date belongs to the image directly above it.
+    const stock = pearl ? '#fff7e8' : f.finish === 'silver' ? '#dedede' : accent
+    const ink = '#141317'
+    rect(stock)
+    rect('#130f10', 0, 0, 2022, 839)
+    const sprockets = new Path2D()
+    for (let i = 0; i < 23; i++) {
+      const x = 41 + i * 86
+      if (i < 10 || i > 12) sprockets.roundRect(x, 29, 48, 39, 8)
+      if (i < 2 || (i > 6 && i < 15) || i > 19) sprockets.roundRect(x, 767, 48, 39, 8)
+    }
+    c.fillStyle = stock
+    c.fill(sprockets)
+    cropPhoto(background, stageFrame, f.wallX, f.horizon, f.wallZoom, f.fitGroup)
+    printPortrait()
+    const code = '600 @px "Courier New",monospace'
+    text('DEBUT  ' + g.debut.replaceAll('-', '.'), 409, 803, 403, 43, code, stock, 'center', 2)
+    text('FAN SINCE  ' + (f.year || '∞'), 1527, 803, 397, 43, code, stock, 'center', 2)
+    text(g.name.toUpperCase(), 62, 1045, 860, 177, bill, ink, 'left', -1)
+    text(f.display.trim() || 'Your name', 1954, 1037, 895, 152, roman, ink, 'right')
+    rect(ink, 70, 1096, 1884, 3)
+    text(club, 72, 1206, 488, 68, poster, ink, 'left', 4)
+    caption(985, 1199, 787, 'center', ink)
+    text('BIAS', 1432, 1196, 115, 40, sans, ink, 'left', 2)
+    text(f.bias.trim() || 'All members', 1956, 1199, 379, 59, sans, ink, 'right')
+    // The brand appears on the film edge, outside either photograph.
+    text('ksyncode', 1011, 64, 216, 43, sans, stock, 'center', -1)
+    return
+  }
   if (background) {
     // A low-resolution exposure extends the colours between frames without
     // filtering the portrait, including on browsers without Canvas filters.
@@ -204,9 +285,115 @@ function drawPass(canvas, f, portrait, background) {
     c.restore()
     expose(background, stageFrame, +f.wallX, +f.horizon, +f.wallZoom, f.fitGroup)
   }
+  if (f.edition === 'vinyl') {
+    rect(
+      gradient(0, 345, 0, 819, [
+        [0, base + '00'],
+        [0.53, base + 'ad'],
+        [1, base],
+      ]),
+    )
+    rect(
+      gradient(0, 0, 962, 40, [
+        [0, accent + 'dd'],
+        [0.72, accent + '70'],
+        [1, accent + '00'],
+      ]),
+    )
+    if (f.finish === 'silver') {
+      c.save()
+      c.globalCompositeOperation = 'color'
+      rect('#777')
+      c.restore()
+    }
+    // The grooves surround the label. The glints on the vinyl stay outside the face.
+    const x = portraitFrame.x + portraitFrame.w / 2,
+      y = portraitFrame.y + portraitFrame.h / 2
+    const label = f.finish === 'silver' ? '#d8d8d6' : accent
+    c.save()
+    c.translate(x, y)
+    function circle(r, fill) {
+      c.beginPath()
+      c.arc(0, 0, r, 0, Math.PI * 2)
+      c.fillStyle = fill
+      c.fill()
+    }
+    c.shadowBlur = 32
+    c.shadowOffsetY = 23
+    c.shadowColor = '#0007'
+    circle(498, '#070709')
+    c.shadowColor = 'transparent'
+    const sheen = c.createConicGradient(-0.2, 0, 0)
+    for (const start of [0, 0.5]) {
+      for (const [i, paint] of [
+        [0, '#141418'],
+        [0.065, '#29292b'],
+        [0.091, '#666367'],
+        [0.13, '#232326'],
+        [0.23, '#09090d'],
+        [0.35, '#2e2d30'],
+        [0.365, '#605e63'],
+        [0.4, '#202123'],
+        [0.48, '#101014'],
+      ]) {
+        sheen.addColorStop(start + i, paint)
+      }
+    }
+    sheen.addColorStop(1, '#141418')
+    circle(493, sheen)
+    for (let i = 0; i < 12; i++) {
+      c.beginPath()
+      c.arc(0, 0, 395 + i * 8.5, 0, Math.PI * 2)
+      c.strokeStyle = i % 4 ? '#09090c9e' : '#e3e1ea52'
+      c.lineWidth = i % 4 ? 2 : 2.6
+      c.stroke()
+    }
+    circle(389, '#101014')
+    circle(383, label)
+    circle(314, '#0c0d11')
+    function inscription(line, angle, flip) {
+      const chars = Array.from(line)
+      const size = Math.min(48, 780 / chars.length)
+      c.font = sans.replace('@', size)
+      c.textAlign = 'center'
+      c.fillStyle = '#121019'
+      const steps = chars.map((char) => (c.measureText(char).width + 8) / 349)
+      let a = angle - (flip * steps.reduce((a, b) => a + b, 0)) / 2
+      chars.forEach((char, index) => {
+        c.save()
+        c.rotate(a + (flip * steps[index]) / 2)
+        c.translate(0, -349)
+        if (flip < 0) c.rotate(Math.PI)
+        c.fillText(char, 0, 16)
+        c.restore()
+        a += flip * steps[index]
+      })
+    }
+    inscription(club, 0, 1)
+    inscription('FAN SINCE  ' + (f.year || '∞'), Math.PI, -1)
+    c.restore()
+    printPortrait()
+    text(g.name.toUpperCase(), 1926, 751, 931, 202, bill, mainInk, 'right')
+    text('BIAS', 1030, 881, 142, 43, sans, accentInk, 'left', 3)
+    text(f.bias.trim() || 'All members', 1930, 887, 690, 83, sans, mainInk, 'right')
+    rect(mainInk + '69', 1017, 945, 913, 2)
+    text('ksyncode', 1928, 1216, 207, 43, sans, mainInk, 'right', -1)
+    if (!pearl)
+      rect(
+        gradient(0, 829, 0, 1200, [
+          [0, base + '00'],
+          [1, base + 'd8'],
+        ]),
+        0,
+        829,
+        975,
+        446,
+      )
+    text(f.display.trim() || 'Your name', 462, 1160, 792, 149, signature, mainInk, 'center')
+    caption(1926, 1083, 916, 'right')
+    return
+  }
   if (f.edition === 'encore') {
-    const bill = '400 @px Tour, "Malgun Gothic", sans-serif'
-    const signature = '400 @px "Fan Ink", "Malgun Gothic", cursive'
     const black = '#13131a'
     // Matte film under the instant print. The gradient stays behind the type.
     rect(
@@ -286,40 +473,7 @@ function drawPass(canvas, f, portrait, background) {
     c.shadowOffsetY = 14
     rect('#fcf8ec', x - 27, y - 27, w + 54, h + 198)
     c.shadowColor = 'transparent'
-    rect(black, x, y, w, h)
-    if (portrait) {
-      const placed = photoPlacement(
-        portraitFrame,
-        portrait,
-        +f.panX,
-        +f.panY,
-        f.fitPhoto ? fitZoom(portraitFrame, portrait) : +f.zoom,
-      )
-      c.save()
-      c.beginPath()
-      c.rect(x, y, w, h)
-      c.clip()
-      c.drawImage(portrait, placed.x, placed.y, placed.w, placed.h)
-      if (f.finish === 'silver') {
-        c.globalCompositeOperation = 'color'
-        rect('#777', x, y, w, h)
-      }
-      c.restore()
-    } else {
-      rect(
-        gradient(0, y, 200, y + h, [
-          [0, accent + '5a'],
-          [1, accent + '14'],
-        ]),
-        x,
-        y,
-        w,
-        h,
-      )
-      rect('#fff', x + w / 2 - 48, y + 283, 96, 5)
-      rect('#fff', x + w / 2 - 2.5, y + 237, 5, 96)
-      text('Add photo', x + w / 2, y + 425, w - 42, 58, sans, '#fff', 'center')
-    }
+    printPortrait()
     const fan = f.display.trim() || 'Your name'
     c.font = signature.replace('@', 61)
     if (c.measureText(fan).width > w - 25) {
@@ -426,13 +580,13 @@ function drawPass(canvas, f, portrait, background) {
   text(f.year || '∞', 1360, 1179, 211, 64, sans)
   text('ksyncode', 1936, 1176, 254, 48, sans, mainInk, 'right', -1)
   caption(1936, 998, 680, 'right')
-  function caption(x, y, safeWidth, align) {
+  function caption(x, y, safeWidth, align, color = mainInk) {
     const quote = f.quote.trim().replace(/\s+/g, ' ')
     const line = quote ? '“' + quote + '”' : g.ko || g.name
     const font = 'italic @px Georgia, "Malgun Gothic", serif'
     c.font = font.replace('@', 65)
     if (c.measureText(line).width <= safeWidth) {
-      text(line, x, y, safeWidth, 65, font, mainInk, align)
+      text(line, x, y, safeWidth, 65, font, color, align)
       return
     }
     const words = line.split(' ')
@@ -450,7 +604,7 @@ function drawPass(canvas, f, portrait, background) {
       }
     }
     const size = Math.min(58, Math.floor((65 * safeWidth) / widest))
-    lines.forEach((s, i) => text(s, x, y - 38 + i * 66, safeWidth, size, font, mainInk, align))
+    lines.forEach((s, i) => text(s, x, y - 38 + i * 66, safeWidth, size, font, color, align))
   }
 }
 // Small hand-drawn motifs for the detachable end of a souvenir ticket.
@@ -548,6 +702,7 @@ function bindPhotoGestures(surface, layers, paint) {
     points.set(event.pointerId, point(event))
     const current = contacts()
     const { x, y, zoom, fit, box, image } = active
+    if (box.round && fit.checked && !start.distance) return
     if (start.distance > 0) {
       zoom.value = (start.scale * current.distance) / start.distance
       fit.checked = +zoom.value === +zoom.min && +zoom.min < 100
@@ -565,8 +720,10 @@ function bindPhotoGestures(surface, layers, paint) {
   for (const layer of layers) {
     const { zone } = layer
     layer.reframe = (box) => {
+      if (+layer.y.value === (layer.box.horizon ?? 50)) layer.y.value = box.horizon ?? 50
       layer.box = box
       Object.assign(zone.style, {
+        borderRadius: box.round ? '50%' : '0',
         transform: 'rotate(' + (box.tilt || 0) + 'deg)',
         left: (box.x / 2022) * 100 + '%',
         top: (box.y / 1275) * 100 + '%',
@@ -586,7 +743,8 @@ function bindPhotoGestures(surface, layers, paint) {
       layer.zone.classList.toggle('movable', !!image)
       layer.zoom.min = image ? Math.ceil(fitZoom(layer.box, image)) : 100
       layer.zoom.value = 100
-      layer.x.value = layer.y.value = 50
+      layer.x.value = 50
+      layer.y.value = layer.box.horizon ?? 50
       layer.fit.checked = false
       layer.fit.disabled = layer.zoom.disabled = layer.x.disabled = layer.y.disabled = !image
       paint()
@@ -734,10 +892,14 @@ pages.card = () => {
               <svg viewBox="0 0 32 22" aria-hidden="true"><rect x="1" y="1" width="30" height="20" rx="2"/><path d="M24 2v18M5 6l8-1 1 11-8 1zM17 14h4m-4 3h4"/></svg>Encore</span></label>
             <label><input type="radio" name="edition" value="cinema"><span lang="en" translate="no">
               <svg viewBox="0 0 32 22" aria-hidden="true"><rect x="1" y="1" width="30" height="20" rx="2"/><path d="M1 5h30M1 17h30M1 13l8-5 7 6 6-4 9 6"/></svg>Cinema</span></label>
+            <label><input type="radio" name="edition" value="vinyl"><span lang="en" translate="no">
+              <svg viewBox="0 0 32 22" aria-hidden="true"><rect x="1" y="1" width="30" height="20" rx="2"/><circle cx="11" cy="11" r="8"/><circle cx="11" cy="11" r="3"/><path d="M21 12h7m-7 4h5"/></svg>Vinyl</span></label>
+            <label><input type="radio" name="edition" value="film"><span lang="en" translate="no">
+              <svg viewBox="0 0 32 22" aria-hidden="true"><rect x="1" y="1" width="30" height="20" rx="2"/><path d="M3 5h26M3 14h26M21 5v9M4 18h11"/></svg>35 mm</span></label>
           </div>
         </fieldset>
         <fieldset class="finishes">
-          <legend>Gaya kartu</legend>
+          <legend>Warna cetak</legend>
           <div>
             <label><input type="radio" name="finish" value="noir" checked><span lang="fr" translate="no">Noir</span></label>
             <label><input type="radio" name="finish" value="silver"><span lang="en" translate="no">Silver</span></label>
@@ -836,6 +998,7 @@ pages.card = () => {
   function renderProof() {
     frame = 0
     if (!canvas.isConnected) return
+    el.panX.disabled = el.panY.disabled = !face.image || (face.box.round && el.fitPhoto.checked)
     refreshLevels()
     drawPass(canvas, Object.fromEntries(new FormData(form)), face.image, stage.image)
   }
@@ -920,11 +1083,11 @@ pages.card = () => {
       .join('')
     const buttons = $$('button', choices)
     function chooseLine(index) {
-      const [line, url] = lines[index]
+      const [line, url, category] = lines[index]
       el.quote.value = line
       $('#quoteType').innerHTML = external(
         url,
-        'Sumber kutipan · ' + new URL(url).hostname.replace(/^www\./, ''),
+        category + ' · ' + new URL(url).hostname.replace(/^www\./, ''),
       )
       buttons.forEach((b, i) => b.setAttribute('aria-pressed', i === index))
       paint()

@@ -290,24 +290,15 @@ Musik|Music|음악
 Putar musik|Play music|음악 재생
 Jeda musik|Pause music|음악 일시 정지
 Pengaturan musik|Music settings|음악 설정
-Koleksi musik|Music library|음악 보관함
+Lagu populer|Popular track|인기곡
 Populer di Deezer|Popular on Deezer|Deezer 인기곡
-Belum ada lagu yang cocok untuk grup ini.|No matching track for this group yet.|이 그룹과 일치하는 곡이 아직 없어요.
-Pilih folder sekali. Satu lagu per grup disimpan di browser ini. File tidak diunggah.|Choose a folder once. One song per group stays in this browser. Nothing is uploaded.|폴더를 한 번 선택하세요. 그룹별로 한 곡씩 이 브라우저에만 저장해요. 파일은 업로드되지 않아요.
-Hubungkan koleksi|Connect library|보관함 연결
+Rekaman belum tersedia di sini.|This recording isn’t available here yet.|아직 여기에서 들을 수 없는 곡이에요.
 Hapus koleksi lokal|Clear local library|로컬 보관함 비우기
-Mencocokkan lagu…|Matching tracks…|곡을 찾고 있어요…
-Grup dengan lagu|Groups with music|곡이 있는 그룹
-Tidak ada yang cocok. Cek nama artis di file atau folder.|No matches. Check the artist names in your files or folders.|일치하는 곡이 없어요. 파일이나 폴더의 아티스트 이름을 확인하세요.
-Sebagian lagu gagal disimpan. Cek ruang penyimpanan browser.|Some songs could not be saved. Check your browser storage.|일부 곡을 저장하지 못했어요. 브라우저 저장 공간을 확인하세요.
 Koleksi lokal dihapus.|Local library cleared.|로컬 보관함을 비웠어요.
 Musik belum bisa diputar.|Music is unavailable.|지금은 음악을 재생할 수 없어요.
 Format audio tidak didukung. Pilih file lain.|Unsupported audio format. Choose another file.|지원하지 않는 오디오 형식이에요. 다른 파일을 선택하세요.
 Tekan putar untuk memulai.|Tap play to start.|재생 버튼을 누르세요.
-Pilih audio milikmu sekali. Lagu tersimpan hanya di browser ini dan diputar saat profil dibuka jika diizinkan.|Choose your own track once. It stays in this browser and plays on profile visits when allowed.|내 음원을 한 번 선택하세요. 이 브라우저에만 저장되고 권한이 있으면 프로필을 열 때 재생돼요.
 Putar otomatis|Autoplay|자동 재생
-File audio untuk grup ini|Audio file for this group|이 그룹의 음악 파일
-Hapus lagu lokal|Remove local track|기기 음원 삭제
 Pilih file audio|Choose an audio file|음원 선택
 File tidak dapat disimpan di perangkat ini.|Couldn’t save the file on this device.|이 기기에 저장하지 못했어요.
 Lagu lokal dihapus.|Local track removed.|기기 음원을 삭제했어요.
@@ -674,6 +665,12 @@ Geser foto atau latar. Cubit untuk zoom.|Drag either photo. Pinch to zoom.|사�
 Atur ulang|Reset position|위치 초기화
 Edit Fan Card|Edit Fan Card|팬 카드 편집
 Gaya kartu|Card style|카드 스타일
+Warna cetak|Print finish|인쇄 색감
+Sapaan grup|Group greeting|그룹 인사
+Slogan|Slogan|슬로건
+Nama tur atau acara|Tour or event|투어 또는 행사
+Judul rilisan|Release title|발매작 제목
+Makna nama|Name meaning|이름의 의미
 Kutipan|Quotes|문구
 Nama panggilanmu|Your nickname|닉네임
 Semua member|All members|멤버 전원
@@ -743,7 +740,6 @@ function startLocalization() {
     setLanguage()
     if (document.querySelector('#soundToggle')) {
       updateSound()
-      showCollection()
     }
     document.title = translate(titleMap[page]) + ' · ksyncode'
     if (

@@ -106,6 +106,20 @@ with sync_playwright() as pw:
     page.locator('.liveCard #proof').wait_for()
     page.locator('#resetPhotos').tap()
     print('OK full-screen rotated gestures, Escape, close control, focus and unchanged crop')
+    for edition in ['film','vinyl','cinema','encore']:
+        page.locator('#tab-identity').tap()
+        page.locator('[value='+edition+']').check()
+        page.locator('#enlargePass').tap()
+        page.locator('.screening #proof').wait_for()
+        page.wait_for_timeout(350)
+        pinch('#faceZone',14,24)
+        assert 161<=value('zoom')<=182,(edition,value('zoom'))
+        pinch('#stageZone',15,27)
+        assert 171<=value('wallZoom')<=189,(edition,value('wallZoom'))
+        page.locator('.screening .close').tap()
+        page.locator('.liveCard #proof').wait_for()
+        page.locator('#resetPhotos').tap()
+    print('OK portrait and group pinch in all four designs')
 
     for w,h in [(320,568),(375,667),(390,844),(390,395),(430,932),(768,1024),(844,390)]:
         page.set_viewport_size({'width':w,'height':h})

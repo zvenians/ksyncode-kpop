@@ -2,6 +2,7 @@ const http = require('node:http'),
   fs = require('node:fs'),
   path = require('node:path')
 const root = path.resolve(__dirname, '../public')
+const soundtracks = require('./soundtracks.cjs')(path.join(root, 'soundtracks'))
 const cache = new Map()
 http
   .createServer(async (req, res) => {
@@ -18,6 +19,7 @@ http
       res.end(raw)
     }
     try {
+      if (url.pathname === '/soundtracks.json') return res.json(soundtracks)
       if (/^\/api\/(artist|prices|feed|stock|calendar|alerts)$/.test(url.pathname)) {
         if (cache.has(req.url)) {
           res.setHeader('content-type', 'application/json')
@@ -25,7 +27,10 @@ http
         }
         return await require('..' + url.pathname + '.js')(req, res)
       }
-      const file = path.resolve(root, '.' + (url.pathname === '/' ? '/index.html' : url.pathname))
+      const file = path.resolve(
+        root,
+        '.' + (url.pathname === '/' ? '/index.html' : decodeURIComponent(url.pathname)),
+      )
       if (!file.startsWith(root + path.sep) || !fs.statSync(file).isFile()) return res.status(404).end()
       res.setHeader(
         'content-type',
@@ -38,6 +43,9 @@ http
           json: 'application/json',
           ttf: 'font/ttf',
           mp3: 'audio/mpeg',
+          wav: 'audio/wav',
+          ogg: 'audio/ogg',
+          m4a: 'audio/mp4',
         }[file.split('.').pop()] || 'application/octet-stream',
       )
       // Browser audio controls and the group's entry point require a seekable source.

@@ -14,7 +14,7 @@ with sync_playwright() as pw:
     page.on('request',lambda req:errors.append(req.method) if req.method not in ('GET','HEAD') else None)
     page.goto(url+'#card/BTS',wait_until='domcontentloaded')
     page.locator('#exports button:enabled').first.wait_for()
-    assert page.locator('[name=quote]').input_value()=='We purple you.'
+    assert page.locator('[name=quote]').input_value()=='I purple you.'
     page.locator('#tab-sayings').click()
     page.locator('[data-line="1"]').click()
     assert page.locator('[name=quote]').input_value()=='Bang! Tan!'
@@ -44,12 +44,22 @@ with sync_playwright() as pw:
     assert max(abs(silver[i]-silver[i+2]) for i in range(0,len(silver),4))<32
     page.locator('[value=pearl]').check()
     assert base_color()>200
-    for edition in ['cinema','encore']:
+    for edition in ['cinema','film','vinyl','encore']:
         page.locator('[value='+edition+']').check()
-        assert base_color()>200
+        page.wait_for_timeout(130)
+        if edition in ('cinema','encore'):
+            assert base_color()>200
         assert page.locator('[name=display]').input_value()=='서울에서 만나요'
         assert page.locator('#faceZone.movable').count()==1
         assert page.locator('#faceZone').evaluate('e=>e.style.transform')==('rotate(-5deg)' if edition=='encore' else 'rotate(0deg)')
+        if edition=='vinyl':
+            assert page.evaluate("""() => {
+                const box=editions.vinyl[0], image={width:1200,height:800}
+                const p=photoPlacement(box,image,0,100,fitZoom(box,image))
+                return Math.abs(p.x+p.w/2-box.x-box.w/2)<.01 &&
+                    Math.abs(p.y+p.h/2-box.y-box.h/2)<.01 &&
+                    Math.hypot(p.w,p.h)<=box.w+.01
+            }""")
     assert page.evaluate("""document.fonts.check('112px "Fan Ink"') && document.fonts.check('232px Tour')""")
     page.locator('#tab-artwork').click()
     page.locator('input[name=zoom]').fill('155')
@@ -86,26 +96,28 @@ with sync_playwright() as pw:
     page.evaluate("window.print=()=>document.body.dataset.printRequested='yes'")
     page.locator('[data-format=print]').click()
     assert page.locator('body').get_attribute('data-print-requested')=='yes'
-    for fmt in ['png','pdf']:
-        with page.expect_download() as download:
-            page.locator('[data-format=pdf] svg' if fmt=='pdf' else '[data-format=png]').click()
-        path=download.value.path()
-        assert path.stat().st_size>10000
-        if fmt=='png':
-            assert struct.unpack('>II',path.read_bytes()[16:24])==(2022,1275)
-        else:
-            doc=pymupdf.open(stream=path.read_bytes(),filetype='pdf')
-            assert len(doc)==1 and not doc.is_repaired
-            assert abs(doc[0].rect.width*25.4/72-85.6)<.01
-            assert abs(doc[0].rect.height*25.4/72-53.98)<.01
-            assert doc[0].get_images()[0][2:4]==(2022,1275)
+    for edition in ['encore','cinema','vinyl','film']:
+        page.locator('[value='+edition+']').check()
+        for fmt in ['png','pdf']:
+            with page.expect_download() as download:
+                page.locator('[data-format=pdf] svg' if fmt=='pdf' else '[data-format=png]').click()
+            path=download.value.path()
+            assert path.stat().st_size>10000
+            if fmt=='png':
+                assert struct.unpack('>II',path.read_bytes()[16:24])==(2022,1275)
+            else:
+                doc=pymupdf.open(stream=path.read_bytes(),filetype='pdf')
+                assert len(doc)==1 and not doc.is_repaired
+                assert abs(doc[0].rect.width*25.4/72-85.6)<.01
+                assert abs(doc[0].rect.height*25.4/72-53.98)<.01
+                assert doc[0].get_images()[0][2:4]==(2022,1275)
     page.emulate_media(media='print')
     box=page.locator('#proof').bounding_box()
     assert abs(box['width']*25.4/96-85.6)<.01 and abs(box['height']*25.4/96-53.98)<.01
     assert not page.locator('header').is_visible()
     page.emulate_media(media='screen')
     assert not errors,errors
-    print('OK local photo, crop controls, group and language switch, 2022x1275 PNG, 85.60x53.98 mm PDF and print styles')
+    print('OK all four designs, local photo, crop controls, group and language switch, 2022x1275 PNG, 85.60x53.98 mm PDF and print styles')
     # Exercise all choices in one session without refetching the artist photos.
     page.route('https://cdn-images.dzcdn.net/**',lambda route:route.fulfill(path=str(Path(__file__).parents[1]/'public/stage.webp'),content_type='image/webp',headers={'Access-Control-Allow-Origin':'*'}))
     result=page.evaluate("""() => {
@@ -127,6 +139,8 @@ with sync_playwright() as pw:
       return n
     }""")
     assert result==138,result
+    assert page.evaluate('cardQuotes.BLACKPINK[0][0]')=='BLACKPINK in your area!'
+    assert page.evaluate('Object.values(cardQuotes).flat().every(([line,url,type])=>line.length<=72 && !!type)')
     print('OK 138 card choices, attribution links and selection state')
     page.goto(url+'#trip',wait_until='domcontentloaded')
     page.locator('#budget').wait_for()

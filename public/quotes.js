@@ -1,508 +1,490 @@
 'use strict'
-// Short, non-lyrical excerpts and spoken greetings. Each choice carries its own source.
-// Capitalization and final punctuation are standardized for printing.
+// Each choice records the source and distinguishes greetings from titles and interview excerpts.
 const cardQuotes = Object.freeze({
   BLACKPINK: [
+    ['BLACKPINK in your area!', 'https://karchives.com/blackpink/', 'Slogan'],
+    ['BLACKPINK is the revolution!', 'https://karchives.com/blackpink/', 'Slogan'],
     [
       'I’m Jisoo, I’m okay.',
       'https://kmagazine.mx/k-pop/frases-que-blackpink-si-dijo-divertidas-iconic-lines/',
-    ],
-    [
-      'I really get so much energy from my fans.',
-      'https://sbsstar.net/article/N1006715511/lisa-talks-about-blackpinks-exceptional-teamwork-determination',
-    ],
-    [
-      'We always tell each other to work hard.',
-      'https://sbsstar.net/article/N1006715511/lisa-talks-about-blackpinks-exceptional-teamwork-determination',
+      'Sumber kutipan',
     ],
   ],
   BTS: [
+    ['I purple you.', 'https://magazine.weverse.io/article/view/867?artist=BTS&lang=en', 'Slogan'],
     [
-      'We purple you.',
-      'https://www.soompi.com/article/1269035wpp/kim-joon-ho-shares-sweet-text-messages-exchanged-btss-v-2-days-1-night',
+      'Bang! Tan!',
+      'https://www.koreaboo.com/lists/10-fun-kpop-idol-group-greetings-unforgettable-catchy/',
+      'Sapaan grup',
     ],
-    ['Bang! Tan!', 'https://www.koreaboo.com/lists/10-fun-kpop-idol-group-greetings-unforgettable-catchy/'],
     [
-      'Music transcends language.',
-      'https://btsinterviews.wordpress.com/2022/03/31/06-17-time-magazine-w-namjoon/',
+      'Speak yourself.',
+      'https://www.unicef.org/press-releases/we-have-learned-love-ourselves-so-now-i-urge-you-speak-yourself',
+      'Sumber kutipan',
     ],
   ],
   aespa: [
+    ['Be MY æ!', 'https://kprofiles.com/aespa-members-profile/', 'Sapaan grup'],
+    ['The most precious friend.', 'https://kprofiles.com/aespa-members-profile/', 'Makna nama'],
     [
-      'We’re like a small tight-knit family.',
-      'https://au.rollingstone.com/music/music-features/aespa-savage-interview-2-31989',
-    ],
-    [
-      'We have no secrets.',
-      'https://au.rollingstone.com/music/music-features/aespa-savage-interview-2-31989',
-    ],
-    [
-      'We can practice and film together.',
-      'https://au.rollingstone.com/music/music-features/aespa-savage-interview-2-31989',
+      'SYNK · HYPER LINE',
+      'https://shop.weverse.io/en/shop/JPY/artists/133/notices/5210',
+      'Nama tur atau acara',
     ],
   ],
   'Stray Kids': [
-    ['Step out!', 'https://www.koreaboo.com/lists/try-guess-kpop-groups-official-greetings/'],
-    [
-      'Every moment was memorable.',
-      'https://www.rollingstone.co.uk/music/stray-kids-make-history-as-the-first-k-pop-group-to-perform-at-tottenham-hotspur-stadium-52179/',
-    ],
-    [
-      'The whole experience felt like a gift.',
-      'https://www.rollingstone.co.uk/music/stray-kids-make-history-as-the-first-k-pop-group-to-perform-at-tottenham-hotspur-stadium-52179/',
-    ],
+    ['You make Stray Kids STAY.', 'https://karchives.com/stray-kids/', 'Slogan'],
+    ['Step out!', 'https://www.koreaboo.com/lists/try-guess-kpop-groups-official-greetings/', 'Sapaan grup'],
+    ['Stray Kids everywhere all around the world!', 'https://karchives.com/stray-kids/', 'Slogan'],
   ],
   IVE: [
-    ['Dive into IVE!', 'https://kvillage.jp/school/tennoji/blog/325111/'],
-    ['We grow and learn from each other.', 'https://www.wonderlandmagazine.com/2026/03/31/interview-ive/'],
+    ['Dive into IVE!', 'https://kvillage.jp/school/tennoji/blog/325111/', 'Sapaan grup'],
     [
-      'We’ve always kept moving forward step by step.',
-      'https://www.wonderlandmagazine.com/2026/03/31/interview-ive/',
+      'Show what I have!',
+      'https://www.soompi.com/article/1606627wpp/ive-announces-1st-ever-world-tour-show-what-i-have',
+      'Nama tur atau acara',
+    ],
+    [
+      'We’re going to shine at the top, we belong at the top.',
+      'https://www.nme.com/features/music-interviews/ive-were-going-to-shine-at-the-top-we-belong-at-the-top-3428649',
+      'Sumber kutipan',
     ],
   ],
   SEVENTEEN: [
-    ['Say the name!', 'https://www.koreaboo.com/lists/try-guess-kpop-groups-official-greetings/'],
+    ['Say the name! SEVENTEEN!', 'https://kprofiles.com/seventeen-members-profile/', 'Sapaan grup'],
+    ['13 members, 3 units, 1 team.', 'https://kconusa.com/seventeen-coming-kcon-ny/', 'Makna nama'],
     [
       'The light that illuminates the brightest for someone.',
-      'https://www.seventeen.com/celebrity/a34535329/seventeen-k-pop-members-on-band-semicolon/?src=',
-    ],
-    [
-      'I would say family.',
-      'https://www.seventeen.com/celebrity/a34535329/seventeen-k-pop-members-on-band-semicolon/?src=',
+      'https://www.seventeen.com/celebrity/a34535329/seventeen-k-pop-members-on-band-semicolon/',
+      'Sumber kutipan',
     ],
   ],
   TWICE: [
     [
       'One in a million!',
       'https://www.koreaboo.com/lists/10-fun-kpop-idol-group-greetings-unforgettable-catchy/',
+      'Sapaan grup',
+    ],
+    [
+      'We will repay your love with twice of our love.',
+      'https://www.soompi.com/article/785047wpp/the-name-of-the-fan-club-of-twice-unveiled',
+      'Sumber kutipan',
     ],
     [
       'Once through the ears and once through the eyes.',
       'https://www.grammy.com/news/twice-eyes-wide-open-interview-k-pop/',
-    ],
-    [
-      'We never hide our feelings.',
-      'https://sbsstar.net/article/N1005461297/the-members-of-twice-share-secrets-to-their-great-teamwork',
+      'Sumber kutipan',
     ],
   ],
   'LE SSERAFIM': [
+    ['I’m Fearless.', 'https://campaigns.weverse.io/WV1294Q9PU', 'Makna nama'],
     [
-      'I could dance to that in my sleep.',
-      'https://magazine.weverse.io/article/view/557?artist=LE+SSERAFIM&lang=en',
+      'FEARNADA.',
+      'https://www.koreajoongangdaily.com/entertainment/girl-group-le-sserafim-to-hold-its-first-fan-meetandgreet-in-march/10817271',
+      'Nama tur atau acara',
     ],
-    [
-      'I think I’ll keep having new goals.',
-      'https://magazine.weverse.io/article/view/557?artist=LE+SSERAFIM&lang=en',
-    ],
-    ['We rely on each other.', 'https://magazine.weverse.io/article/view/557?artist=LE+SSERAFIM&lang=en'],
+    ['EASY CRAZY HOT', 'https://weverse.io/lesserafim/notice/25365', 'Nama tur atau acara'],
   ],
   TXT: [
-    ['Because I love the five of us.', 'https://kpoplife.com/txt-hueningkai-interview-insights/'],
+    ['One! Dream!', 'https://kprofiles.com/txt-members-profile/', 'Sapaan grup'],
+    ['Moments of Alwaysness.', 'https://weverse.io/txt/notice/563', 'Makna nama'],
     [
-      'I absolutely love our songs and our dances.',
+      'Because I love the five of us.',
       'https://kpoplife.com/txt-hueningkai-interview-insights/',
-    ],
-    [
-      'We’re just like family.',
-      'https://www.koreaboo.com/news/txt-hueningkai-weverse-magazine-members-different-company-strategy-improve-teamwork/',
+      'Sumber kutipan',
     ],
   ],
   ATEEZ: [
-    ['8 makes 1 team!', 'https://www.reddit.com/r/kpop_uncensored/comments/1fab27l/'],
+    ['8 makes 1 team!', 'https://www.reddit.com/r/kpop_uncensored/comments/1fab27l/', 'Sapaan grup'],
+    [
+      'ATEEZ + Destiny = ATINY.',
+      'https://younghollywood.com/videos/music/pop/meet-super-rookie-kpop-group-ateez.html?t=472',
+      'Makna nama',
+    ],
     [
       'I love chicken, and I love ATINY.',
       'https://www.esquire.com/videos/explain-this-korean-interview-a18476/',
+      'Sumber kutipan',
     ],
-    ['Thanks so much to all our fans overseas.', 'https://www.papermag.com/ateez-k-pop-group-interview'],
   ],
   ITZY: [
-    ['All in us!', 'https://www.koreaboo.com/lists/try-guess-kpop-groups-official-greetings/'],
+    ['All in us!', 'https://www.koreaboo.com/lists/try-guess-kpop-groups-official-greetings/', 'Sapaan grup'],
+    ['ITZY and MIDZY trust each other.', 'https://kprofiles.com/itzy-members-profile/', 'Makna nama'],
     [
       'I received and felt so much love from our MIDZYs.',
       'https://kpopconcerts.com/exclusives/interview-itzy-on-hitcny-meeting-fans-and-bond/',
-    ],
-    [
-      'Caring and respecting each other.',
-      'https://kpopconcerts.com/exclusives/interview-itzy-on-hitcny-meeting-fans-and-bond/',
+      'Sumber kutipan',
     ],
   ],
   NMIXX: [
     [
-      'I always think of rainbows.',
-      'https://www.soompi.com/article/1555611wpp/nmixx-describes-their-group-identity-affection-for-one-another-and-more',
+      'NMIXX, change up!',
+      'https://world.kbs.co.kr/service/contents_view.htm?board_seq=453607&id=&lang=k&menu_cate=enternews',
+      'Slogan',
     ],
+    ['Nice to MIXX you!', 'https://www.youtube.com/watch?v=do0XLvA8E50', 'Nama tur atau acara'],
     [
-      'I’m in charge of bold and lively energy.',
-      'https://www.soompi.com/article/1555611wpp/nmixx-describes-their-group-identity-affection-for-one-another-and-more',
-    ],
-    [
-      'I try to be strict with myself and generous to others.',
-      'https://www.soompi.com/article/1555611wpp/nmixx-describes-their-group-identity-affection-for-one-another-and-more',
+      'MIXX UNIVERSITY',
+      'https://www.soompi.com/article/1608128wpp/nmixx-announces-1st-fan-concert-nmixx-change-up-mixx-university',
+      'Nama tur atau acara',
     ],
   ],
   '&TEAM': [
     [
+      'One, two, we link!',
+      'https://magazine.weverse.io/article/view/943?artist=ANDTEAM&lang=en',
+      'Sapaan grup',
+    ],
+    ['First Paw Print', 'https://weverse.io/andteam/notice/16380', 'Nama tur atau acara'],
+    [
       'I want to make everyone laugh and smile.',
       'https://www.teenvogue.com/story/how-andteam-found-their-pack-and-realized-their-power-interview',
-    ],
-    [
-      'I also love sharing that beat with the members.',
-      'https://www.teenvogue.com/story/how-andteam-found-their-pack-and-realized-their-power-interview',
-    ],
-    [
-      'That’s my strength.',
-      'https://www.teenvogue.com/story/how-andteam-found-their-pack-and-realized-their-power-interview',
+      'Sumber kutipan',
     ],
   ],
   'ALLDAY PROJECT': [
-    ['Stay humble, and be cool on stage.', 'https://www.hanteonews.com/en/article/85452'],
-    ['We supported each other throughout the process.', 'https://www.hanteonews.com/en/article/85452'],
-    ['I LOVE FASHION', 'https://www.hanteonews.com/en/article/85452'],
+    ['FAMOUS', 'https://theblacklabel.com/artists/allday-project/', 'Judul rilisan'],
+    ['Thanks to DAY ONE.', 'https://www.hanteonews.com/en/article/92608', 'Sumber kutipan'],
+    ['Stay humble, and be cool on stage.', 'https://www.hanteonews.com/en/article/85452', 'Sumber kutipan'],
   ],
   BABYMONSTER: [
-    ['It felt like a dream.', 'https://www.buzzfeed.com/jessicabui1/babymonster-album-drip'],
-    ['I always give it my all.', 'https://www.buzzfeed.com/jessicabui1/babymonster-album-drip'],
-    ['I’ve always loved K-pop so much.', 'https://www.buzzfeed.com/jessicabui1/babymonster-album-drip'],
+    ['Hello Monsters!', 'https://www.ygfamily.com/en/news/report/6763', 'Nama tur atau acara'],
+    ['See you there!', 'https://www.ygfamily.com/en/news/report/5815', 'Nama tur atau acara'],
+    [
+      'It felt like a dream.',
+      'https://www.buzzfeed.com/jessicabui1/babymonster-album-drip',
+      'Sumber kutipan',
+    ],
   ],
   BIGBANG: [
-    ['We’re living a dream.', 'https://yg-life.com/archives/83960?lang=en'],
-    [
-      'We have the best synergy when we are together.',
-      'https://www.soompi.com/article/728963wpp/g-dragon-and-t-o-p-share-about-bigbangs-synergy-reveal-they-have-yet-to-fight',
-    ],
-    [
-      'We are close friends.',
-      'https://www.soompi.com/article/728963wpp/g-dragon-and-t-o-p-share-about-bigbangs-synergy-reveal-they-have-yet-to-fight',
-    ],
+    ['BIGBANG is back!', 'https://www.ygfamily.co.kr/en/artists/bigbang/discography/294', 'Slogan'],
+    ['We’re living a dream.', 'https://yg-life.com/archives/83960?lang=en', 'Sumber kutipan'],
+    ['MADE', 'https://www.ygfamily.com/en/news/notice/3211', 'Nama tur atau acara'],
   ],
   BOYNEXTDOOR: [
-    ['This is what youth is.', 'https://view.asiae.co.kr/en/article/2025051223210559498'],
-    ['We completed it together.', 'https://view.asiae.co.kr/en/article/2025051223210559498'],
-    ['I felt how much we were becoming one.', 'https://view.asiae.co.kr/en/article/2025051223210559498'],
+    ['Who’s there? BOYNEXTDOOR!', 'https://kprofiles.com/boynextdoor-members-profile/', 'Sapaan grup'],
+    ['This is what youth is.', 'https://view.asiae.co.kr/en/article/2025051223210559498', 'Sumber kutipan'],
+    [
+      'They’re the boys who live next door.',
+      'https://kprofiles.com/boynextdoor-members-profile/',
+      'Makna nama',
+    ],
   ],
   CORTIS: [
     [
-      'I’m still your friend.',
-      'https://www.forbes.com/sites/laurasirikul/2025/10/23/how-cortis-is-redefining-k-pop-for-their-generation/',
+      'Color outside the lines.',
+      'https://magazine.weverse.io/article/view/1927?artist=CORTIS&lang=en',
+      'Makna nama',
     ],
     [
-      'Let’s work on this together.',
-      'https://magazine.weverse.io/article/view/1572?artist=CORTIS&lang=loona+album+sales',
+      'I’m still your friend.',
+      'https://www.forbes.com/sites/laurasirikul/2025/10/23/how-cortis-is-redefining-k-pop-for-their-generation/',
+      'Sumber kutipan',
     ],
     [
       'Making music is not a job for us.',
       'https://www.forbes.com/sites/laurasirikul/2025/10/23/how-cortis-is-redefining-k-pop-for-their-generation/',
+      'Sumber kutipan',
     ],
   ],
   CRAVITY: [
-    ['Get closer!', 'https://www.reddit.com/r/kpopthoughts/comments/10v9npa/'],
-    [
-      'I’m happy but I still can’t believe it.',
-      'https://www.teenvogue.com/story/cravity-members-profile-interview-2020',
-    ],
-    ['We were all very happy.', 'https://www.teenvogue.com/story/cravity-members-profile-interview-2020'],
+    ['Get closer!', 'https://www.reddit.com/r/kpopthoughts/comments/10v9npa/', 'Sapaan grup'],
+    ['Creativity + Gravity.', 'https://kprofiles.com/cravity-members-profile/', 'Makna nama'],
+    ['Center of Gravity.', 'https://www.poptokki.com/pop-tokki-101-a-guide-to-cravity/', 'Makna nama'],
   ],
   ENHYPEN: [
-    ['Connect!', 'https://www.reddit.com/r/kpopthoughts/comments/1mhk2vp/'],
+    ['Connect!', 'https://www.reddit.com/r/kpopthoughts/comments/1mhk2vp/', 'Sapaan grup'],
+    [
+      'Connect, discover each other, and grow together.',
+      'https://kprofiles.com/enhypen-members-profile/',
+      'Makna nama',
+    ],
     [
       'We are exactly as our fans see us.',
       'https://www.elle.com/culture/music/a37939110/enhypen-dimension-dilemma-interview/',
-    ],
-    [
-      'We are even closer to each other than we seem.',
-      'https://www.elle.com/culture/music/a37939110/enhypen-dimension-dilemma-interview/',
+      'Sumber kutipan',
     ],
   ],
   EXO: [
     [
       'We are one!',
       'https://www.soompi.com/article/529213wpp/exclusive-exo-interview-at-mtv-asia-world-stage-in-malaysia',
+      'Sapaan grup',
     ],
     [
-      'I hope that we would stick together like glue.',
-      'https://www.soompi.com/article/506323wpp/interview-with-exo-part-2-our-hearts-flutter-when-we-see-girls-generation',
+      'EXO, let’s love!',
+      'https://www.soompi.com/article/1374787wpp/watch-exos-chanyeol-shares-his-beautiful-surprise-video-message-for-members',
+      'Slogan',
     ],
     [
       'We’re practically fans.',
       'https://www.soompi.com/article/506323wpp/interview-with-exo-part-2-our-hearts-flutter-when-we-see-girls-generation',
+      'Sumber kutipan',
     ],
   ],
   Hearts2Hearts: [
     [
+      'Chase your choice.',
+      'https://glittermagazine.co/2025/02/18/hearts2hearts-sm-entertainments-new-girl-group/',
+      'Nama tur atau acara',
+    ],
+    [
       'Everyone blooms differently.',
       'https://www.wonderlandmagazine.com/2025/10/29/interview-hearts2hearts/',
+      'Sumber kutipan',
     ],
     [
-      'I can truly enjoy being on stage.',
-      'https://www.wonderlandmagazine.com/2025/10/29/interview-hearts2hearts/',
-    ],
-    [
-      'I’m still learning and growing myself.',
-      'https://www.wonderlandmagazine.com/2025/10/29/interview-hearts2hearts/',
+      'Move forward together as a greater ‘us’.',
+      'https://kprofiles.com/hearts2hearts-members-profile/',
+      'Makna nama',
     ],
   ],
   ILLIT: [
+    ['Super Real Me.', 'https://kprofiles.com/illit-members-profile/', 'Judul rilisan'],
+    ['I’ll like you.', 'https://beliftlab.com/artist/discography/ILLIT/11', 'Judul rilisan'],
     [
       'I learned not to set limits on what I can achieve.',
       'https://www.teenvogue.com/story/illit-members-talk-magnetic-debut-2024-goals-interview',
-    ],
-    [
-      'We want to express our genuine selves on stage.',
-      'https://www.teenvogue.com/story/illit-members-talk-magnetic-debut-2024-goals-interview',
-    ],
-    [
-      'I could see myself grow.',
-      'https://www.teenvogue.com/story/illit-members-talk-magnetic-debut-2024-goals-interview',
+      'Sumber kutipan',
     ],
   ],
   JO1: [
+    ['Go to the top!', 'https://kprofiles.com/jo1-members-profile/', 'Sapaan grup'],
+    ['JO1 and me.', 'https://smartmag.jp/archives/41707/', 'Makna nama'],
     [
       'We are JO1-Pop.',
       'https://thathollywoodshow.com/interviews/kpopped-jo1-on-splitting-in-two-and-collaborating-with-kesha-eve-ths-interview/',
-    ],
-    [
-      'We want to create the new culture.',
-      'https://thathollywoodshow.com/interviews/kpopped-jo1-on-splitting-in-two-and-collaborating-with-kesha-eve-ths-interview/',
-    ],
-    [
-      'We can create good things on the stage.',
-      'https://thathollywoodshow.com/interviews/kpopped-jo1-on-splitting-in-two-and-collaborating-with-kesha-eve-ths-interview/',
+      'Sumber kutipan',
     ],
   ],
   KATSEYE: [
+    ['Soft is strong.', 'https://kprofiles.com/katseye-members-profile/', 'Judul rilisan'],
     [
-      'It’s crazy to know that we’re growing up together.',
-      'https://www.teenvogue.com/story/katseye-cover-interview-may-june-2025',
+      'Beautiful Chaos.',
+      'https://www.nme.com/features/music-interviews/katseye-interview-gnarly-beautiful-chaos-ep-3872641',
+      'Judul rilisan',
     ],
     [
-      'It warms my heart and almost heals my inner child.',
+      'She ate it up.',
       'https://www.teenvogue.com/story/katseye-cover-interview-may-june-2025',
+      'Sumber kutipan',
     ],
-    ['She ate it up.', 'https://www.teenvogue.com/story/katseye-cover-interview-may-june-2025'],
   ],
   'KISS OF LIFE': [
     [
-      'It’s amazing how powerful music can be.',
-      'https://www.amny.com/entertainment/music/k-pop-kiss-of-life-talk-breakthrough-success/',
-    ],
-    [
-      'It’s a two-way street.',
-      'https://www.amny.com/entertainment/music/k-pop-kiss-of-life-talk-breakthrough-success/',
+      'Kiss Road.',
+      'https://kpopconcerts.com/event-recaps/recap-kiss-of-life-makes-dreams-come-true-at-the-novo-in-los-angeles/',
+      'Nama tur atau acara',
     ],
     [
       'We can continue to heal each other with our music.',
       'https://www.amny.com/entertainment/music/k-pop-kiss-of-life-talk-breakthrough-success/',
+      'Sumber kutipan',
+    ],
+    [
+      'It’s amazing how powerful music can be.',
+      'https://www.amny.com/entertainment/music/k-pop-kiss-of-life-talk-breakthrough-success/',
+      'Sumber kutipan',
     ],
   ],
   MAMAMOO: [
-    ['I say Mama, Mamamoo!', 'https://www.reddit.com/r/kpop_uncensored/comments/1fab27l/'],
+    ['I say Mama, Mamamoo!', 'https://www.reddit.com/r/kpop_uncensored/comments/1fab27l/', 'Sapaan grup'],
+    [
+      'MY CON.',
+      'https://www.soompi.com/article/1573182wpp/mamamoo-announces-dates-and-cities-for-u-s-leg-of-my-con-world-tour',
+      'Nama tur atau acara',
+    ],
     [
       'I instantly feel more confident.',
       'https://tokkistar.com/exclusive-mamamoo-talks-being-an-artist-during-the-pandemic-and-their-upcoming-online-concert-with-livenow/',
-    ],
-    [
-      'I hope the day we see our fans again comes soon.',
-      'https://tokkistar.com/exclusive-mamamoo-talks-being-an-artist-during-the-pandemic-and-their-upcoming-online-concert-with-livenow/',
+      'Sumber kutipan',
     ],
   ],
   MEOVV: [
-    ['I want to eat and hang out together.', 'https://www.kpopecho.com/p/meovv.html'],
-    ['Sing together at a concert.', 'https://www.kpopecho.com/p/meovv.html'],
-    ['Go to a photo booth.', 'https://www.kpopecho.com/p/meovv.html'],
+    ['My Eyes Open VVide.', 'https://www.youtube.com/watch?v=xVdxNLSdx_U', 'Judul rilisan'],
+    ['Apple of my eye.', 'https://kprofiles.com/meovv-members-profile/', 'Makna nama'],
+    [
+      'Burning Up',
+      'https://www.kcrush.com/meovv-make-a-fiery-return-with-their-sweltering-new-dance-track-burning-up/amp/',
+      'Judul rilisan',
+    ],
   ],
   'MONSTA X': [
+    ['Ho! MONSTA X!', 'https://kprofiles.com/monsta-x-members-profile/', 'Sapaan grup'],
     [
       'Our fans are our energy.',
       'https://www.hellokpop.com/list/monsta-x-interviews-with-i-heart-radio-and-zach-sang/',
+      'Sumber kutipan',
     ],
     [
-      'I want to make a song for Monbebes.',
-      'https://www.hellokpop.com/list/monsta-x-interviews-with-i-heart-radio-and-zach-sang/',
+      'We Are Here',
+      'https://www.soompi.com/article/1344792wpp/monsta-x-wraps-up-world-tour-kihyun-tells-fans-why-he-performed-despite-rib-fracture',
+      'Nama tur atau acara',
     ],
-    ['We have come here step by step.', 'https://en.yna.co.kr/view/AEN20190218007800315'],
   ],
   'NCT 127': [
+    ['To the world! This is NCT!', 'https://www.genie.co.kr/magazine/subMain?mgz_seq=4708', 'Sapaan grup'],
+    ['Neo City.', 'https://www.youtube.com/watch?v=husrlGJOTTk', 'Nama tur atau acara'],
     [
-      'We’re pretty much family.',
-      'https://www.etonline.com/nct-127-opens-up-about-overcoming-the-stresses-and-challenges-of-their-growing-careers-exclusive',
-    ],
-    [
-      'It was an unforgettable experience.',
-      'https://www.etonline.com/nct-127-opens-up-about-overcoming-the-stresses-and-challenges-of-their-growing-careers-exclusive',
-    ],
-    [
-      'We can sometimes lean on one another.',
-      'https://www.etonline.com/nct-127-opens-up-about-overcoming-the-stresses-and-challenges-of-their-growing-careers-exclusive',
+      'Neo Culture Technology',
+      'https://www.grammy.com/news/nct-127-essential-songs-to-know-new-album-walk-videos/',
+      'Makna nama',
     ],
   ],
   'NCT DREAM': [
-    [
-      'Safe haven.',
-      'https://www.rollingstone.co.uk/music/living-the-dream-nct-dream-on-touring-the-world-and-their-story-so-far-28401/',
-    ],
+    ['Yo Dream! Fighting!', 'https://kprofiles.com/nct-dream-members-profile/', 'Sapaan grup'],
+    ['To the world! This is NCT!', 'https://kprofiles.com/nct-dream-members-profile/', 'Sapaan grup'],
     [
       'We could do something as 7Dream that we’d always dreamed of.',
       'https://www.rollingstone.co.uk/music/living-the-dream-nct-dream-on-touring-the-world-and-their-story-so-far-28401/',
-    ],
-    [
-      'It’s more special because I spent it with my members.',
-      'https://www.rollingstone.co.uk/music/living-the-dream-nct-dream-on-touring-the-world-and-their-story-so-far-28401/',
+      'Sumber kutipan',
     ],
   ],
   'NCT WISH': [
-    ['I want to be a person who can inspire someone.', 'https://www.dipe.co.kr/2280686'],
-    ['I’m preparing really hard to show my best.', 'https://www.dipe.co.kr/2280686'],
-    ['I’m really looking forward to it.', 'https://www.dipe.co.kr/2280686'],
+    ['WISH for Our WISH.', 'https://karchives.com/nct-wish/', 'Slogan'],
+    ['To the world! This is NCT!', 'https://www.genie.co.kr/magazine/subMain?mgz_seq=4708', 'Sapaan grup'],
+    ['I want to be a person who can inspire someone.', 'https://www.dipe.co.kr/2280686', 'Sumber kutipan'],
   ],
   P1Harmony: [
+    ['Plus Everything!', 'https://kprofiles.com/p1harmony-members-profile/', 'Sapaan grup'],
+    ['The last piece.', 'https://kprofiles.com/p1harmony-members-profile/', 'Makna nama'],
     [
-      'I think we are inspiring each other.',
-      'https://www.koreatimes.co.kr/entertainment/k-pop/20220729/interview-p1harmony-how-a-team-of-talented-individuals-creates-synergy',
-    ],
-    [
-      'We love reading their letters as they are so genuine and real.',
-      'https://www.koreatimes.co.kr/entertainment/k-pop/20220729/interview-p1harmony-how-a-team-of-talented-individuals-creates-synergy',
-    ],
-    [
-      'I came to love it.',
-      'https://www.koreatimes.co.kr/entertainment/k-pop/20220729/interview-p1harmony-how-a-team-of-talented-individuals-creates-synergy',
+      'UTOP1A',
+      'https://www.koreajoongangdaily.com/entertainment/p1harmony-to-kick-off-second-world-tour-in-april/12338087',
+      'Nama tur atau acara',
     ],
   ],
   RIIZE: [
     [
+      'Rise & Realize.',
+      'https://www.soompi.com/article/1603997wpp/sm-announces-debut-plans-for-new-boy-group-riize',
+      'Makna nama',
+    ],
+    ['With RIIZE anytime, anywhere.', 'https://kprofiles.com/riize-members-profile/', 'Makna nama'],
+    [
       'We’ll keep doing what we do.',
       'https://billboarddaily.com/news/riize-insomnia-spotify-performance-new-album-interview-1236406679',
-    ],
-    [
-      'We’ll come see you guys often.',
-      'https://billboarddaily.com/news/riize-insomnia-spotify-performance-new-album-interview-1236406679',
-    ],
-    [
-      'We’re kind of just normal guys.',
-      'https://billboarddaily.com/news/riize-insomnia-spotify-performance-new-album-interview-1236406679',
+      'Sumber kutipan',
     ],
   ],
   'Red Velvet': [
-    ['Happiness!', 'https://kvillage.jp/school/tennoji/blog/325111/'],
+    ['Happiness!', 'https://kvillage.jp/school/tennoji/blog/325111/', 'Sapaan grup'],
+    ['My Dear, ReVe1uv.', 'https://www.youtube.com/watch?v=hmjJ2ZDm6bo', 'Nama tur atau acara'],
     [
       'Even in my next life, I want to be born as Red Velvet.',
       'https://www.soompi.com/article/1481768wpp/red-velvet-thanks-fans-and-looks-back-on-their-career-in-celebration-of-7th-anniversary',
-    ],
-    [
-      'You feel so proud once it’s all done.',
-      'https://www.soompi.com/article/1481768wpp/red-velvet-thanks-fans-and-looks-back-on-their-career-in-celebration-of-7th-anniversary',
+      'Sumber kutipan',
     ],
   ],
   SHINee: [
+    ['SHINee’s back!', 'https://karchives.com/shinee/', 'Slogan'],
     [
       'They made us shine.',
       'https://www.soompi.com/article/1176103wpp/shinee-looks-back-10-years-shares-memorable-moments-gratitude-fans',
+      'Sumber kutipan',
     ],
     [
-      'Everything was memorable.',
-      'https://www.soompi.com/article/1176103wpp/shinee-looks-back-10-years-shares-memorable-moments-gratitude-fans',
-    ],
-    [
-      'We did everything together as a team.',
-      'https://www.soompi.com/article/1176103wpp/shinee-looks-back-10-years-shares-memorable-moments-gratitude-fans',
+      'Perfect Illumination',
+      'https://cdn2.smentertainment.com/wp-content/uploads/2024/02/3Q23_PPT_ENG_%EC%8B%A4%EC%A0%81_vF.pdf-2023.11.08-2.pdf#page=8',
+      'Nama tur atau acara',
     ],
   ],
   STAYC: [
+    ['STAYC girls, it’s going down!', 'https://karchives.com/stayc/', 'Slogan'],
+    ['I’ll be by STAYC’s side.', 'https://kprofiles.com/stayc-members-profile/', 'Makna nama'],
     [
       'I’m always cheering you on.',
       'https://www.soompi.com/article/1515699wpp/stayc-talks-young-luv-coms-meaning-and-their-friendship-dynamic',
-    ],
-    [
-      'I’m so happy thanks to you!',
-      'https://www.soompi.com/article/1515699wpp/stayc-talks-young-luv-coms-meaning-and-their-friendship-dynamic',
-    ],
-    [
-      'My dream is to sing while playing guitar or piano.',
-      'https://www.soompi.com/article/1515699wpp/stayc-talks-young-luv-coms-meaning-and-their-friendship-dynamic',
+      'Sumber kutipan',
     ],
   ],
   'THE BOYZ': [
+    ['Best we THE BOYZ!', 'https://kprofiles.com/the-boyz-members-profile/', 'Sapaan grup'],
     [
       'We’re always so thankful to The B.',
       'https://www.soompi.com/article/1356837wpp/the-boyz--talk-about-their--2nd-anniversary-role-models-and-more',
+      'Sumber kutipan',
     ],
     [
-      'It’s reminding me of so many memories.',
-      'https://www.soompi.com/article/1356837wpp/the-boyz--talk-about-their--2nd-anniversary-role-models-and-more',
-    ],
-    [
-      'When we’re on stage.',
-      'https://www.soompi.com/article/1356837wpp/the-boyz--talk-about-their--2nd-anniversary-role-models-and-more',
+      'ZENERATION II',
+      'https://www.soompi.com/article/1686768wpp/the-boyzs-jacob-to-perform-seated-at-tonights-concert-in-kuala-lumpur-due-to-health',
+      'Nama tur atau acara',
     ],
   ],
   TREASURE: [
-    ['I feel like the fans are our friends.', 'https://en.yna.co.kr/view/AEN20200810006300315'],
-    ['Being happy with everyone.', 'https://yg-life.com/archives/158431?lang=en'],
-    ['We are happy every day after making debut.', 'https://yg-life.com/archives/158431?lang=en'],
+    ['Find your TREASURE!', 'https://kprofiles.com/treasure-members-profile/', 'Sapaan grup'],
+    [
+      'I feel like the fans are our friends.',
+      'https://en.yna.co.kr/view/AEN20200810006300315',
+      'Sumber kutipan',
+    ],
+    ['REBOOT', 'https://www.ygfamily.com/en/news/report/6023', 'Nama tur atau acara'],
   ],
   TWS: [
-    [
-      'I think teamwork comes from trial and error.',
-      'https://www.koreajoongangdaily.com/entertainment/who-is-tws-the-group-answers-in-heartfelt-letters-sent-to-fans-and-to-us/12946582',
-    ],
+    ['Twenty four! Seven with us!', 'https://kprofiles.com/tws-members-profile/', 'Sapaan grup'],
+    ['With TWS 24/7.', 'https://kprofiles.com/tws-members-profile/', 'Makna nama'],
     [
       'Moving toward that same dream.',
       'https://www.koreajoongangdaily.com/entertainment/who-is-tws-the-group-answers-in-heartfelt-letters-sent-to-fans-and-to-us/12946582',
+      'Sumber kutipan',
     ],
-    ['I purely love this job.', 'https://www.starnewskorea.com/en/music/2026/11/02/2026103015145159892'],
   ],
   'Xdinary Heroes': [
-    ['I love you so much.', 'https://kpopconcerts.com/?p=72172'],
-    ['Thank you for pushing me forward and cheering me on.', 'https://kpopconcerts.com/?p=72172'],
-    ['Let’s do this!', 'https://kpopconcerts.com/?p=72172'],
+    ['We are all heroes!', 'https://kprofiles.com/xdinary-heroes-members-profile/', 'Sapaan grup'],
+    ['Extraordinary heroes.', 'https://kprofiles.com/xdinary-heroes-members-profile/', 'Makna nama'],
+    [
+      'Thank you for pushing me forward and cheering me on.',
+      'https://kpopconcerts.com/?p=72172',
+      'Sumber kutipan',
+    ],
   ],
   ZEROBASEONE: [
-    ['D-1, be the one!', 'https://www.reddit.com/r/kpopthoughts/comments/1mhk2vp/'],
+    ['D-1, be the one!', 'https://www.reddit.com/r/kpopthoughts/comments/1mhk2vp/', 'Sapaan grup'],
+    ['You had me at HELLO.', 'https://wake-one.com/en/artists/zerobaseone/', 'Judul rilisan'],
     [
       'We will climb to the top as ZEROBASEONE.',
       'https://www.soompi.com/article/1588168wpp/zerobaseone-shares-their-resolves-and-goals-ahead-of-debut-in-1st-ever-group-pictorial',
-    ],
-    [
-      'We will become the greatest K-pop artist.',
-      'https://www.soompi.com/article/1588168wpp/zerobaseone-shares-their-resolves-and-goals-ahead-of-debut-in-1st-ever-group-pictorial',
+      'Sumber kutipan',
     ],
   ],
   'i-dle': [
     [
+      'I am FREE-TY!',
+      'https://www.soompi.com/article/1583040wpp/gi-dle-announces-dates-and-locations-for-upcoming-2023-world-tour-i-am-free-ty',
+      'Nama tur atau acara',
+    ],
+    ['Hi guys! We are i-dle!', 'https://kprofiles.com/idle-members-profile/', 'Sapaan grup'],
+    [
       'We’ll always be cheering you on.',
       'https://www.seventeen.com/celebrity/a74160493/2026-idle-interview/',
-    ],
-    [
-      'I’m really proud of where we are.',
-      'https://www.seventeen.com/celebrity/a74160493/2026-idle-interview/',
-    ],
-    [
-      'We talk about everything together.',
-      'https://www.seventeen.com/celebrity/a74160493/2026-idle-interview/',
+      'Sumber kutipan',
     ],
   ],
   izna: [
-    ['We’ve really become like a family.', 'https://www.hanteonews.com/en/article/77828'],
-    ['I will definitely achieve it.', 'https://www.hanteonews.com/en/article/77828'],
-    ['I want to meet fans from all over the world.', 'https://www.hanteonews.com/en/article/77828'],
+    ['Anytime, anywhere, anything.', 'https://kprofiles.com/izna-members-profile/', 'Makna nama'],
+    ['Handle with care.', 'https://kprofiles.com/izna-members-profile/', 'Judul rilisan'],
+    [
+      'I want to meet fans from all over the world.',
+      'https://www.hanteonews.com/en/article/77828',
+      'Sumber kutipan',
+    ],
   ],
   oftheblue: [
-    ['Please show us lots of love!', 'https://transcript-yt.com/watch?v=H8rsfLJMcDk'],
-    ['Hold on tight!', 'https://transcript-yt.com/watch?v=H8rsfLJMcDk'],
-    ['I’m not nervous anymore!', 'https://transcript-yt.com/watch?v=H8rsfLJMcDk'],
+    ['Out of the blue.', 'https://www.jype.com/ko/board/ir-data/sgr8cwc8', 'Makna nama'],
+    ['Hold on tight!', 'https://transcript-yt.com/watch?v=H8rsfLJMcDk', 'Sumber kutipan'],
+    ['Please show us lots of love!', 'https://transcript-yt.com/watch?v=H8rsfLJMcDk', 'Sumber kutipan'],
   ],
   xikers: [
+    ['Trick or hike!', 'https://kprofiles.com/xikers-members-profile/', 'Sapaan grup'],
     [
       'My superpower comes from our fans.',
       'https://www.koreatimes.co.kr/amp/entertainment/k-pop/20251031/boy-band-xikers-channels-chaos-confidence-in-superpower-peak',
+      'Sumber kutipan',
     ],
     [
-      'That’s our unique chemistry, our superpower.',
-      'https://www.koreatimes.co.kr/amp/entertainment/k-pop/20251031/boy-band-xikers-channels-chaos-confidence-in-superpower-peak',
-    ],
-    [
-      'We want the audience to feel that rush too.',
-      'https://www.koreatimes.co.kr/amp/entertainment/k-pop/20251031/boy-band-xikers-channels-chaos-confidence-in-superpower-peak',
+      'Tricky House · First Encounter',
+      'https://www.soompi.com/article/1610706wpp/xikers-announces-u-s-dates-and-cities-for-1st-world-to',
+      'Nama tur atau acara',
     ],
   ],
 })

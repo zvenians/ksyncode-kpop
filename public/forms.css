@@ -710,34 +710,23 @@ nav a {
   text-overflow: ellipsis;
   max-width: min(19ch, 40vw);
 }
-#musicPanel .library {
-  margin-top: 14px;
-  padding-top: 14px;
-  border-top: 1px solid var(--hairline);
+#musicPanel {
   overflow-wrap: anywhere;
 }
-#chartTip:has(a[hidden]) {
-  display: none;
+#musicPanel small {
+  display: block;
+  margin-bottom: 10px;
 }
 #popularSong {
+  display: inline-block;
+  margin-bottom: 10px;
   color: var(--ink);
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-underline-offset: 4px;
 }
-#musicPanel p {
-  font-size: 15px;
-  margin-block: 8px;
-}
-#musicPanel .inline {
-  flex-wrap: wrap;
-}
-#connectMusic {
-  font-size: 14px;
-  min-height: 44px;
-}
-#collectionStatus:not(:empty) {
+#forgetMusic {
+  margin-top: 10px;
   display: block;
-  margin-top: 8px;
 }
 .studioWrap #musicPanel {
   margin-left: auto;
@@ -788,6 +777,12 @@ nav a {
 }
 .photoZone {
   position: absolute;
+}
+#faceZone {
+  z-index: 1;
+}
+#faceZone button {
+  border-radius: inherit;
 }
 .photoZone.movable {
   cursor: grab;
@@ -1019,7 +1014,8 @@ dialog.screening {
   gap: 6px;
 }
 .finishes .editions {
-  margin-bottom: 8px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .finishes .editions span:before {
   display: none;
@@ -1027,6 +1023,7 @@ dialog.screening {
 .editions svg {
   width: 32px;
   height: 24px;
+  flex: none;
   stroke-width: 1.3;
 }
 .editions input:checked + span {

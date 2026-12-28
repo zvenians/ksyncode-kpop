@@ -16,8 +16,8 @@ python tests/music.py
 ## Cakupan
 
 - `smoke.py` menjalankan alur ponsel dari pencarian, profil, musik latar dan simpanan hingga pengingat, perencanaan biaya bersama, binder, duplikat, pratinjau forum, jurnal, unduhan dan lima permainan. Tidak menerbitkan tulisan, membeli tiket atau melakukan voting.
-- `music.py` memakai file WAV berisi hening dan metadata ID3 tanpa rekaman. Tes memeriksa urutan peringkat, keutamaan tag artis, penolakan awal, ketukan pertama, pergantian profil, penyimpanan sesudah muat ulang, kontrol volume, penghapusan, dan ketiadaan permintaan media eksternal maupun POST.
-- `studio.py` memeriksa 138 pilihan kutipan, tautan HTTPS dan penanda pilihan. Saat memeriksa seluruh katalog, pengujian memakai pengganti foto lokal. Unduhan dan cetak memakai foto grup yang dimuat dari sumbernya. Pengujian juga mencakup foto rusak, kontrol potong, nama Korea, perubahan bahasa tanpa kehilangan isian, ukuran PNG, halaman PDF dan ukuran cetak CSS. Simulasi revisi jadwal di browser memeriksa tanggal, pemetaan bandara dan retensi isian anggaran.
+- `music.py` menguji kondisi produksi saat indeks rekaman masih kosong. Tes kedua menyajikan berkas WAV hening di browser uji dengan urutan dari skrip build. Tes meliputi putar otomatis setelah pindah profil, interaksi pertama sesudah penolakan browser, berhenti saat pindah halaman, pilihan kedua setelah berkas pertama gagal, dan ketiadaan audio pihak ketiga. Berkas uji tidak diterbitkan.
+- `studio.py` memeriksa 138 pilihan teks, kategori, format tautan sumber dan status terpilih. Pengujian mengunduh PNG serta PDF untuk keempat desain, memeriksa ukuran cetak dan menguji kasus foto rusak, pergantian bahasa, nama Korea, pemetaan bandara dan perubahan jadwal konser.
 - `layout.py` memeriksa 15 tampilan dalam tiga bahasa di 11 lebar dari 320 sampai 1920 piksel. Pemeriksaan meliputi lebar halaman, batas teks yang terlihat, pilihan formulir, tombol, dan kanvas.
 - `scroll.py` mengukur posisi di tengah dan akhir guliran mouse, penghentian momentum saat pindah halaman, gulir dalam dialog, navigasi keyboard dan perubahan preferensi gerak. Emulasi sentuh Chromium dan WebKit mencakup empat halaman di lima ukuran, termasuk lanskap 844 × 390.
 - `gestures.py` mengirim kontak sentuh ke Chromium untuk memilih foto, menggeser, mencubit dan mengatur ulang kedua gambar. Tes ini memeriksa posisi kartu dan kolom aktif di tujuh ukuran, navigasi dengan tombol panah, validasi nama dan empat panel dalam tiga bahasa di Chromium serta WebKit.
@@ -39,7 +39,7 @@ Catatan ini berlaku untuk tampilan dan interaksi yang diuji pada rilis ini. Bata
 - R-03 PASS. `layout.py` lulus 495 kombinasi. `scroll.py` lulus 40 tampilan sentuh. `gestures.py` memeriksa 96 tampilan panel dan 28 kombinasi fokus serta posisi kartu.
 - R-17 PASS. Jumlah pilihan dihitung dari katalog. Angka anggaran bersumber dari isian dan rujukan harga.
 - R-18 PASS. Editor menampilkan teks pilihan bersumber, tanpa testimoni rekaan.
-- R-23 PASS. Bingkai foto instan menampilkan nama yang dimasukkan pengguna. Nama fandom dan tanggal debut diambil dari katalog.
+- R-23 PASS. Keempat desain memakai potret pengunjung dan foto grup. Nama fandom dan tanggal debut diambil dari katalog.
 - R-24 PASS. Tautan navigasi utama memiliki rute yang diperiksa di `layout.py`.
 - R-25 PASS. Rasio kontras warna isian terhadap latar halaman 17,59 banding 1. Label dan fokus merah pada dialog masing-masing 10,69 dan 6,33 banding 1.
 - R-26 PASS. `studio.py` mengaktifkan seluruh pilihan kutipan, kontrol foto, permintaan cetak dan unduhan. `smoke.py` menjalankan penyimpanan formulir.
@@ -51,7 +51,7 @@ Catatan ini berlaku untuk tampilan dan interaksi yang diuji pada rilis ini. Bata
 - R-35 PASS. Keenam skrip Playwright lulus di server lokal. Langkah klik dapat diulang dari folder `tests`.
 - R-36 PASS. Ukuran ekspor dibaca dari berkas aktual. Tidak ada janji kecepatan atau sertifikasi.
 - R-37 PASS. Arah visual mengikuti brief sinematik dan referensi kartu serta formulir di `DESIGN.md`.
-- R-38 PASS. Setiap kutipan memiliki URL sumber di `quotes.js` dan tautan aktif di editor.
+- R-38 PASS. Setiap pilihan teks memiliki kategori dan URL sumber di `quotes.js`. Tautan untuk pilihan aktif tampil di editor.
 - R-39 PASS. Pilihan memakai tombol dengan `aria-pressed`, label bawaan dan fokus terlihat. Efek gerak mengikuti preferensi perangkat.
 - R-40 PASS. Kanvas, foto grup dan sampul memiliki dimensi. Sampul diprioritaskan dan Lenis dimuat lokal dengan `defer`.
 
@@ -60,7 +60,7 @@ Catatan ini berlaku untuk tampilan dan interaksi yang diuji pada rilis ini. Bata
 - R-01 PASS. Gradasi menjaga kontras teks di atas foto. Sisi tiket memakai warna fandom pilihan pengguna.
 - R-04 PASS. Ikon unggah, unduh dan centang menandai tugas atau pilihan. Sketsa di tepi tiket hanya tercetak pada Encore.
 - R-06 PASS. Bebas Neue mengacu pada poster konser. Teks isian memakai huruf biasa untuk nama dan angka.
-- R-07 PASS. Garis perforasi membatasi potongan tiket. Formulir memakai garis fokus tersendiri.
+- R-07 PASS. Garis perforasi pada Encore dan lubang tepi pada 35 mm mengikuti bentuk tiket dan film. Label Vinyl berada di dalam alur piringan.
 - R-08 PASS. Panah hanya menunjukkan arah perpindahan atau pemilih.
 - R-09 PASS. Status pilihan menggunakan tanda centang dan garis.
 - R-10 PASS. Dialog formulir memakai latar solid. Pratinjau imersif mengambil warna dari kanvas.
