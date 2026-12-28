@@ -1,0 +1,10 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ksyncode — K-Pop Fan Zone Indonesia</title><meta name="description" content="Jadwal comeback, konser, ulang tahun idol, kabar dan chart Korea untuk fans K-pop Indonesia."><link rel="stylesheet" href="/style.css"><link rel="preload" href="/BebasNeue_400Regular.ttf" as="font" crossorigin><link rel="icon" href="/star.svg"><script src="/app.js" defer></script></head>
+<body><header><a class="brand" href="#home"><img width="39" src="/star.svg" alt="">ksyncode</a>
+<nav><a href="#home">Beranda</a><a href="#agenda">Jadwal</a><a href="#news">Berita</a><a href="#charts">Chart</a><a href="#artists">Artis</a><a href="#fans">Fan Space</a></nav>
+<button class="icon" aria-label="Cari" onclick="searchAll()"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="M16 16l6 6"/></svg></button>
+<a href="#mine" class="pill"><svg viewBox="0 0 24 24"><path d="M12 21 3 12C-3 4 7-1 12 6 17-1 27 4 21 12Z"/></svg> My Bias</a><button class="menu icon" aria-label="Menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button></header>
+<main></main><footer><a class="brand" href="#home">ksyncode</a><span>Fanbase independen Indonesia · Foto sampul memakai model fiktif.</span><button onclick="help()">Panduan & sumber ↗</button></footer>
+<dialog><button class="close icon" aria-label="Tutup" onclick="this.parentNode.close()">×</button><article></article></dialog><div id="toast" role="status"></div>
+<template id="cover"><section class="hero"><img class="heroimg" src="/cover.webp" fetchpriority="high" alt="Foto editorial grup fiktif dengan latar merah">
+<div class="caption"><div class="kicker">K-POP FANBASE INDONESIA</div><h1>FAN ZONE</h1><a class="pill" href="#artists">Pilih bias kamu <span>↗</span></a></div>
+<div class="control"><strong>01</strong><div class="meter"><div></div></div>03</div><div class="arrows"><button aria-label="Sebelumnya" onclick="slide(-1)">←</button><button aria-label="Selanjutnya" onclick="slide(1)">→</button></div></section><div class="strip"></div></template></body></html>
