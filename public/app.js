@@ -12,7 +12,7 @@ const groups=[
 ['ITZY','MIDZY','2019-02-12','Yeji:0526 Lia:0721 Ryujin:0417 Chaeryeong:0605 Yuna:1209','ITZY'],
 ['NMIXX','NSWER','2022-02-22','Lily:1017 Haewon:0225 Sullyoon:0126 Bae:1228 Jiwoo:0413 Kyujin:0526','NMIXXOfficial']]
 const $=s=>document.querySelector(s),main=$('main'),dialog=$('dialog'),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),safe=u=>/^https:\/\//.test(u)?esc(u):'https://www.kpopcal.com/',external=(url,label,cls='under')=>`<a class="${cls}" href="${safe(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`
-const read=(k,d=[])=>JSON.parse(localStorage.getItem(k)||'null')??d,write=(k,v)=>localStorage.setItem(k,JSON.stringify(v))
+const read=(k,d=[])=>JSON.parse(localStorage.getItem(k)||'null')??d,persistChoice=(k,v)=>localStorage.setItem(k,JSON.stringify(v))
 let zone=read('zone','WITA'),likes=read('likes'),saved=read('saved'),page='',index=0,items=[],data={},pending={},timer
 const zones={WIB:7,WITA:8,WIT:9,KST:9},now=()=>new Date(Date.now()+zones[zone]*36e5).toISOString().slice(0,10)
 function toast(t){$('#toast').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',2400)}
@@ -32,7 +32,7 @@ async function load(k){
  try{const r=await fetch('/api/feed?kind='+k,{signal:AbortSignal.timeout(15500)})
  if(!r.ok)throw Error()
  data[k]=await r.json()
- if(k!=='fans')try{write('cache'+k,data[k])}catch{}
+ if(k!=='fans')try{persistChoice('cache'+k,data[k])}catch{}
  }catch{data[k]={...read('cache'+k,{data:[]}),failed:true}}
  delete pending[k]
  })()
@@ -62,16 +62,26 @@ function events(){
 }
 const upcoming=e=>(e.end_date||e.date)>=now()&&(!e.utc||Date.parse(e.utc)>Date.now()||e.end_date>=now()),key=x=>x.url||x.title+(x.utc||x.date)
 function saveBtn(x){let id=items.push(x)-1,yes=saved.some(v=>key(v)===key(x));return `<button class="icon save ${yes?'on':''}" aria-label="${yes?'Hapus dari simpanan':'Simpan'}" onclick="saveItem(${id},this)">${yes?'♥':'♡'}</button>`}
-function saveItem(i,b){let x=items[i],yes=saved.some(v=>key(v)===key(x));saved=yes?saved.filter(v=>key(v)!==key(x)):[x,...saved];write('saved',saved);b.outerHTML=saveBtn(x);if(page==='mine')route(false);toast(yes?'Dihapus dari koleksi':'Tersimpan di My Bias')}
+function saveItem(i,b){let x=items[i],yes=saved.some(v=>key(v)===key(x));saved=yes?saved.filter(v=>key(v)!==key(x)):[x,...saved];persistChoice('saved',saved);b.outerHTML=saveBtn(x);if(page==='mine')route(false);toast(yes?'Dihapus dari koleksi':'Tersimpan di My Bias')}
 function calendar(e){
  const format=d=>d.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z'
  let range=e.utc?format(new Date(e.utc))+'/'+format(new Date(Date.parse(e.utc)+36e5)):e.date.replaceAll('-','')+'/'+new Date(Date.parse(e.end_date||e.date)+86400000).toISOString().slice(0,10).replaceAll('-','')
  return 'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',dates:range,text:e.title,details:e.source||'ksyncode',location:e.location||''})
 }
 const types={tour:'Konser',ticketing:'Tiket',musicshow:'Music show',birthday:'Hari spesial',awards:'Penghargaan',release:'Rilis',comeback:'Comeback',festival:'Festival',other:'Lainnya',premiere:'Premiere'}
+function countdown(utc){
+ const minutes=Math.ceil((Date.parse(utc)-Date.now())/60000)
+ if(!(minutes>0&&minutes<43200))return ''
+ return ' · '+(minutes>=1440?Math.floor(minutes/1440)+' hari ': '')+(minutes>=60?Math.floor(minutes%1440/60)+' jam ':'')+(minutes%60)+' menit lagi'
+}
+setInterval(()=>document.querySelectorAll('time[datetime]').forEach(el=>el.textContent=countdown(el.dateTime)),30000)
 function eventRow(e){
+ if(e.utc){
+ const iso=new Date(Date.parse(e.utc)+zones[zone]*3600000).toISOString()
+ e={...e,date:iso.slice(0,10),clock:iso.slice(11,16)+' '+zone}
+ }
  let d=new Date(e.date+'T12:00')
- return `<div class="row"><div class="date">${d.getDate()}<span>${d.toLocaleString('id-ID',{month:'short'})}</span></div><div class="grow"><small>${esc(types[e.type]||e.type)} · ${d.getFullYear()} ${e.confirmed===false?'· TENTATIF':''} ${esc(e.clock||(!e.local?'· Jam belum tersedia':''))}</small><b>${esc(e.title)}</b><small>${esc(e.location)} ${e.end_date?'s.d. '+esc(e.end_date):''}</small><div class="tools small">${external(calendar(e),'+ Kalender')}${e.local?'':external(e.source||'https://www.kpopcal.com/','Sumber')}</div></div>${saveBtn(e)}</div>`
+ return `<div class="row"><div class="date">${d.getDate()}<span>${d.toLocaleString('id-ID',{month:'short'})}</span></div><div class="grow"><small>${esc(types[e.type]||e.type)} · ${d.getFullYear()} ${e.confirmed===false?'· TENTATIF':''} ${esc(e.clock||(!e.local?'· Jam belum tersedia':''))}<time datetime="${esc(e.utc)}">${countdown(e.utc)}</time></small><b>${esc(e.title)}</b><small>${esc(e.location)} ${e.end_date?'s.d. '+esc(e.end_date):''}</small><div class="tools small">${external(calendar(e),'+ Kalender')}${e.local?'':external(e.source||'https://www.kpopcal.com/','Sumber')}</div></div>${saveBtn(e)}</div>`
 }
 function story(x){return `<div class="row"><div class="grow"><small>${esc(x.user?x.user+' · '+x.comments+' balasan · ':'')}${new Date(x.date).toLocaleDateString('id-ID',{dateStyle:'medium'})}</small>${external(x.url,x.title,'headline')}</div>${saveBtn(x)}</div>`}
 function song(x,i){return `<div class="row">${i==null?'':'<h3>'+String(i+1).padStart(2,'0')+'</h3>'}<img loading="lazy" src="${safe(x.artworkUrl100)}" alt=""><div class="grow">${external(x.url,x.name,'headline')}<small>${esc(x.artistName)} ${esc(x.releaseDate?.slice(0,10))}</small></div>${saveBtn(x)}</div>`}
@@ -101,7 +111,7 @@ function artistLine(g){
 }
 function follow(i){
  const n=artists[i][0],yes=likes.includes(n)
- likes=yes?likes.filter(x=>x!==n):[...likes,n];write('likes',likes);write('following',artists.filter(a=>likes.includes(a[0])));draw();toast(yes?'Dilepas dari My Bias':'Masuk My Bias')
+ likes=yes?likes.filter(x=>x!==n):[...likes,n];persistChoice('likes',likes);persistChoice('following',artists.filter(a=>likes.includes(a[0])));draw();toast(yes?'Dilepas dari My Bias':'Masuk My Bias')
 }
 function belong(x,n){return x.artist_slug?.name===n||match(x.title,n)}
 function profile(g){
@@ -112,18 +122,18 @@ function profile(g){
  (m?'<h3>Bias kamu</h3><div class="tools">'+members(g).map(([name,md],i)=>`<button class="${read('bias'+n,'')===name?'chosen':''}" onclick="pick(${i})">${name} · ${md.slice(2)}/${md.slice(0,2)}</button>`).join('')+'</div>':'')+
  '<div class="columns"><section><h3>Jadwal '+esc(n)+'</h3>'+(list.slice(0,12).map(eventRow).join('')||empty('Belum ada agenda mendatang.'))+feedStatus('agenda')+'<br><h3>Kabar</h3>'+(stories.map(story).join('')||empty('Belum ada kabar di feed terbaru.'))+'</section><section><h3>Album & single</h3>'+(albums.slice(0,15).map(x=>song(x)).join('')||(data[k]?empty('Cek katalog lengkap di Apple Music.'):''))+feedStatus(k)+'</section></div>'
 }
-function pick(i){let g=artists[artistId],n=g[0];write('bias'+n,members(g)[i][0]);if(!likes.includes(n))follow(artistId);else draw()}
+function pick(i){let g=artists[artistId],n=g[0];persistChoice('bias'+n,members(g)[i][0]);if(!likes.includes(n))follow(artistId);else draw()}
 function mine(){
  return '<p>Pilihanmu tersimpan di browser ini.</p>'+(artists.filter(g=>likes.includes(g[0])).map(g=>artistLine(g)+(read('bias'+g[0],'')?'<p>Bias · '+esc(read('bias'+g[0]))+'</p>':'')).join('')||'<a href="#artists" class="pill">Pilih grup favorit ↗</a>')+'<br><div class="columns"><section><h3>Agenda favorit</h3>'+(events().filter(e=>upcoming(e)&&likes.some(n=>belong(e,n))).slice(0,12).map(eventRow).join('')||empty('Jadwal grup yang kamu ikuti akan muncul di sini.'))+'<h3>Kabar favorit</h3>'+news().filter(e=>likes.some(n=>belong(e,n))).map(story).join('')+'</section><section><h3>Koleksi</h3>'+(saved.map(e=>e.name?song(e):e.url?story(e):eventRow(events().find(x=>key(x)===key(e))||e)).join('')||empty('Tekan ikon hati pada berita, lagu, atau agenda untuk menyimpannya.'))+'</section></div>'
 }
 function fans(){
- return '<div class="columns"><section><h3>Obrolan fans</h3><p>Cari teman nonton konser atau bagikan fan project. Diskusi terbuka di GitHub. Gunakan awalan [Fan] dan hindari membagikan data pribadi.</p>'+external('https://github.com/zvenians/ksyncode-kpop/issues/new?title=%5BFan%5D%20','Tulis topik di GitHub','pill')+'<br>'+((data.fans?.data||[]).map(story).join('')||empty('Belum ada topik yang tampil.'))+feedStatus('fans')+'</section><section><h3>Voting & fan project</h3><p>Cek periode voting di aplikasi penyelenggara. Gunakan pengingat pribadi untuk mencatat dukungan hari ini.</p><div class="tools">'+external('https://www.mnetplus.world/','Mnet Plus')+external('https://www.mubeat.tv/','Mubeat')+external('https://weverse.io/','Weverse')+'</div>'+['Cek pengumuman resmi','Cek voting yang dibuka','Bagikan fan project'].map((n,i)=>'<p><label><input type="checkbox" onchange="write(\'daily\'+this.value,this.checked?now():null)" value="'+i+'" '+(read('daily'+i,'')===now()?'checked':'')+'> '+n+'</label></p>').join('')+'<small>Daftar pribadi direset setiap hari. Centang di sini tidak mengirim suara.</small><br><h3>Kamus fandom</h3>'+[['Bias','Member favoritmu dalam satu grup.'],['Comeback','Saat artis kembali dengan rilisan dan masa promosi baru.'],['Fanchant','Seruan yang disepakati fans untuk bagian tertentu saat tampil.'],['Cupsleeve','Acara fans di kafe, biasanya untuk merayakan ulang tahun atau debut.']].map(([n,t])=>'<details><summary>'+n+'</summary><p>'+t+'</p></details>').join('')+'</section></div>'
+ return '<div class="columns"><section><h3>Obrolan fans</h3><p>Cari teman nonton konser atau bagikan fan project. Diskusi terbuka di GitHub. Gunakan awalan [Fan] dan hindari membagikan data pribadi.</p>'+external('https://github.com/zvenians/ksyncode-kpop/issues/new?title=%5BFan%5D%20','Tulis topik di GitHub','pill')+'<br>'+((data.fans?.data||[]).map(story).join('')||empty('Belum ada topik yang tampil.'))+feedStatus('fans')+'</section><section><h3>Voting & fan project</h3><p>Cek periode voting di aplikasi penyelenggara. Gunakan pengingat pribadi untuk mencatat dukungan hari ini.</p><div class="tools">'+external('https://www.mnetplus.world/','Mnet Plus')+external('https://www.mubeat.tv/','Mubeat')+external('https://weverse.io/','Weverse')+'</div>'+['Cek pengumuman resmi','Cek voting yang dibuka','Bagikan fan project'].map((n,i)=>'<p><label><input type="checkbox" onchange="persistChoice(\'daily\'+this.value,this.checked?now():null)" value="'+i+'" '+(read('daily'+i,'')===now()?'checked':'')+'> '+n+'</label></p>').join('')+'<small>Daftar pribadi direset setiap hari. Centang di sini tidak mengirim suara.</small><br><h3>Kamus fandom</h3>'+[['Bias','Member favoritmu dalam satu grup.'],['Comeback','Saat artis kembali dengan rilisan dan masa promosi baru.'],['Fanchant','Seruan yang disepakati fans untuk bagian tertentu saat tampil.'],['Cupsleeve','Acara fans di kafe, biasanya untuk merayakan ulang tahun atau debut.']].map(([n,t])=>'<details><summary>'+n+'</summary><p>'+t+'</p></details>').join('')+'</section></div>'
 }
 const names={agenda:'Jadwal',news:'Kabar K-pop',charts:'Chart',artists:'Direktori artis',mine:'My Bias',fans:'Fan Space',artist:'Profil artis'}
 function choose(f){filter=f;limit=20;controls();draw()}
 function controls(){
  const opts=page==='agenda'?['Mendatang','Comeback','Konser','Tiket','Indonesia','Music show','Hari spesial','Arsip']:page==='news'?['K-pop','Semua berita']:page==='charts'?['Korea','Indonesia']:[]
- $('#filters').innerHTML=(page==='agenda'?'<select aria-label="Zona waktu" onchange="zone=this.value;write(\'zone\',zone);draw()">'+Object.keys(zones).map(z=>'<option '+(zone===z?'selected':'')+'>'+z+'</option>').join('')+'</select>':'')+opts.map((s,i)=>`<button class="${(filter||opts[0])===s?'chosen':''}" onclick="choose('${s}')">${s}</button>`).join('')
+ $('#filters').innerHTML=(page==='agenda'?'<select aria-label="Zona waktu" onchange="zone=this.value;persistChoice(\'zone\',zone);draw()">'+Object.keys(zones).map(z=>'<option '+(zone===z?'selected':'')+'>'+z+'</option>').join('')+'</select>':'')+opts.map((s,i)=>`<button class="${(filter||opts[0])===s?'chosen':''}" onclick="choose('${s}')">${s}</button>`).join('')
 }
 function draw(){
  extend();if(!dialog.open)items=[]
