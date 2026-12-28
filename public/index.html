@@ -1,10 +1,92 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ksyncode — K-Pop Fan Zone Indonesia</title><meta name="description" content="Jadwal comeback, konser, ulang tahun idol, kabar dan chart Korea untuk fans K-pop Indonesia."><link rel="stylesheet" href="/style.css"><link rel="preload" href="/BebasNeue_400Regular.ttf" as="font" crossorigin><link rel="icon" href="/star.svg"><script src="/app.js" defer></script></head>
-<body><header><a class="brand" href="#home"><img width="39" src="/star.svg" alt="">ksyncode</a>
-<nav><a href="#home">Beranda</a><a href="#agenda">Jadwal</a><a href="#news">Berita</a><a href="#charts">Chart</a><a href="#artists">Artis</a><a href="#fans">Fan Space</a></nav>
-<button class="icon" aria-label="Cari" onclick="searchAll()"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="M16 16l6 6"/></svg></button>
-<a href="#mine" class="pill"><svg viewBox="0 0 24 24"><path d="M12 21 3 12C-3 4 7-1 12 6 17-1 27 4 21 12Z"/></svg> My Bias</a><button class="menu icon" aria-label="Menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button></header>
-<main></main><footer><a class="brand" href="#home">ksyncode</a><span>Fanbase independen Indonesia · Foto sampul memakai model fiktif.</span><button onclick="help()">Panduan & sumber ↗</button></footer>
-<dialog><button class="close icon" aria-label="Tutup" onclick="this.parentNode.close()">×</button><article></article></dialog><div id="toast" role="status"></div>
-<template id="cover"><section class="hero"><img class="heroimg" src="/cover.webp" fetchpriority="high" alt="Foto editorial grup fiktif dengan latar merah">
-<div class="caption"><div class="kicker">K-POP FANBASE INDONESIA</div><h1>FAN ZONE</h1><a class="pill" href="#artists">Pilih bias kamu <span>↗</span></a></div>
-<div class="control"><strong>01</strong><div class="meter"><div></div></div>03</div><div class="arrows"><button aria-label="Sebelumnya" onclick="slide(-1)">←</button><button aria-label="Selanjutnya" onclick="slide(1)">→</button></div></section><div class="strip"></div></template></body></html>
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="form-action 'none'; object-src 'none'; base-uri 'none'; script-src 'self'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f0f11" />
+    <meta
+      name="description"
+      content="Kabar, jadwal, koleksi photocard dan rencana perjalanan konser untuk penggemar K-pop Indonesia."
+    />
+    <title>ksyncode · Fan Zone Indonesia</title>
+    <link rel="icon" href="/star.svg" />
+    <link rel="preload" href="/BebasNeue_400Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/cinema.css" />
+    <script defer src="/locale.js"></script>
+    <script defer src="/app.js"></script>
+    <script defer src="/artists.js"></script>
+    <script defer src="/concert.js"></script>
+    <script defer src="/binder.js"></script>
+    <script defer src="/club.js"></script>
+    <script defer src="/journal.js"></script>
+    <script defer src="/pass.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="#home" class="brand"><img width="38" height="38" alt="" src="/star.svg" />ksyncode</a>
+      <nav id="nav" aria-label="Navigasi utama">
+        <a href="#home">Beranda</a><a href="#artists">Artis</a><a href="#agenda">Jadwal</a
+        ><a href="#concert">Konser</a><a href="#news">Berita</a><a href="#charts">Chart</a
+        ><a href="#binder">Koleksi</a><a href="#fans">Fan Space</a> <a href="#card">Fan Card</a>
+      </nav>
+      <select aria-label="Bahasa" id="language">
+        <option value="id" lang="id">ID</option>
+        <option value="en" lang="en">EN</option>
+        <option value="ko" lang="ko">한국어</option>
+      </select>
+      <button class="icon" aria-label="Cari" data-do="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10" cy="10" r="7.5" />
+          <path d="m16 16 6 6" />
+        </svg>
+      </button>
+      <a class="pill personal" href="#mine"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21 3 12C-3 4 7-1 12 6 17-1 27 4 21 12Z" /></svg
+        >My Bias</a
+      >
+      <button class="icon menu" aria-label="Menu" aria-expanded="false" aria-controls="nav" data-do="menu">
+        <svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20" /></svg>
+      </button>
+    </header>
+    <main>
+      <section class="hero" id="cover">
+        <img
+          src="/cover.webp"
+          width="1983"
+          height="793"
+          alt="Grup fiktif untuk sampul fanbase"
+          fetchpriority="high"
+        />
+        <div class="caption">
+          <b>K-Pop Fanbase Indonesia</b>
+          <h1>Fan Zone</h1>
+          <a class="pill" href="#artists">Pilih bias kamu</a>
+        </div>
+        <div class="count">01 <i></i> 04</div>
+        <div class="arrows">
+          <button aria-label="Sebelumnya" data-do="slide" data-v="-1">←</button
+          ><button aria-label="Selanjutnya" data-do="slide" data-v="1">→</button>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a href="#home" class="brand"><img width="32" height="32" alt="" src="/star.svg" />ksyncode</a>
+      <div>
+        <a href="#card">Fan Card</a><a href="#radar">Radar & voting</a><a href="#journal">Paspor</a
+        ><a href="#play">Permainan</a><button data-do="help">Panduan & sumber</button>
+      </div>
+      <small>Fanbase independen Indonesia. Model pada sampul kampanye bersifat fiktif.</small>
+    </footer>
+    <dialog>
+      <button class="icon close" aria-label="Tutup" data-do="close">×</button>
+      <article></article>
+    </dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

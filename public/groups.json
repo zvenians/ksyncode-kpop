@@ -1,0 +1,1933 @@
+[
+  {
+    "name": "BLACKPINK",
+    "full": "BLACKPINK",
+    "ko": "블랙핑크",
+    "fandom": "BLINK",
+    "debut": "2016-08-08",
+    "agency": "YG Entertainment",
+    "members": [
+      {
+        "name": "Jisoo",
+        "birth": "0103",
+        "url": "https://en.wikipedia.org/wiki/Jisoo"
+      },
+      {
+        "name": "Jennie",
+        "birth": "0116",
+        "url": "https://en.wikipedia.org/wiki/Jennie_(singer)"
+      },
+      {
+        "name": "Rosé",
+        "birth": "0211",
+        "url": "https://en.wikipedia.org/wiki/Rosé_(singer)"
+      },
+      {
+        "name": "Lisa",
+        "birth": "0327",
+        "url": "https://en.wikipedia.org/wiki/Lisa_(rapper)"
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Blackpink",
+    "deezer": 10803980,
+    "img": "https://cdn-images.dzcdn.net/images/artist/89675729453893a91be35bde691050ff/500x500-000000-80-0-0.jpg",
+    "channel": "UCOmHUn--16B90oW2L6FRR3A",
+    "handle": "BLACKPINK",
+    "awards": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Blackpink",
+    "discography": "https://en.wikipedia.org/wiki/Blackpink_discography",
+    "videography": "https://en.wikipedia.org/wiki/Blackpink_videography"
+  },
+  {
+    "name": "BTS",
+    "full": "BTS",
+    "ko": "방탄소년단",
+    "fandom": "ARMY",
+    "debut": "2013-06-13",
+    "agency": "BIGHIT MUSIC (HYBE)",
+    "members": [
+      {
+        "name": "Jin",
+        "birth": "1204",
+        "url": "https://en.wikipedia.org/wiki/Jin_(singer)"
+      },
+      {
+        "name": "SUGA",
+        "birth": "0309",
+        "url": "https://en.wikipedia.org/wiki/Suga"
+      },
+      {
+        "name": "j-hope",
+        "birth": "0218",
+        "url": "https://en.wikipedia.org/wiki/J-Hope"
+      },
+      {
+        "name": "RM",
+        "birth": "0912",
+        "url": "https://en.wikipedia.org/wiki/RM_(musician)"
+      },
+      {
+        "name": "Jimin",
+        "birth": "1013",
+        "url": "https://en.wikipedia.org/wiki/Jimin"
+      },
+      {
+        "name": "V",
+        "birth": "1230",
+        "url": "https://en.wikipedia.org/wiki/V_(singer)"
+      },
+      {
+        "name": "Jungkook",
+        "birth": "0901",
+        "url": "https://en.wikipedia.org/wiki/Jung_Kook"
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/BTS",
+    "deezer": 6982223,
+    "img": "https://cdn-images.dzcdn.net/images/artist/b5c64fa8216ca158e52b4d88bd9388ff/500x500-000000-80-0-0.jpg",
+    "channel": "UCLkAepWjdylmXSltofFvsYQ",
+    "handle": "BANGTANTV",
+    "discography": "https://en.wikipedia.org/wiki/BTS_singles_discography",
+    "videography": "https://en.wikipedia.org/wiki/BTS_videography",
+    "awards": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_BTS"
+  },
+  {
+    "name": "aespa",
+    "full": "aespa",
+    "ko": "에스파",
+    "fandom": "MY",
+    "debut": "2020-11-17",
+    "agency": "SM Entertainment",
+    "members": [
+      {
+        "name": "Karina",
+        "birth": "0411",
+        "url": "https://en.wikipedia.org/wiki/Karina_(South_Korean_singer)"
+      },
+      {
+        "name": "Giselle",
+        "birth": "1030",
+        "url": "https://en.wikipedia.org/wiki/Giselle_(singer)"
+      },
+      {
+        "name": "Winter",
+        "birth": "0101",
+        "url": "https://en.wikipedia.org/wiki/Winter_(singer)"
+      },
+      {
+        "name": "Ningning",
+        "birth": "1023",
+        "url": "https://en.wikipedia.org/wiki/Ningning"
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Aespa",
+    "deezer": 113547672,
+    "img": "https://cdn-images.dzcdn.net/images/artist/c963d7469a999feb764ad6f16c31dd74/500x500-000000-80-0-0.jpg",
+    "channel": "UC9GtSLeksfK4yuJ_g1lgQbg",
+    "handle": "aespa",
+    "discography": "https://en.wikipedia.org/wiki/Aespa_discography",
+    "videography": "https://en.wikipedia.org/wiki/Aespa_videography",
+    "awards": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Aespa"
+  },
+  {
+    "name": "Stray Kids",
+    "full": "Stray Kids",
+    "ko": "스트레이 키즈",
+    "fandom": "STAY",
+    "debut": "2018-03-25",
+    "agency": "JYP Entertainment",
+    "members": [
+      {
+        "name": "Bang Chan",
+        "birth": "1003",
+        "url": "https://en.wikipedia.org/wiki/Bang_Chan"
+      },
+      {
+        "name": "Lee Know",
+        "birth": "1025",
+        "url": "https://en.wikipedia.org/wiki/Lee_Know"
+      },
+      {
+        "name": "Changbin",
+        "birth": "0811",
+        "url": "https://en.wikipedia.org/wiki/Changbin"
+      },
+      {
+        "name": "Hyunjin",
+        "birth": "0320",
+        "url": "https://en.wikipedia.org/wiki/Hyunjin_(Stray_Kids_singer)"
+      },
+      {
+        "name": "Han",
+        "birth": "0914",
+        "url": "https://en.wikipedia.org/wiki/Han_(musician)"
+      },
+      {
+        "name": "Felix",
+        "birth": "0915",
+        "url": "https://en.wikipedia.org/wiki/Felix_(rapper)"
+      },
+      {
+        "name": "Seungmin",
+        "birth": "0922",
+        "url": "https://en.wikipedia.org/wiki/Seungmin"
+      },
+      {
+        "name": "I.N",
+        "birth": "0208",
+        "url": "https://en.wikipedia.org/wiki/I.N"
+      },
+      {
+        "name": "Woojin",
+        "url": "https://en.wikipedia.org/wiki/Kim_Woojin",
+        "past": true
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Stray_Kids",
+    "deezer": 13923487,
+    "img": "https://cdn-images.dzcdn.net/images/artist/5cba9e96cd7a44955d47ff3d7eb16ef3/500x500-000000-80-0-0.jpg",
+    "channel": "UC9rMiEjNaCSsebs31MRDCRA",
+    "handle": "StrayKids",
+    "awards": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Stray_Kids",
+    "discography": "https://en.wikipedia.org/wiki/Stray_Kids_discography"
+  },
+  {
+    "name": "IVE",
+    "full": "IVE",
+    "ko": "아이브",
+    "fandom": "DIVE",
+    "debut": "2021-12-01",
+    "agency": "Starship Entertainment",
+    "members": [
+      {
+        "name": "Gaeul",
+        "birth": "0924",
+        "url": "https://en.wikipedia.org/wiki/Gaeul_(singer)"
+      },
+      {
+        "name": "Yujin",
+        "birth": "0901",
+        "url": "https://en.wikipedia.org/wiki/An_Yu-jin"
+      },
+      {
+        "name": "Rei",
+        "birth": "0203",
+        "url": "https://en.wikipedia.org/wiki/Rei_(singer)"
+      },
+      {
+        "name": "Wonyoung",
+        "birth": "0831",
+        "url": "https://en.wikipedia.org/wiki/Jang_Won-young"
+      },
+      {
+        "name": "Liz",
+        "birth": "1121",
+        "url": "https://en.wikipedia.org/wiki/Liz_(South_Korean_singer)"
+      },
+      {
+        "name": "Leeseo",
+        "birth": "0221",
+        "url": "https://en.wikipedia.org/wiki/Leeseo"
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Ive_(group)",
+    "deezer": 153042292,
+    "img": "https://cdn-images.dzcdn.net/images/artist/1e46675028d7117252dcd21ad78e3800/500x500-000000-80-0-0.jpg",
+    "channel": "UC-Fnix71vRP64WXeo0ikd0Q",
+    "handle": "IVEstarship",
+    "awards": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Ive",
+    "discography": "https://en.wikipedia.org/wiki/Ive_discography"
+  },
+  {
+    "name": "SEVENTEEN",
+    "full": "SEVENTEEN",
+    "ko": "세븐틴",
+    "fandom": "CARAT",
+    "debut": "2015-05-26",
+    "agency": "PLEDIS Entertainment (HYBE)",
+    "members": [
+      {
+        "name": "S.Coups",
+        "birth": "0808",
+        "url": "https://en.wikipedia.org/wiki/S.Coups"
+      },
+      {
+        "name": "Jeonghan",
+        "birth": "1004",
+        "url": "https://en.wikipedia.org/wiki/Jeonghan"
+      },
+      {
+        "name": "Joshua",
+        "birth": "1230",
+        "url": "https://en.wikipedia.org/wiki/Joshua_(American_singer)"
+      },
+      {
+        "name": "Jun",
+        "birth": "0610",
+        "url": "https://en.wikipedia.org/wiki/Jun_(Chinese_entertainer)"
+      },
+      {
+        "name": "Hoshi",
+        "birth": "0615",
+        "url": "https://en.wikipedia.org/wiki/Hoshi_(South_Korean_singer)"
+      },
+      {
+        "name": "Wonwoo",
+        "birth": "0717",
+        "url": "https://en.wikipedia.org/wiki/Wonwoo"
+      },
+      {
+        "name": "Woozi",
+        "birth": "1122",
+        "url": "https://en.wikipedia.org/wiki/Woozi"
+      },
+      {
+        "name": "DK",
+        "birth": "0218",
+        "url": "https://en.wikipedia.org/wiki/DK_(singer)"
+      },
+      {
+        "name": "Mingyu",
+        "birth": "0406",
+        "url": "https://en.wikipedia.org/wiki/Mingyu"
+      },
+      {
+        "name": "The8",
+        "birth": "1107",
+        "url": "https://en.wikipedia.org/wiki/The8"
+      },
+      {
+        "name": "Seungkwan",
+        "birth": "0116",
+        "url": "https://en.wikipedia.org/wiki/Seungkwan"
+      },
+      {
+        "name": "Vernon",
+        "birth": "0218",
+        "url": "https://en.wikipedia.org/wiki/Vernon_(rapper)"
+      },
+      {
+        "name": "Dino",
+        "birth": "0211",
+        "url": "https://en.wikipedia.org/wiki/Dino_(South_Korean_singer)"
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Seventeen_(South_Korean_band)",
+    "deezer": 240582,
+    "img": "https://cdn-images.dzcdn.net/images/artist/f24702900c1454ea23c573a3eed5b149/500x500-000000-80-0-0.jpg",
+    "channel": "UCfkXDY7vwkcJ8ddFGz8KusA",
+    "handle": "pledis17",
+    "videography": "https://en.wikipedia.org/wiki/Seventeen_videography",
+    "awards": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Seventeen",
+    "discography": "https://en.wikipedia.org/wiki/Seventeen_discography"
+  },
+  {
+    "name": "TWICE",
+    "full": "TWICE",
+    "ko": "트와이스",
+    "fandom": "ONCE",
+    "debut": "2015-10-20",
+    "agency": "JYP Entertainment",
+    "members": [
+      {
+        "name": "Nayeon",
+        "birth": "0922",
+        "url": "https://en.wikipedia.org/wiki/Nayeon"
+      },
+      {
+        "name": "Jeongyeon",
+        "birth": "1101",
+        "url": "https://en.wikipedia.org/wiki/Jeongyeon"
+      },
+      {
+        "name": "Momo",
+        "birth": "1109",
+        "url": "https://en.wikipedia.org/wiki/Momo_(singer)"
+      },
+      {
+        "name": "Sana",
+        "birth": "1229",
+        "url": "https://en.wikipedia.org/wiki/Sana_(singer)"
+      },
+      {
+        "name": "Jihyo",
+        "birth": "0201",
+        "url": "https://en.wikipedia.org/wiki/Jihyo"
+      },
+      {
+        "name": "Mina",
+        "birth": "0324",
+        "url": "https://en.wikipedia.org/wiki/Mina_(Japanese_singer)"
+      },
+      {
+        "name": "Dahyun",
+        "birth": "0528",
+        "url": "https://en.wikipedia.org/wiki/Dahyun"
+      },
+      {
+        "name": "Chaeyoung",
+        "birth": "0423",
+        "url": "https://en.wikipedia.org/wiki/Chaeyoung"
+      },
+      {
+        "name": "Tzuyu",
+        "birth": "0614",
+        "url": "https://en.wikipedia.org/wiki/Tzuyu"
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Twice",
+    "deezer": 161553,
+    "img": "https://cdn-images.dzcdn.net/images/artist/1f4acadade675899b7f775ae4ac67faa/500x500-000000-80-0-0.jpg",
+    "channel": "UCzgxx_DM2Dcb9Y1spb9mUJA",
+    "handle": "TWICE",
+    "discography": "https://en.wikipedia.org/wiki/Twice_singles_discography",
+    "awards": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Twice",
+    "videography": "https://en.wikipedia.org/wiki/Twice_videography"
+  },
+  {
+    "name": "LE SSERAFIM",
+    "full": "LE SSERAFIM",
+    "ko": "르세라핌",
+    "fandom": "FEARNOT",
+    "debut": "2022-05-02",
+    "agency": "Source Music (HYBE)",
+    "members": [
+      {
+        "name": "Sakura",
+        "birth": "0319",
+        "url": "https://en.wikipedia.org/wiki/Sakura_Miyawaki"
+      },
+      {
+        "name": "Chaewon",
+        "birth": "0801",
+        "url": "https://en.wikipedia.org/wiki/Kim_Chaewon"
+      },
+      {
+        "name": "Yunjin",
+        "birth": "1008",
+        "url": "https://en.wikipedia.org/wiki/Huh_Yunjin"
+      },
+      {
+        "name": "Kazuha",
+        "birth": "0809",
+        "url": "https://en.wikipedia.org/wiki/Kazuha_(singer)"
+      },
+      {
+        "name": "Eunchae",
+        "birth": "1110",
+        "url": "https://en.wikipedia.org/wiki/Hong_Eunchae"
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Le_Sserafim",
+    "deezer": 168158797,
+    "img": "https://cdn-images.dzcdn.net/images/artist/e789ab2d16cad9a738cd83722940512b/500x500-000000-80-0-0.jpg",
+    "channel": "UCs-QBT4qkj_YiQw1ZntDO3g",
+    "handle": "LESSERAFIM_official",
+    "discography": "https://en.wikipedia.org/wiki/Le_Sserafim_discography",
+    "awards": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Le_Sserafim"
+  },
+  {
+    "name": "TXT",
+    "full": "TOMORROW X TOGETHER",
+    "ko": "투모로우바이투게더",
+    "fandom": "MOA",
+    "debut": "2019-03-04",
+    "agency": "BIGHIT MUSIC (HYBE)",
+    "members": [
+      {
+        "name": "Yeonjun",
+        "birth": "0913",
+        "url": "https://en.wikipedia.org/wiki/Yeonjun"
+      },
+      {
+        "name": "Soobin",
+        "birth": "1205",
+        "url": "https://en.wikipedia.org/wiki/Soobin_(singer)"
+      },
+      {
+        "name": "Beomgyu",
+        "birth": "0313",
+        "url": "https://en.wikipedia.org/wiki/Beomgyu"
+      },
+      {
+        "name": "Taehyun",
+        "birth": "0205",
+        "url": "https://en.wikipedia.org/wiki/Taehyun_(singer)"
+      },
+      {
+        "name": "Huening Kai",
+        "birth": "0814",
+        "url": "https://en.wikipedia.org/wiki/HueningKai"
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Tomorrow_X_Together",
+    "deezer": 60552072,
+    "img": "https://cdn-images.dzcdn.net/images/artist/4b04ae513b382d40803a8b3addbb0c49/500x500-000000-80-0-0.jpg",
+    "channel": "UCtiObj3CsEAdNU6ZPWDsddQ",
+    "handle": "TXT_bighit",
+    "discography": "https://en.wikipedia.org/wiki/Tomorrow_X_Together_discography",
+    "awards": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Tomorrow_X_Together"
+  },
+  {
+    "name": "ATEEZ",
+    "full": "ATEEZ",
+    "ko": "에이티즈",
+    "fandom": "ATINY",
+    "debut": "2018-10-24",
+    "agency": "KQ Entertainment",
+    "members": [
+      {
+        "name": "Hongjoong",
+        "birth": "1107",
+        "url": "https://en.wikipedia.org/wiki/Hongjoong"
+      },
+      {
+        "name": "Seonghwa",
+        "birth": "0403",
+        "url": "https://en.wikipedia.org/wiki/Seonghwa"
+      },
+      {
+        "name": "Yunho",
+        "birth": "0323",
+        "url": "https://en.wikipedia.org/wiki/Jeong_Yun-ho"
+      },
+      {
+        "name": "Yeosang",
+        "birth": "0615",
+        "url": "https://en.wikipedia.org/wiki/Yeosang"
+      },
+      {
+        "name": "San",
+        "birth": "0710",
+        "url": "https://en.wikipedia.org/wiki/San_(singer)"
+      },
+      {
+        "name": "Mingi",
+        "birth": "0809",
+        "url": "https://en.wikipedia.org/wiki/Mingi_(rapper)"
+      },
+      {
+        "name": "Wooyoung",
+        "birth": "1126",
+        "url": "https://en.wikipedia.org/wiki/Jung_Wooyoung"
+      },
+      {
+        "name": "Jongho",
+        "birth": "1012",
+        "url": "https://en.wikipedia.org/wiki/Jongho"
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Ateez",
+    "deezer": 49280302,
+    "img": "https://cdn-images.dzcdn.net/images/artist/d4913ba4418a279d6eda53c5e8c59b4b/500x500-000000-80-0-0.jpg",
+    "channel": "UC2e4Ukj5Pfr7cb3KpJAFBdQ",
+    "handle": "ATEEZofficial",
+    "discography": "https://en.wikipedia.org/wiki/Ateez_discography",
+    "awards": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Ateez"
+  },
+  {
+    "name": "ITZY",
+    "full": "ITZY",
+    "ko": "있지",
+    "fandom": "MIDZY",
+    "debut": "2019-02-12",
+    "agency": "JYP Entertainment",
+    "members": [
+      {
+        "name": "Yeji",
+        "birth": "0526",
+        "url": "https://en.wikipedia.org/wiki/Yeji_(singer)"
+      },
+      {
+        "name": "Lia",
+        "birth": "0721",
+        "url": "https://en.wikipedia.org/wiki/Lia_(South_Korean_singer)"
+      },
+      {
+        "name": "Ryujin",
+        "birth": "0417",
+        "url": "https://en.wikipedia.org/wiki/Ryujin_(rapper)"
+      },
+      {
+        "name": "Chaeryeong",
+        "birth": "0605",
+        "url": "https://en.wikipedia.org/wiki/Chaeryeong"
+      },
+      {
+        "name": "Yuna",
+        "birth": "1209",
+        "url": "https://en.wikipedia.org/wiki/Yuna_(singer,_born_2003)"
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Itzy",
+    "deezer": 3649631,
+    "img": "https://cdn-images.dzcdn.net/images/artist/38460f309900778cc9972a997b8c4b00/500x500-000000-80-0-0.jpg",
+    "channel": "UCDhM2k2Cua-JdobAh5moMFg",
+    "handle": "ITZY",
+    "discography": "https://en.wikipedia.org/wiki/Itzy_discography",
+    "awards": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Itzy"
+  },
+  {
+    "name": "NMIXX",
+    "full": "NMIXX",
+    "ko": "엔믹스",
+    "fandom": "NSWER",
+    "debut": "2022-02-22",
+    "agency": "JYP Entertainment",
+    "members": [
+      {
+        "name": "Lily",
+        "birth": "1017",
+        "url": "https://en.wikipedia.org/wiki/Lily_(singer,_born_2002)"
+      },
+      {
+        "name": "Haewon",
+        "birth": "0225",
+        "url": "https://en.wikipedia.org/wiki/Haewon_(singer)"
+      },
+      {
+        "name": "Sullyoon",
+        "birth": "0126",
+        "url": "https://en.wikipedia.org/wiki/Sullyoon"
+      },
+      {
+        "name": "Bae",
+        "birth": "1228"
+      },
+      {
+        "name": "Jiwoo",
+        "birth": "0413"
+      },
+      {
+        "name": "Kyujin",
+        "birth": "0526"
+      },
+      {
+        "name": "Jinni",
+        "url": "https://en.wikipedia.org/wiki/Jini_(singer)",
+        "past": true
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Nmixx",
+    "deezer": 160138282,
+    "img": "https://cdn-images.dzcdn.net/images/artist/13d4419030704aaf57bcf6438e71f425/500x500-000000-80-0-0.jpg",
+    "channel": "UCnUAyD4t2LkvW68YrDh7fDg",
+    "handle": "NMIXXOfficial",
+    "discography": "https://en.wikipedia.org/wiki/Nmixx_discography",
+    "awards": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Nmixx"
+  },
+  {
+    "name": "&TEAM",
+    "full": "&TEAM",
+    "ko": "앤팀",
+    "fandom": "LUNÉ",
+    "debut": "2022",
+    "agency": "YX LABELS (HYBE Japan)",
+    "members": [
+      {
+        "name": "K",
+        "url": "https://en.wikipedia.org/wiki/K_(Japanese_singer)"
+      },
+      {
+        "name": "Fuma"
+      },
+      {
+        "name": "Nicholas"
+      },
+      {
+        "name": "EJ"
+      },
+      {
+        "name": "Yuma"
+      },
+      {
+        "name": "Jo"
+      },
+      {
+        "name": "Harua"
+      },
+      {
+        "name": "Taki"
+      },
+      {
+        "name": "Maki"
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/&Team",
+    "deezer": 189785997,
+    "img": "https://cdn-images.dzcdn.net/images/artist/e385a5d6ca1e4d6659efc7f17201bdf4/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "name": "ALLDAY PROJECT",
+    "full": "ALLDAY PROJECT",
+    "ko": "올데이 프로젝트",
+    "fandom": "DAY ONE",
+    "debut": "2025",
+    "agency": "THE BLACK LABEL",
+    "members": [
+      {
+        "name": "Annie",
+        "url": "https://en.wikipedia.org/wiki/Annie_Moon"
+      },
+      {
+        "name": "Tarzzan",
+        "url": "https://en.wikipedia.org/wiki/Tarzzan"
+      },
+      {
+        "name": "Bailey",
+        "url": "https://en.wikipedia.org/wiki/Bailey_Sok"
+      },
+      {
+        "name": "Woochan",
+        "url": "https://en.wikipedia.org/wiki/Jo_Woo-chan"
+      },
+      {
+        "name": "Youngseo"
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/AllDay_Project",
+    "deezer": 331321831,
+    "img": "https://cdn-images.dzcdn.net/images/artist/89b7e6e53f5186e9c23489049edd5306/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "name": "BABYMONSTER",
+    "full": "BABYMONSTER",
+    "ko": "베이비몬스터",
+    "fandom": "MONSTIEZ",
+    "debut": "2023",
+    "agency": "YG Entertainment",
+    "members": [
+      {
+        "name": "Ruka"
+      },
+      {
+        "name": "Pharita"
+      },
+      {
+        "name": "Asa"
+      },
+      {
+        "name": "Ahyeon"
+      },
+      {
+        "name": "Rami"
+      },
+      {
+        "name": "Rora"
+      },
+      {
+        "name": "Chiquita"
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Babymonster",
+    "deezer": 244386532,
+    "img": "https://cdn-images.dzcdn.net/images/artist/7548843ba8a0f63792d3ef7bb89da882/500x500-000000-80-0-0.jpg",
+    "discography": "https://en.wikipedia.org/wiki/Babymonster_discography",
+    "awards": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Babymonster"
+  },
+  {
+    "name": "BIGBANG",
+    "full": "BIGBANG",
+    "ko": "빅뱅",
+    "fandom": "VIP",
+    "debut": "2006",
+    "agency": "YG Entertainment",
+    "members": [
+      {
+        "name": "Taeyang",
+        "url": "https://en.wikipedia.org/wiki/Taeyang"
+      },
+      {
+        "name": "G-Dragon",
+        "url": "https://en.wikipedia.org/wiki/G-Dragon"
+      },
+      {
+        "name": "Daesung",
+        "url": "https://en.wikipedia.org/wiki/Daesung"
+      },
+      {
+        "name": "T.O.P",
+        "url": "https://en.wikipedia.org/wiki/T.O.P",
+        "past": true
+      },
+      {
+        "name": "Seungri",
+        "url": "https://en.wikipedia.org/wiki/Seungri",
+        "past": true
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/BigBang_(South_Korean_band)",
+    "deezer": 65209,
+    "img": "https://cdn-images.dzcdn.net/images/artist/1f09fa3c31374febb3e7ddd519b06230/500x500-000000-80-0-0.jpg",
+    "discography": "https://en.wikipedia.org/wiki/BigBang_discography",
+    "videography": "https://en.wikipedia.org/wiki/BigBang_videography",
+    "awards": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_BigBang"
+  },
+  {
+    "name": "BOYNEXTDOOR",
+    "full": "BOYNEXTDOOR",
+    "ko": "보이넥스트도어",
+    "fandom": "ONEDOOR",
+    "debut": "2023",
+    "agency": "KOZ Entertainment (HYBE)",
+    "members": [
+      {
+        "name": "Sungho"
+      },
+      {
+        "name": "Riwoo"
+      },
+      {
+        "name": "Myung Jaehyun"
+      },
+      {
+        "name": "Taesan"
+      },
+      {
+        "name": "Leehan"
+      },
+      {
+        "name": "Woonhak"
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/BoyNextDoor",
+    "deezer": 215753985,
+    "img": "https://cdn-images.dzcdn.net/images/artist/02186b0a90c6ce997e562d2a3e21377e/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "name": "CORTIS",
+    "full": "CORTIS",
+    "ko": "코르티스",
+    "fandom": "COER",
+    "debut": "2025",
+    "agency": "BIGHIT MUSIC (HYBE)",
+    "members": [
+      {
+        "name": "James"
+      },
+      {
+        "name": "Juhoon"
+      },
+      {
+        "name": "Martin"
+      },
+      {
+        "name": "Seonghyeon"
+      },
+      {
+        "name": "Keonho"
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Cortis",
+    "deezer": 345377831,
+    "img": "https://cdn-images.dzcdn.net/images/artist/4b7127ce3172e9618728706721211f90/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "name": "CRAVITY",
+    "full": "CRAVITY",
+    "ko": "크래비티",
+    "fandom": "LUVITY",
+    "debut": "2020",
+    "agency": "Starship Entertainment",
+    "members": [
+      {
+        "name": "Serim"
+      },
+      {
+        "name": "Allen"
+      },
+      {
+        "name": "Jungmo"
+      },
+      {
+        "name": "Woobin"
+      },
+      {
+        "name": "Wonjin"
+      },
+      {
+        "name": "Minhee"
+      },
+      {
+        "name": "Hyeongjun"
+      },
+      {
+        "name": "Taeyoung"
+      },
+      {
+        "name": "Seongmin"
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Cravity",
+    "deezer": 11363266,
+    "img": "https://cdn-images.dzcdn.net/images/artist/6f0ab735e69c1318d978bd1c00840d5a/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "name": "ENHYPEN",
+    "full": "ENHYPEN",
+    "ko": "엔하이픈",
+    "fandom": "ENGENE",
+    "debut": "2020",
+    "agency": "BELIFT LAB (HYBE)",
+    "members": [
+      {
+        "name": "Jay"
+      },
+      {
+        "name": "Jake"
+      },
+      {
+        "name": "Sunghoon",
+        "url": "https://en.wikipedia.org/wiki/Sunghoon_(singer,_born_2002)"
+      },
+      {
+        "name": "Sunoo"
+      },
+      {
+        "name": "Jungwon"
+      },
+      {
+        "name": "Ni-Ki",
+        "url": "https://en.wikipedia.org/wiki/Ni-Ki"
+      },
+      {
+        "name": "Heeseung",
+        "url": "https://en.wikipedia.org/wiki/Heeseung",
+        "past": true
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Enhypen",
+    "deezer": 113915572,
+    "img": "https://cdn-images.dzcdn.net/images/artist/03e5c2e41dc6dd55fcde47bd6b217349/500x500-000000-80-0-0.jpg",
+    "discography": "https://en.wikipedia.org/wiki/Enhypen_discography",
+    "awards": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Enhypen"
+  },
+  {
+    "name": "EXO",
+    "full": "EXO",
+    "ko": "엑소",
+    "fandom": "EXO-L",
+    "debut": "2012",
+    "agency": "SM Entertainment",
+    "members": [
+      {
+        "name": "Xiumin",
+        "url": "https://en.wikipedia.org/wiki/Xiumin"
+      },
+      {
+        "name": "Suho",
+        "url": "https://en.wikipedia.org/wiki/Suho"
+      },
+      {
+        "name": "Lay",
+        "url": "https://en.wikipedia.org/wiki/Lay_Zhang"
+      },
+      {
+        "name": "Baekhyun",
+        "url": "https://en.wikipedia.org/wiki/Baekhyun"
+      },
+      {
+        "name": "Chen",
+        "url": "https://en.wikipedia.org/wiki/Chen_(singer)"
+      },
+      {
+        "name": "Chanyeol",
+        "url": "https://en.wikipedia.org/wiki/Chanyeol"
+      },
+      {
+        "name": "D.O.",
+        "url": "https://en.wikipedia.org/wiki/D.O._(entertainer)"
+      },
+      {
+        "name": "Kai",
+        "url": "https://en.wikipedia.org/wiki/Kai_(entertainer,_born_1994)"
+      },
+      {
+        "name": "Sehun",
+        "url": "https://en.wikipedia.org/wiki/Sehun"
+      },
+      {
+        "name": "Luhan",
+        "url": "https://en.wikipedia.org/wiki/Lu_Han",
+        "past": true
+      },
+      {
+        "name": "Kris",
+        "url": "https://en.wikipedia.org/wiki/Kris_Wu",
+        "past": true
+      },
+      {
+        "name": "Tao",
+        "url": "https://en.wikipedia.org/wiki/Huang_Zitao",
+        "past": true
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Exo",
+    "deezer": 88684,
+    "img": "https://cdn-images.dzcdn.net/images/artist/f2fa89ff99805404c7443bed2bcc3c71/500x500-000000-80-0-0.jpg",
+    "awards": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Exo",
+    "discography": "https://en.wikipedia.org/wiki/Exo_discography",
+    "videography": "https://en.wikipedia.org/wiki/Exo_videography"
+  },
+  {
+    "name": "Hearts2Hearts",
+    "full": "Hearts2Hearts",
+    "ko": "하츠투하츠",
+    "fandom": "S2U",
+    "debut": "2025",
+    "agency": "SM Entertainment",
+    "members": [
+      {
+        "name": "Carmen"
+      },
+      {
+        "name": "Jiwoo"
+      },
+      {
+        "name": "Yuha"
+      },
+      {
+        "name": "Stella"
+      },
+      {
+        "name": "Juun"
+      },
+      {
+        "name": "A-na"
+      },
+      {
+        "name": "Ian"
+      },
+      {
+        "name": "Ye-on"
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Hearts2Hearts",
+    "deezer": 303043121,
+    "img": "https://cdn-images.dzcdn.net/images/artist/722d1bdb0ea3b0bb9581409b022a71e1/500x500-000000-80-0-0.jpg",
+    "discography": "https://en.wikipedia.org/wiki/Hearts2Hearts_discography",
+    "awards": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Hearts2Hearts"
+  },
+  {
+    "name": "ILLIT",
+    "full": "ILLIT",
+    "ko": "아일릿",
+    "fandom": "GLLIT",
+    "debut": "2024",
+    "agency": "BELIFT LAB (HYBE)",
+    "members": [
+      {
+        "name": "Yunah"
+      },
+      {
+        "name": "Minju"
+      },
+      {
+        "name": "Moka"
+      },
+      {
+        "name": "Wonhee",
+        "url": "https://en.wikipedia.org/wiki/Wonhee"
+      },
+      {
+        "name": "Iroha"
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Illit",
+    "deezer": 259645622,
+    "img": "https://cdn-images.dzcdn.net/images/artist/354c66e1d78bd01eb9d236ce94913715/500x500-000000-80-0-0.jpg",
+    "discography": "https://en.wikipedia.org/wiki/Illit_discography",
+    "awards": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Illit"
+  },
+  {
+    "name": "JO1",
+    "full": "JO1",
+    "ko": "제이오원",
+    "fandom": "JAM",
+    "debut": "2020",
+    "agency": "LAPONE Entertainment",
+    "members": [
+      {
+        "name": "Takumi Kawanishi",
+        "url": "https://en.wikipedia.org/wiki/Takumi_Kawanishi"
+      },
+      {
+        "name": "Ren Kawashiri"
+      },
+      {
+        "name": "Syoya Kimata"
+      },
+      {
+        "name": "Sukai Kinjo"
+      },
+      {
+        "name": "Junki Kono",
+        "url": "https://en.wikipedia.org/wiki/Junki_Kono"
+      },
+      {
+        "name": "Issei Mamehara",
+        "url": "https://en.wikipedia.org/wiki/Issei_Mamehara"
+      },
+      {
+        "name": "Keigo Sato"
+      },
+      {
+        "name": "Ruki Shiroiwa"
+      },
+      {
+        "name": "Sho Yonashiro"
+      },
+      {
+        "name": "Shosei Ohira",
+        "past": true
+      },
+      {
+        "name": "Shion Tsurubo",
+        "past": true
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/JO1",
+    "deezer": 10885914,
+    "img": "https://cdn-images.dzcdn.net/images/artist/687685588038d57b2260b46d8ca6f7e1/500x500-000000-80-0-0.jpg",
+    "discography": "https://en.wikipedia.org/wiki/JO1_discography"
+  },
+  {
+    "name": "KATSEYE",
+    "full": "KATSEYE",
+    "ko": "캣츠아이",
+    "fandom": "EYEKONS",
+    "debut": "2024",
+    "agency": "HYBE x Geffen Records",
+    "members": [
+      {
+        "name": "Daniela Avanzini",
+        "url": "https://en.wikipedia.org/wiki/Daniela_Avanzini"
+      },
+      {
+        "name": "Lara Raj",
+        "url": "https://en.wikipedia.org/wiki/Lara_Raj"
+      },
+      {
+        "name": "Manon Bannerman",
+        "url": "https://en.wikipedia.org/wiki/Manon_Bannerman"
+      },
+      {
+        "name": "Megan Skiendiel",
+        "url": "https://en.wikipedia.org/wiki/Megan_Skiendiel"
+      },
+      {
+        "name": "Sophia Laforteza",
+        "url": "https://en.wikipedia.org/wiki/Sophia_Laforteza"
+      },
+      {
+        "name": "Yoonchae Jeung"
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Katseye",
+    "deezer": 271210292,
+    "img": "https://cdn-images.dzcdn.net/images/artist/a7331f638b9165efa88d5da9d405e8b1/500x500-000000-80-0-0.jpg",
+    "awards": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Katseye"
+  },
+  {
+    "name": "KISS OF LIFE",
+    "full": "KISS OF LIFE",
+    "ko": "키스오브라이프",
+    "fandom": "Kissy",
+    "debut": "2023",
+    "agency": "S2 Entertainment",
+    "members": [
+      {
+        "name": "Julie"
+      },
+      {
+        "name": "Natty",
+        "url": "https://en.wikipedia.org/wiki/Natty_(Thai_singer)"
+      },
+      {
+        "name": "Belle",
+        "url": "https://en.wikipedia.org/wiki/Belle_(singer)"
+      },
+      {
+        "name": "Haneul"
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Kiss_of_Life_(group)",
+    "deezer": 6389700,
+    "img": "https://cdn-images.dzcdn.net/images/artist/7154da2d50aa5446f7788baaf65377a9/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "name": "MAMAMOO",
+    "full": "MAMAMOO",
+    "ko": "마마무",
+    "fandom": "MooMoo",
+    "debut": "2014",
+    "agency": "RBW",
+    "members": [
+      {
+        "name": "Solar",
+        "url": "https://en.wikipedia.org/wiki/Solar_(singer)"
+      },
+      {
+        "name": "Moonbyul",
+        "url": "https://en.wikipedia.org/wiki/Moonbyul"
+      },
+      {
+        "name": "Wheein",
+        "url": "https://en.wikipedia.org/wiki/Wheein"
+      },
+      {
+        "name": "Hwasa",
+        "url": "https://en.wikipedia.org/wiki/Hwasa"
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Mamamoo",
+    "deezer": 7161880,
+    "img": "https://cdn-images.dzcdn.net/images/artist/c7a142a623105235451f419b18ca9ef6/500x500-000000-80-0-0.jpg",
+    "awards": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Mamamoo",
+    "discography": "https://en.wikipedia.org/wiki/Mamamoo_discography"
+  },
+  {
+    "name": "MEOVV",
+    "full": "MEOVV",
+    "ko": "미야오",
+    "fandom": "PAWMPAWM",
+    "debut": "2024",
+    "agency": "THE BLACK LABEL",
+    "members": [
+      {
+        "name": "Sooin"
+      },
+      {
+        "name": "Gawon"
+      },
+      {
+        "name": "Anna"
+      },
+      {
+        "name": "Narin"
+      },
+      {
+        "name": "Ella",
+        "url": "https://en.wikipedia.org/wiki/Ella_Gross"
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Meovv",
+    "deezer": 280528471,
+    "img": "https://cdn-images.dzcdn.net/images/artist/0eec6f25c857913bd05989a9526d68d3/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "name": "MONSTA X",
+    "full": "MONSTA X",
+    "ko": "몬스타엑스",
+    "fandom": "MONBEBE",
+    "debut": "2015",
+    "agency": "Starship Entertainment",
+    "members": [
+      {
+        "name": "Shownu",
+        "url": "https://en.wikipedia.org/wiki/Shownu"
+      },
+      {
+        "name": "Minhyuk",
+        "url": "https://en.wikipedia.org/wiki/Lee_Min-hyuk_(singer,_born_1993)"
+      },
+      {
+        "name": "Kihyun",
+        "url": "https://en.wikipedia.org/wiki/Kihyun"
+      },
+      {
+        "name": "Hyungwon",
+        "url": "https://en.wikipedia.org/wiki/Hyungwon"
+      },
+      {
+        "name": "Joohoney",
+        "url": "https://en.wikipedia.org/wiki/Joohoney"
+      },
+      {
+        "name": "I.M",
+        "url": "https://en.wikipedia.org/wiki/I.M"
+      },
+      {
+        "name": "Wonho",
+        "url": "https://en.wikipedia.org/wiki/Wonho",
+        "past": true
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Monsta_X",
+    "deezer": 5501870,
+    "img": "https://cdn-images.dzcdn.net/images/artist/ffe1520808bf74015ba44be3302ac9fc/500x500-000000-80-0-0.jpg",
+    "awards": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Monsta_X",
+    "discography": "https://en.wikipedia.org/wiki/Monsta_X_discography"
+  },
+  {
+    "name": "NCT 127",
+    "full": "NCT 127",
+    "ko": "엔시티 127",
+    "fandom": "NCTzen",
+    "debut": "2016",
+    "agency": "SM Entertainment",
+    "members": [
+      {
+        "name": "Johnny",
+        "url": "https://en.wikipedia.org/wiki/Johnny_(singer)"
+      },
+      {
+        "name": "Taeyong",
+        "url": "https://en.wikipedia.org/wiki/Taeyong"
+      },
+      {
+        "name": "Yuta",
+        "url": "https://en.wikipedia.org/wiki/Yuta_(Japanese_singer)"
+      },
+      {
+        "name": "Doyoung",
+        "url": "https://en.wikipedia.org/wiki/Doyoung"
+      },
+      {
+        "name": "Jaehyun",
+        "url": "https://en.wikipedia.org/wiki/Jaehyun"
+      },
+      {
+        "name": "Jungwoo",
+        "url": "https://en.wikipedia.org/wiki/Jungwoo"
+      },
+      {
+        "name": "Haechan",
+        "url": "https://en.wikipedia.org/wiki/Haechan"
+      },
+      {
+        "name": "Taeil",
+        "url": "https://en.wikipedia.org/wiki/Taeil_(singer)",
+        "past": true
+      },
+      {
+        "name": "Winwin",
+        "url": "https://en.wikipedia.org/wiki/Winwin",
+        "past": true
+      },
+      {
+        "name": "Mark",
+        "url": "https://en.wikipedia.org/wiki/Mark_(rapper)",
+        "past": true
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/NCT_127",
+    "deezer": 50306442,
+    "img": "https://cdn-images.dzcdn.net/images/artist/d8558a0582e6bb3b163435908f81b0ff/500x500-000000-80-0-0.jpg",
+    "discography": "https://en.wikipedia.org/wiki/NCT_127_discography"
+  },
+  {
+    "name": "NCT DREAM",
+    "full": "NCT DREAM",
+    "ko": "엔시티 드림",
+    "fandom": "NCTzen",
+    "debut": "2016",
+    "agency": "SM Entertainment",
+    "members": [
+      {
+        "name": "Renjun",
+        "url": "https://en.wikipedia.org/wiki/Renjun"
+      },
+      {
+        "name": "Jeno",
+        "url": "https://en.wikipedia.org/wiki/Jeno_(singer)"
+      },
+      {
+        "name": "Haechan",
+        "url": "https://en.wikipedia.org/wiki/Haechan"
+      },
+      {
+        "name": "Jaemin",
+        "url": "https://en.wikipedia.org/wiki/Jaemin"
+      },
+      {
+        "name": "Chenle",
+        "url": "https://en.wikipedia.org/wiki/Chenle"
+      },
+      {
+        "name": "Jisung",
+        "url": "https://en.wikipedia.org/wiki/Jisung"
+      },
+      {
+        "name": "Mark",
+        "url": "https://en.wikipedia.org/wiki/Mark_(rapper)",
+        "past": true
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/NCT_Dream",
+    "deezer": 11999322,
+    "img": "https://cdn-images.dzcdn.net/images/artist/7cb7c9033044888247ba3f87b609d966/500x500-000000-80-0-0.jpg",
+    "discography": "https://en.wikipedia.org/wiki/NCT_Dream_discography",
+    "awards": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_NCT_Dream"
+  },
+  {
+    "name": "NCT WISH",
+    "full": "NCT WISH",
+    "ko": "엔시티 위시",
+    "fandom": "WISHY",
+    "debut": "2024",
+    "agency": "SM Entertainment",
+    "members": [
+      {
+        "name": "Sion"
+      },
+      {
+        "name": "Riku"
+      },
+      {
+        "name": "Yushi"
+      },
+      {
+        "name": "Jaehee"
+      },
+      {
+        "name": "Ryo"
+      },
+      {
+        "name": "Sakuya"
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/NCT_Wish",
+    "deezer": 250913622,
+    "img": "https://cdn-images.dzcdn.net/images/artist/e4b40d9d38cf0433818214b95e0e4358/500x500-000000-80-0-0.jpg",
+    "discography": "https://en.wikipedia.org/wiki/NCT_Wish_discography"
+  },
+  {
+    "name": "P1Harmony",
+    "full": "P1Harmony",
+    "ko": "피원하모니",
+    "fandom": "P1ece",
+    "debut": "2020",
+    "agency": "FNC Entertainment",
+    "members": [
+      {
+        "name": "Keeho"
+      },
+      {
+        "name": "Theo"
+      },
+      {
+        "name": "Jiung"
+      },
+      {
+        "name": "Intak"
+      },
+      {
+        "name": "Soul"
+      },
+      {
+        "name": "Jongseob"
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/P1Harmony",
+    "deezer": 111567892,
+    "img": "https://cdn-images.dzcdn.net/images/artist/d1c2004cabfec31ab37acd79191f5b25/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "name": "RIIZE",
+    "full": "RIIZE",
+    "ko": "라이즈",
+    "fandom": "BRIIZE",
+    "debut": "2023",
+    "agency": "SM Entertainment",
+    "members": [
+      {
+        "name": "Shotaro",
+        "url": "https://en.wikipedia.org/wiki/Shotaro_(rapper)"
+      },
+      {
+        "name": "Eunseok"
+      },
+      {
+        "name": "Sungchan",
+        "url": "https://en.wikipedia.org/wiki/Sungchan"
+      },
+      {
+        "name": "Wonbin"
+      },
+      {
+        "name": "Sohee"
+      },
+      {
+        "name": "Anton"
+      },
+      {
+        "name": "Seunghan",
+        "url": "https://en.wikipedia.org/wiki/Seunghan",
+        "past": true
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Riize",
+    "deezer": 225538625,
+    "img": "https://cdn-images.dzcdn.net/images/artist/71600f9816a190bfbefa2fad654c447c/500x500-000000-80-0-0.jpg",
+    "discography": "https://en.wikipedia.org/wiki/Riize_discography"
+  },
+  {
+    "name": "Red Velvet",
+    "full": "Red Velvet",
+    "ko": "레드벨벳",
+    "fandom": "ReVeluv",
+    "debut": "2014",
+    "agency": "SM Entertainment",
+    "members": [
+      {
+        "name": "Irene",
+        "url": "https://en.wikipedia.org/wiki/Irene_(singer)"
+      },
+      {
+        "name": "Seulgi",
+        "url": "https://en.wikipedia.org/wiki/Seulgi"
+      },
+      {
+        "name": "Wendy",
+        "url": "https://en.wikipedia.org/wiki/Wendy_(singer)"
+      },
+      {
+        "name": "Joy",
+        "url": "https://en.wikipedia.org/wiki/Joy_(singer)"
+      },
+      {
+        "name": "Yeri",
+        "url": "https://en.wikipedia.org/wiki/Yeri_(singer)"
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Red_Velvet_(group)",
+    "deezer": 338654,
+    "img": "https://cdn-images.dzcdn.net/images/artist/0ab9b143b0b0088987ec777029915bab/500x500-000000-80-0-0.jpg",
+    "discography": "https://en.wikipedia.org/wiki/Red_Velvet_discography",
+    "awards": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Red_Velvet",
+    "videography": "https://en.wikipedia.org/wiki/Red_Velvet_videography"
+  },
+  {
+    "name": "SHINee",
+    "full": "SHINee",
+    "ko": "샤이니",
+    "fandom": "Shawol",
+    "debut": "2008",
+    "agency": "SM Entertainment",
+    "members": [
+      {
+        "name": "Onew",
+        "url": "https://en.wikipedia.org/wiki/Onew"
+      },
+      {
+        "name": "Key",
+        "url": "https://en.wikipedia.org/wiki/Key_(entertainer)"
+      },
+      {
+        "name": "Minho",
+        "url": "https://en.wikipedia.org/wiki/Choi_Min-ho"
+      },
+      {
+        "name": "Taemin",
+        "url": "https://en.wikipedia.org/wiki/Taemin"
+      },
+      {
+        "name": "Jonghyun",
+        "url": "https://en.wikipedia.org/wiki/Jonghyun",
+        "past": true
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Shinee",
+    "deezer": 1377613,
+    "img": "https://cdn-images.dzcdn.net/images/artist/bb0772d5607502ea2a606a6f6c6d58be/500x500-000000-80-0-0.jpg",
+    "awards": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Shinee",
+    "discography": "https://en.wikipedia.org/wiki/Shinee_discography",
+    "videography": "https://en.wikipedia.org/wiki/Shinee_videography"
+  },
+  {
+    "name": "STAYC",
+    "full": "STAYC",
+    "ko": "스테이씨",
+    "fandom": "SWITH",
+    "debut": "2020",
+    "agency": "High Up Entertainment",
+    "members": [
+      {
+        "name": "Sumin"
+      },
+      {
+        "name": "Sieun",
+        "url": "https://en.wikipedia.org/wiki/Park_Si-eun_(entertainer)"
+      },
+      {
+        "name": "Isa"
+      },
+      {
+        "name": "Seeun"
+      },
+      {
+        "name": "Yoon"
+      },
+      {
+        "name": "J"
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/StayC",
+    "deezer": 87703262,
+    "img": "https://cdn-images.dzcdn.net/images/artist/77e23d645329669de842c0fe7cb9a3f9/500x500-000000-80-0-0.jpg",
+    "discography": "https://en.wikipedia.org/wiki/STAYC_discography"
+  },
+  {
+    "name": "THE BOYZ",
+    "full": "THE BOYZ",
+    "ko": "더보이즈",
+    "fandom": "THE B",
+    "debut": "2017",
+    "agency": "Independent (new label TBA)",
+    "members": [
+      {
+        "name": "Sangyeon"
+      },
+      {
+        "name": "Jacob"
+      },
+      {
+        "name": "Younghoon"
+      },
+      {
+        "name": "Hyunjae"
+      },
+      {
+        "name": "Juyeon"
+      },
+      {
+        "name": "Kevin"
+      },
+      {
+        "name": "Q"
+      },
+      {
+        "name": "Sunwoo"
+      },
+      {
+        "name": "Eric"
+      },
+      {
+        "name": "Hwall",
+        "url": "https://en.wikipedia.org/wiki/Hur_Hyun-jun",
+        "past": true
+      },
+      {
+        "name": "Ju Haknyeon",
+        "past": true
+      },
+      {
+        "name": "New",
+        "past": true
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/The_Boyz_(South_Korean_band)",
+    "deezer": 365514,
+    "img": "https://cdn-images.dzcdn.net/images/artist/e02eed2dc3d7e907a803bbdc05fe19f0/500x500-000000-80-0-0.jpg",
+    "discography": "https://en.wikipedia.org/wiki/The_Boyz_discography",
+    "awards": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_The_Boyz"
+  },
+  {
+    "name": "TREASURE",
+    "full": "TREASURE",
+    "ko": "트레저",
+    "fandom": "TREASURE MAKER",
+    "debut": "2020",
+    "agency": "YG Entertainment",
+    "members": [
+      {
+        "name": "Choi Hyun-suk",
+        "url": "https://en.wikipedia.org/wiki/Choi_Hyun-suk"
+      },
+      {
+        "name": "Jihoon",
+        "url": "https://en.wikipedia.org/wiki/Jihoon"
+      },
+      {
+        "name": "Yoshi"
+      },
+      {
+        "name": "Junkyu"
+      },
+      {
+        "name": "Yoon Jae-hyuk"
+      },
+      {
+        "name": "Asahi"
+      },
+      {
+        "name": "Doyoung"
+      },
+      {
+        "name": "Haruto"
+      },
+      {
+        "name": "Park Jeong-woo"
+      },
+      {
+        "name": "So Jung-hwan"
+      },
+      {
+        "name": "Mashiho",
+        "url": "https://en.wikipedia.org/wiki/Mashiho?action=edit&redlink=1",
+        "past": true
+      },
+      {
+        "name": "Bang Ye-dam",
+        "url": "https://en.wikipedia.org/wiki/Bang_Ye-dam",
+        "past": true
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Treasure_(band)",
+    "deezer": 119559102,
+    "img": "https://cdn-images.dzcdn.net/images/artist/23c876ef117595c52e3d7844769d122b/500x500-000000-80-0-0.jpg",
+    "discography": "https://en.wikipedia.org/wiki/Treasure_discography",
+    "awards": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Treasure"
+  },
+  {
+    "name": "TWS",
+    "full": "TWS",
+    "ko": "투어스",
+    "fandom": "42",
+    "debut": "2024",
+    "agency": "PLEDIS Entertainment (HYBE)",
+    "members": [
+      {
+        "name": "Shinyu"
+      },
+      {
+        "name": "Dohoon"
+      },
+      {
+        "name": "Youngjae"
+      },
+      {
+        "name": "Hanjin"
+      },
+      {
+        "name": "Jihoon"
+      },
+      {
+        "name": "Kyungmin"
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/TWS_(group)",
+    "deezer": 249377062,
+    "img": "https://cdn-images.dzcdn.net/images/artist/f015a73eed97607bee3b516a63b1f742/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "name": "Xdinary Heroes",
+    "full": "Xdinary Heroes",
+    "ko": "엑스디너리 히어로즈",
+    "fandom": "Villains",
+    "debut": "2021",
+    "agency": "JYP Entertainment",
+    "members": [
+      {
+        "name": "Jungsu"
+      },
+      {
+        "name": "Gaon"
+      },
+      {
+        "name": "O.de"
+      },
+      {
+        "name": "Jun Han"
+      },
+      {
+        "name": "Jooyeon"
+      },
+      {
+        "name": "Gunil",
+        "past": true
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Xdinary_Heroes",
+    "deezer": 152856922,
+    "img": "https://cdn-images.dzcdn.net/images/artist/ebd810f46ad43aa662fc4932e273bc84/500x500-000000-80-0-0.jpg",
+    "discography": "https://en.wikipedia.org/wiki/Xdinary_Heroes_discography"
+  },
+  {
+    "name": "ZEROBASEONE",
+    "full": "ZEROBASEONE",
+    "ko": "제로베이스원",
+    "fandom": "ZEROSE",
+    "debut": "2023",
+    "agency": "WAKEONE",
+    "members": [
+      {
+        "name": "Kim Ji-woong",
+        "url": "https://en.wikipedia.org/wiki/Kim_Ji-woong"
+      },
+      {
+        "name": "Sung Han-bin",
+        "url": "https://en.wikipedia.org/wiki/Sung_Han-bin"
+      },
+      {
+        "name": "Seok Matthew"
+      },
+      {
+        "name": "Kim Tae-rae"
+      },
+      {
+        "name": "Park Gun-wook"
+      },
+      {
+        "name": "Zhang Hao",
+        "url": "https://en.wikipedia.org/wiki/Zhang_Hao_(singer)",
+        "past": true
+      },
+      {
+        "name": "Ricky",
+        "url": "https://en.wikipedia.org/wiki/Ricky_Shen",
+        "past": true
+      },
+      {
+        "name": "Kim Gyu-vin",
+        "past": true
+      },
+      {
+        "name": "Han Yu-jin",
+        "url": "https://en.wikipedia.org/wiki/Han_Yu-jin",
+        "past": true
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Zerobaseone",
+    "deezer": 219364175,
+    "img": "https://cdn-images.dzcdn.net/images/artist/b208b1273d2145aec1a4c1c13c815c3c/500x500-000000-80-0-0.jpg",
+    "discography": "https://en.wikipedia.org/wiki/Zerobaseone_discography",
+    "awards": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_Zerobaseone"
+  },
+  {
+    "name": "i-dle",
+    "full": "i-dle",
+    "ko": "아이들",
+    "fandom": "Neverland",
+    "debut": "2018",
+    "agency": "Cube Entertainment",
+    "members": [
+      {
+        "name": "Miyeon",
+        "url": "https://en.wikipedia.org/wiki/Miyeon"
+      },
+      {
+        "name": "Minnie",
+        "url": "https://en.wikipedia.org/wiki/Minnie_(singer)"
+      },
+      {
+        "name": "Soyeon",
+        "url": "https://en.wikipedia.org/wiki/Soyeon"
+      },
+      {
+        "name": "Yuqi",
+        "url": "https://en.wikipedia.org/wiki/Yuqi"
+      },
+      {
+        "name": "Shuhua",
+        "url": "https://en.wikipedia.org/wiki/Shuhua"
+      },
+      {
+        "name": "Soojin",
+        "url": "https://en.wikipedia.org/wiki/Soojin",
+        "past": true
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/I-dle",
+    "deezer": 15065941,
+    "img": "https://cdn-images.dzcdn.net/images/artist/0e98182f2b8ba9ac671c945211e6c624/500x500-000000-80-0-0.jpg",
+    "discography": "https://en.wikipedia.org/wiki/I-dle_discography",
+    "videography": "https://en.wikipedia.org/wiki/I-dle_videography",
+    "awards": "https://en.wikipedia.org/wiki/List_of_awards_and_nominations_received_by_I-dle"
+  },
+  {
+    "name": "izna",
+    "full": "izna",
+    "ko": "이즈나",
+    "fandom": "naya",
+    "debut": "2024",
+    "agency": "WAKEONE",
+    "members": [
+      {
+        "name": "Mai"
+      },
+      {
+        "name": "Bang Jee-min"
+      },
+      {
+        "name": "Koko"
+      },
+      {
+        "name": "Ryu Sa-rang"
+      },
+      {
+        "name": "Choi Jung-eun"
+      },
+      {
+        "name": "Jeong Sae-bi"
+      },
+      {
+        "name": "Yoon Ji-yoon",
+        "past": true
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Izna",
+    "deezer": 291283441,
+    "img": "https://cdn-images.dzcdn.net/images/artist/3735693404ab62c368479704fb584ab2/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "name": "oftheblue",
+    "full": "oftheblue",
+    "ko": "오브더블루",
+    "fandom": "",
+    "debut": "2027",
+    "agency": "SQU4D (JYP Entertainment)",
+    "official": "https://oftheblue.jype.com/profile",
+    "members": [
+      {"name":"Jayden","birth":"0706"},
+      {"name":"Shane","birth":"0904"},
+      {"name":"Cha Minjoon","birth":"1109"},
+      {"name":"Kang Ian","birth":"0616"}
+    ],
+    "deezer": 426926391,
+    "img": "https://cdn-images.dzcdn.net/images/artist/8c66f8bfa39814912dbe18bbdc992d77/500x500-000000-80-0-0.jpg"
+  },
+  {
+    "name": "xikers",
+    "full": "xikers",
+    "ko": "싸이커스",
+    "fandom": "roadY",
+    "debut": "2023",
+    "agency": "KQ Entertainment",
+    "members": [
+      {
+        "name": "Minjae"
+      },
+      {
+        "name": "Junmin"
+      },
+      {
+        "name": "Sumin"
+      },
+      {
+        "name": "Jinsik"
+      },
+      {
+        "name": "Hyunwoo"
+      },
+      {
+        "name": "Junghoon"
+      },
+      {
+        "name": "Seeun"
+      },
+      {
+        "name": "Yujun"
+      },
+      {
+        "name": "Hunter"
+      },
+      {
+        "name": "Yechan"
+      }
+    ],
+    "wiki": "https://en.wikipedia.org/wiki/Xikers",
+    "deezer": 207354707,
+    "img": "https://cdn-images.dzcdn.net/images/artist/79839cb9ab534ea86021d22f27a930e1/500x500-000000-80-0-0.jpg"
+  }
+]
