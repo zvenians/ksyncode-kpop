@@ -284,6 +284,10 @@ Penerbangan sesuai tanggal|Flights for these dates|해당 날짜 항공편
 `)
 vocabulary(`
 Musik|Music|음악
+Putar musik|Play music|음악 재생
+Jeda musik|Pause music|음악 일시 정지
+Pengaturan musik|Music settings|음악 설정
+Musik belum bisa diputar.|Music is unavailable.|지금은 음악을 재생할 수 없어요.
 Format audio tidak didukung. Pilih file lain.|Unsupported audio format. Choose another file.|지원하지 않는 오디오 형식이에요. 다른 파일을 선택하세요.
 Tekan putar untuk memulai.|Tap play to start.|재생 버튼을 누르세요.
 Pilih audio milikmu sekali. Lagu tersimpan hanya di browser ini dan diputar saat profil dibuka jika diizinkan.|Choose your own track once. It stays in this browser and plays on profile visits when allowed.|내 음원을 한 번 선택하세요. 이 브라우저에만 저장되고 권한이 있으면 프로필을 열 때 재생돼요.
@@ -655,6 +659,7 @@ Pilihan foto|Photo settings|사진 설정
 Geser foto atau latar. Cubit untuk zoom.|Drag either photo. Pinch to zoom.|사진을 움직이거나 두 손가락으로 확대해 보세요.
 Atur ulang|Reset position|위치 초기화
 Edit Fan Card|Edit Fan Card|팬 카드 편집
+Gaya kartu|Card style|카드 스타일
 Kutipan|Quotes|문구
 Nama panggilanmu|Your nickname|닉네임
 Semua member|All members|멤버 전원
@@ -722,6 +727,7 @@ function startLocalization() {
       localStorage.setItem('language', languagePicker.value)
     } catch {}
     setLanguage()
+    if (document.querySelector('#soundToggle')) updateSound()
     document.title = translate(titleMap[page]) + ' · ksyncode'
     if (
       ['agenda', 'news', 'concert', 'artists', 'charts'].includes(page) &&

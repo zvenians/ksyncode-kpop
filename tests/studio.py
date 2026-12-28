@@ -26,6 +26,15 @@ with sync_playwright() as pw:
     assert page.locator('#portrait').input_value()==''
     assert page.locator('#portrait + .filePrompt').inner_text()=='Pilih foto'
     page.locator('[name=portrait]').set_input_files(str(Path(__file__).parents[1]/'public/cover.webp'))
+    page.locator('#faceZone.movable').wait_for()
+    page.evaluate("document.fonts.ready")
+    assert page.evaluate("""document.fonts.check('600 194px "Card Serif"')""")
+    def base_color():
+        page.wait_for_timeout(120)
+        return page.locator('#proof').evaluate("c=>c.getContext('2d').getImageData(1600,920,1,1).data[0]")
+    assert base_color()<60
+    page.locator('[value=pearl]').check()
+    assert base_color()>200
     page.locator('#tab-artwork').click()
     page.locator('input[name=zoom]').fill('155')
     page.locator('input[name=panX]').fill('10')
@@ -54,6 +63,7 @@ with sync_playwright() as pw:
         assert page.locator('[name=display]').input_value()=='서울에서 만나요'
     page.locator('#tab-identity').click()
     page.locator('[name=band]').select_option('TWICE')
+    assert page.locator('[value=pearl]').is_checked()
     assert page.locator('[name=quote]').input_value()=='One in a million!'
     assert page.locator('#wallpaper + .filePrompt').text_content().strip()=='Pilih foto'
     page.locator('#exports button:enabled').first.wait_for()

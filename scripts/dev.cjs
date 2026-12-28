@@ -37,8 +37,27 @@ http
           svg: 'image/svg+xml',
           json: 'application/json',
           ttf: 'font/ttf',
+          mp3: 'audio/mpeg',
         }[file.split('.').pop()] || 'application/octet-stream',
       )
+      // Browser audio controls and the group's entry point require a seekable source.
+      if (file.endsWith('.mp3')) {
+        const size = fs.statSync(file).size
+        res.setHeader('Accept-Ranges', 'bytes')
+        const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || '')
+        if (range) {
+          const start = Number(range[1])
+          const end = range[2] ? Math.min(size - 1, Number(range[2])) : size - 1
+          if (start > end || start >= size) {
+            res.setHeader('Content-Range', `bytes */${size}`)
+            return res.status(416).end()
+          }
+          res.statusCode = 206
+          res.setHeader('Content-Range', `bytes ${start}-${end}/${size}`)
+          res.setHeader('Content-Length', end - start + 1)
+          return fs.createReadStream(file, { start, end }).pipe(res)
+        }
+      }
       res.end(fs.readFileSync(file))
     } catch (e) {
       console.log(url.pathname, e.message)

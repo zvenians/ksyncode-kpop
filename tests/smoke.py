@@ -1,7 +1,5 @@
 """Run against scripts/dev.cjs or a deployed site in an isolated browser profile."""
-import io
 import sys
-import wave
 from datetime import date, timedelta
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -41,19 +39,18 @@ with sync_playwright() as pw:
     act('pick')
     p.locator('[aria-pressed=true][data-do=follow]').wait_for()
     act('watch')
-    silence=io.BytesIO()
-    with wave.open(silence,'wb') as wav:
-        wav.setparams((1,2,8000,0,'NONE','NONE'))
-        wav.writeframes(bytes(64000))
-    p.locator('#track').set_input_files(dict(name='silent.wav',mimeType='audio/wav',buffer=silence.getvalue()))
+    p.locator('#musicSettings').click()
     p.locator('audio').wait_for()
+    assert p.locator('audio').get_attribute('src')=='/afterglow.mp3'
+    assert not p.locator('#track').count()
     go('mine','#uploads')
     assert 'Jin' in p.locator('main').inner_text()
     p.locator('main a[href="#artist/BTS"]').first.click()
+    p.locator('#musicSettings').click()
     p.locator('audio').wait_for()
     p.locator('#autoplay').uncheck()
-    act('removeTrack')
-    print('OK navigation, global search, album identity, bias, watched, audio storage')
+    assert p.locator('audio').evaluate("el=>el.paused")
+    print('OK navigation, global search, album identity, bias, watched, automatic score')
     go('agenda','.event')
     p.locator('select[name=zone]').select_option('WIB')
     act('save')

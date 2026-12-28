@@ -10,11 +10,13 @@ python tests/studio.py
 python tests/layout.py
 python tests/scroll.py
 python tests/gestures.py
+python tests/music.py
 ```
 
 ## Cakupan
 
-- `smoke.py` menjalankan alur ponsel dari pencarian, profil, musik lokal hening dan simpanan hingga pengingat, perencanaan biaya bersama, binder, duplikat, pratinjau forum, jurnal, unduhan dan lima permainan. Tidak menerbitkan tulisan, membeli tiket atau melakukan voting.
+- `smoke.py` menjalankan alur ponsel dari pencarian, profil, musik latar dan simpanan hingga pengingat, perencanaan biaya bersama, binder, duplikat, pratinjau forum, jurnal, unduhan dan lima permainan. Tidak menerbitkan tulisan, membeli tiket atau melakukan voting.
+- `music.py` mensimulasikan penolakan putar otomatis pada pemuatan pertama. Ketukan berikutnya harus memulai pemutaran sungguhan. Tes juga memeriksa tombol jeda, posisi awal, volume, penggantian grup, penghentian audio lama dan preferensi putar otomatis.
 - `studio.py` memeriksa 138 pilihan kutipan, tautan HTTPS dan penanda pilihan. Saat memeriksa seluruh katalog, pengujian memakai pengganti foto lokal. Unduhan dan cetak memakai foto grup yang dimuat dari sumbernya. Pengujian juga mencakup foto rusak, kontrol potong, nama Korea, perubahan bahasa tanpa kehilangan isian, ukuran PNG, halaman PDF dan ukuran cetak CSS. Simulasi revisi jadwal di browser memeriksa tanggal, pemetaan bandara dan retensi isian anggaran.
 - `layout.py` memeriksa 15 tampilan dalam tiga bahasa di 11 lebar dari 320 sampai 1920 piksel. Pemeriksaan meliputi lebar halaman, batas teks yang terlihat, pilihan formulir, tombol, dan kanvas.
 - `scroll.py` mengukur posisi di tengah dan akhir guliran mouse, penghentian momentum saat pindah halaman, gulir dalam dialog, navigasi keyboard dan perubahan preferensi gerak. Emulasi sentuh Chromium dan WebKit mencakup empat halaman di lima ukuran, termasuk lanskap 844 × 390.
@@ -46,7 +48,7 @@ Catatan ini berlaku untuk tampilan dan interaksi yang diuji pada rilis ini. Bata
 - R-32 PASS. `scroll.py` membuka formulir dengan Enter, menutup dengan Escape dan memeriksa fokus Tab. `gestures.py` berpindah panel dengan tombol panah dan memastikan isian yang tidak valid kembali mendapat fokus.
 - R-33 PASS. Perubahan disimpan di JS, HTML dan CSS situs. Tidak diperlukan skrip eksternal untuk menerapkan tampilan.
 - R-34 PASS. Satu tema sinematik dengan aturan cetak tersendiri diuji dalam mode layar dan cetak.
-- R-35 PASS. Kelima skrip Playwright lulus di server lokal. Langkah klik dapat diulang dari folder `tests`.
+- R-35 PASS. Keenam skrip Playwright lulus di server lokal. Langkah klik dapat diulang dari folder `tests`.
 - R-36 PASS. Ukuran ekspor dibaca dari berkas aktual. Tidak ada janji kecepatan atau sertifikasi.
 - R-37 PASS. Arah visual mengikuti brief sinematik dan referensi kartu serta formulir di `DESIGN.md`.
 - R-38 PASS. Setiap kutipan memiliki URL sumber di `quotes.js` dan tautan aktif di editor.
@@ -55,10 +57,10 @@ Catatan ini berlaku untuk tampilan dan interaksi yang diuji pada rilis ini. Bata
 
 ### Pilihan visual
 
-- R-01 PASS. Gradasi menggelapkan bagian bawah foto grup agar nama dan kutipan terlihat.
+- R-01 PASS. Gradasi memisahkan nama dari foto grup. Pita kutipan pada edisi Noir memakai efek foil.
 - R-04 PASS. Motif bintang mengulang logo situs. Ikon unggah, unduh dan centang menandai tugas atau pilihan.
 - R-06 PASS. Bebas Neue mengacu pada poster konser. Teks isian memakai huruf biasa untuk nama dan angka.
-- R-07 PASS. Latar formulir polos menjaga keterbacaan garis input.
+- R-07 PASS. Garis ukiran hanya muncul pada tepi kartu koleksi. Formulir tetap polos.
 - R-08 PASS. Panah hanya menunjukkan arah perpindahan atau pemilih.
 - R-09 PASS. Status pilihan menggunakan tanda centang dan garis.
 - R-10 PASS. Dialog memakai permukaan solid.

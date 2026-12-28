@@ -660,6 +660,7 @@ html[lang='ko'] :is(.caption h1, .profile h1, .artistline .story) {
       #toast,
       .proof > *:not(.liveCard),
       .photoZone,
+      #musicPanel,
       #artState
     ) {
     display: none !important;

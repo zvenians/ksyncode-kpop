@@ -15,78 +15,228 @@ function artistData(g, force = false) {
   artistCache.set(g.name, { at: Date.now(), promise })
   return promise
 }
+// Afterglow is the site's original score. Groups enter on the keys, beat or string passage.
+function entrance(groupName) {
+  if (
+    [
+      'BLACKPINK',
+      'Stray Kids',
+      'MONSTA X',
+      'ATEEZ',
+      'NCT 127',
+      'BABYMONSTER',
+      'ITZY',
+      'BIGBANG',
+      'P1Harmony',
+      'MEOVV',
+      'NMIXX',
+      'Xdinary Heroes',
+      'ALLDAY PROJECT',
+      'xikers',
+    ].includes(groupName)
+  )
+    return 18.45
+  if (
+    [
+      'aespa',
+      'IVE',
+      'SEVENTEEN',
+      'TXT',
+      'TWICE',
+      'STAYC',
+      'TWS',
+      'ENHYPEN',
+      'NCT DREAM',
+      'RIIZE',
+      'TREASURE',
+      'LE SSERAFIM',
+      'SHINee',
+      'KATSEYE',
+      'ZEROBASEONE',
+    ].includes(groupName)
+  )
+    return 36.9
+  return 0
+}
+let musicEvents,
+  playingFor,
+  needsGesture = false
 function stopMusic() {
   musicKey++
-  player?.pause()
-  if (musicURL) URL.revokeObjectURL(musicURL)
-  player = null
-  musicURL = null
-}
-async function startMusic(g) {
-  if (!g) return
-  stopMusic()
-  const token = musicKey
-  const track = await mediaDB('music/' + g.name).catch(() => null)
-  if (token !== musicKey || !track) return
-  player = new Audio()
-  player.controls = true
-  player.volume = read('volume', 0.65)
-  player.onvolumechange = () => put('volume', player.volume)
-  player.onerror = () => toast('Format audio tidak didukung. Pilih file lain.')
-  musicURL = URL.createObjectURL(track)
-  player.src = musicURL
-  player.title = track.name
-  player.onplay = () => {
-    if ($('#audioNote')) $('#audioNote').textContent = player.title
+  musicEvents?.abort()
+  needsGesture = false
+  playingFor = null
+  if (player) {
+    player.pause()
+    player.removeAttribute('src')
+    player.load()
+    player.remove()
   }
-  attachPlayer()
-  if (read('autoMusic', true))
-    try {
-      await player.play()
-    } catch {
-      if (token === musicKey && $('#audioNote'))
-        $('#audioNote').textContent = track.name + ' · Tekan putar untuk memulai.'
-    }
+  if (musicURL) URL.revokeObjectURL(musicURL)
+  musicURL = null
+  player = null
+}
+
+function updateSound() {
+  const toggle = $('#soundToggle')
+  if (!toggle || !player) return
+  const label = player.paused ? 'Putar musik' : 'Jeda musik'
+  toggle.removeAttribute('aria-label')
+  toggle.setAttribute('aria-label', translate(label))
+  toggle.dataset.playing = String(!player.paused)
+  toggle.title = translate(label)
+  const note = $('#audioNote')
+  note.translate = !!player.error || needsGesture
+  note.textContent = player.error
+    ? 'Musik belum bisa diputar.'
+    : needsGesture
+      ? 'Tekan putar untuk memulai.'
+      : player.title
+}
+
+async function requestPlayback() {
+  const current = player
+  if (!current) return
+  needsGesture = false
+  try {
+    await current.play()
+  } catch (error) {
+    if (current !== player || error.name === 'AbortError') return
+    needsGesture = error.name === 'NotAllowedError'
+  }
+  updateSound()
+}
+
+async function startMusic(g, autoplay = read('autoMusic', true)) {
+  if (!g?.name) return
+  stopMusic()
+  playingFor = g.name
+  const token = musicKey
+  // Respect an existing local preference from an older version. No upload is needed.
+  const track = await mediaDB('music/' + g.name).catch(() => null)
+  if (token !== musicKey) return
+  musicEvents = new AbortController()
+  const options = { signal: musicEvents.signal }
+  const audio = (player = new Audio())
+  audio.controls = true
+  audio.loop = true
+  audio.preload = autoplay ? 'auto' : 'metadata'
+  audio.volume = Math.min(1, Math.max(0, Number(read('volume', 0.38)) || 0))
+  audio.muted = read('musicMuted', false)
+  audio.addEventListener(
+    'volumechange',
+    () => {
+      put('volume', audio.volume)
+      put('musicMuted', audio.muted)
+    },
+    options,
+  )
+  audio.addEventListener(
+    'play',
+    () => {
+      needsGesture = false
+      updateSound()
+    },
+    options,
+  )
+  audio.addEventListener('pause', updateSound, options)
+  audio.addEventListener(
+    'error',
+    () => {
+      if (musicURL) {
+        URL.revokeObjectURL(musicURL)
+        musicURL = null
+        useScore()
+      } else updateSound()
+    },
+    options,
+  )
+  function useScore() {
+    audio.title = 'Afterglow · ksyncode'
+    audio.src = '/afterglow.mp3'
+    const at = entrance(g.name)
+    if (at)
+      audio.addEventListener(
+        'loadedmetadata',
+        () => {
+          audio.currentTime = at
+        },
+        { ...options, once: true },
+      )
+    attachPlayer()
+    if (autoplay) requestPlayback()
+  }
+  function retryOnInteraction(event) {
+    if (!needsGesture || !read('autoMusic', true) || !event.isTrusted) return
+    if (event.target.closest?.('.score, #musicPanel,a[href^="#"]')) return
+    if (
+      event.type === 'keydown' &&
+      (event.ctrlKey || event.metaKey || ['Tab', 'Escape', 'Shift'].includes(event.key))
+    )
+      return
+    requestPlayback()
+  }
+  document.addEventListener('click', retryOnInteraction, options)
+  document.addEventListener('keydown', retryOnInteraction, options)
+  if (track instanceof Blob) {
+    musicURL = URL.createObjectURL(track)
+    audio.src = musicURL
+    audio.title = track.name || g.name
+    attachPlayer()
+    if (autoplay) requestPlayback()
+  } else useScore()
 }
 function attachPlayer() {
-  if (!$('#sound') || !player) return
-  $('#sound').replaceChildren(player)
-  $('#audioNote').textContent = player.title + (player.paused ? ' · Tekan putar untuk memulai.' : '')
-  $('#removeTrack').hidden = false
+  const sound = $('#sound')
+  if (!sound || !player) return
+  if (player.parentNode !== sound) sound.replaceChildren(player)
+  $('#removeTrack').hidden = !musicURL
+  $('#scoreTitle').textContent = musicURL ? playingFor : 'Afterglow'
+  $('#soundToggle').disabled = false
+  updateSound()
 }
-function musicControls(g) {
-  return `<div class="ticket"><h3>Musik ${esc(g.name)}</h3><div id="sound"></div>
- <small id="audioNote">Pilih audio milikmu sekali. Lagu tersimpan hanya di browser ini dan diputar saat profil dibuka jika diizinkan.</small>
- <label><input type="checkbox" id="autoplay" ${read('autoMusic', true) ? 'checked' : ''}>Putar otomatis</label>
- ${uploadField('File audio untuk grup ini', 'track', 'audio/*')}
- <div id="removeTrack" hidden>${btn('Hapus lagu lokal', 'removeTrack')}</div></div>`
+function musicControls() {
+  return `<div class="score">
+    <button type="button" class="icon" id="soundToggle" aria-label="Putar musik" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M7 4l13 8-13 8z"/><path class="pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+    </button>
+    <button type="button" id="musicSettings" aria-label="Pengaturan musik" aria-controls="musicPanel" aria-expanded="false">
+      <span translate="no" id="scoreTitle">Afterglow</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>
+    </button>
+  </div>`
 }
-document.addEventListener('change', async (e) => {
-  const el = e.target
-  if (el.id === 'autoplay') {
-    put('autoMusic', el.checked)
-    if (!el.checked) player?.pause()
+function musicPanel() {
+  return `<section id="musicPanel" aria-label="Musik" hidden>
+    <small id="audioNote" role="status"></small><div id="sound"></div>
+    <label><input type="checkbox" id="autoplay" ${read('autoMusic', true) ? 'checked' : ''}>Putar otomatis</label>
+    <div id="removeTrack" hidden>${btn('Hapus lagu lokal', 'removeTrack')}</div>
+  </section>`
+}
+document.addEventListener('click', (event) => {
+  if (event.target.closest('#musicSettings')) {
+    const panel = $('#musicPanel')
+    panel.hidden = !panel.hidden
+    $('#musicSettings').setAttribute('aria-expanded', String(!panel.hidden))
   }
-  if (el.id === 'track' && el.files.length) {
-    const g = activeGroup,
-      file = el.files[0]
-    if (!file.type.startsWith('audio/')) return toast('Pilih file audio')
-    try {
-      await mediaDB('music/' + g.name, file)
-      if (page === 'artist' && activeGroup === g) startMusic(g)
-    } catch {
-      toast('File tidak dapat disimpan di perangkat ini.')
-    }
+  if (event.target.closest('#soundToggle') && player) {
+    if (player.paused) requestPlayback()
+    else player.pause()
+  }
+})
+document.addEventListener('change', (event) => {
+  if (event.target.id !== 'autoplay') return
+  put('autoMusic', event.target.checked)
+  if (event.target.checked) requestPlayback()
+  else {
+    needsGesture = false
+    player?.pause()
   }
 })
 actions.removeTrack = async () => {
-  stopMusic()
-  $('#sound').replaceChildren()
-  $('#track').value = ''
-  $('#track').dispatchEvent(new Event('change', { bubbles: true }))
-  $('#audioNote').textContent = 'Lagu lokal dihapus.'
-  $('#removeTrack').hidden = true
-  await mediaDB('music/' + activeGroup.name, null)
+  const name = playingFor
+  await mediaDB('music/' + name, null)
+  if (name === playingFor) startMusic(group(name))
 }
 const followBtn = (g) =>
   `<button class="icon heart" aria-label="Ikuti atau lepas ${esc(g.name)}" data-do="follow" data-v="${esc(g.name)}" aria-pressed="${likes.includes(g.name)}">${heartIcon}</button>`
@@ -192,6 +342,7 @@ pages.artist = async () => {
     return
   }
   activeGroup = g
+  if (playingFor !== g.name) startMusic(g)
   const timeline = events().filter((e) => belongs(e, g.name))
   const hits = ['kr', 'id'].flatMap((k) =>
     list(k)
@@ -204,11 +355,11 @@ pages.artist = async () => {
     : 'https://www.youtube.com/results?search_query=' + enc(g.full + ' official')
   main.innerHTML = `<div class="wrap"><div class="profile">${img(g.img, g.name, 'frame')}<div class="grow">
  <a class="under" href="#artists">Semua artis</a> · <a class="under" href="#card/${enc(g.name)}">Buat Fan Card</a><h1>${esc(g.name)}</h1>
+ ${musicControls()}${musicPanel()}
  <p>${esc([g.ko, g.agency, g.fandom, 'Debut ' + (g.debut.length === 10 ? dateText(g.debut) : g.debut)].filter(Boolean).join(' · '))}</p>
  <div class="inline">${followBtn(g)}${external(channel, 'YouTube')}${external('https://www.deezer.com/artist/' + g.deezer, 'Deezer')}${external('https://open.spotify.com/search/' + enc(g.full), 'Spotify')}${external('https://music.apple.com/id/search?term=' + enc(g.full), 'Apple Music')}</div>
  <div class="tilelist">${g.members.map((m, i) => btn(m.name + (m.past ? ' · alumni' : ''), 'member', i, read('bias' + g.name, '') === m.name ? 'selected' : '')).join('')}</div>
  </div></div><div class="split"><section>${heading('Profil')}${profileInfo(g)}
- ${musicControls(g)}
  ${heading('Agenda', '#agenda')}
  ${detail('Langganan kalender ' + g.name, `<p>Salin URL lalu tambahkan melalui opsi langganan kalender dari URL di aplikasi kalendermu. Frekuensi pembaruan mengikuti aplikasi tersebut.</p>${btn('Salin URL kalender', 'copyCalendar', g.name)}`)}
  ${timeline.filter(upcoming).slice(0, 8).map(eventRow).join('') || empty('Belum ada agenda mendatang.')}

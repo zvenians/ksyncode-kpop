@@ -634,7 +634,6 @@ async function route(reset = true) {
   if (page === 'home' && reset) home()
   else if (reset && needed.some((k) => !feeds[k]))
     main.innerHTML = inner(titleMap[page], '<p role="status">Memuat…</p>')
-  if (page === 'artist' && reset) startMusic(group(arg) || groups[arg])
   await Promise.all(needed.map((k) => fetchFeed(k)))
   if (token !== revision) return
   if (page === 'home') homeFeeds()
